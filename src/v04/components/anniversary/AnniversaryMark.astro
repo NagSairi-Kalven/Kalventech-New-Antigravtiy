@@ -1,0 +1,205 @@
+---
+/**
+ * Single Reusable Source of Truth for the KalvenTech 25+ Years Custom SVG Medallion.
+ * Crimson + Silver Jubilee (25th Anniversary) Luxury Finish.
+ * Uses unique `idPrefix` per instance to prevent duplicate SVG IDs.
+ */
+interface Props {
+  idPrefix: string;
+  mode?: 'static' | 'animated';
+  class?: string;
+}
+
+const { idPrefix, mode = 'static', class: className = '' } = Astro.props;
+const isAnim = mode === 'animated';
+const clipTwoId = `${idPrefix}-clip-two`;
+const discGradId = `${idPrefix}-disc-grad`;
+const silverGradId = `${idPrefix}-silver-grad`;
+const sheenClipId = `${idPrefix}-sheen-clip`;
+---
+
+<svg
+  viewBox="0 0 320 320"
+  class:list={['block overflow-visible', className]}
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <clipPath id={clipTwoId}>
+      <path d="M 60 80 L 156 80 L 156 198.5 L 72 198.5 L 72 177.5 L 60 177.5 Z" />
+    </clipPath>
+
+    <clipPath id={sheenClipId}>
+      <circle cx="160" cy="160" r="142" />
+    </clipPath>
+
+    <!-- Rich Editorial Crimson Medallion Core -->
+    <radialGradient id={discGradId} cx="38%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#E11D38" />
+      <stop offset="52%" stop-color="#B80D23" />
+      <stop offset="100%" stop-color="#760616" />
+    </radialGradient>
+
+    <!-- Brushed Silver-Platinum 25th Jubilee Metallic Bezel -->
+    <linearGradient id={silverGradId} x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="28%" stop-color="#CBD5E1" />
+      <stop offset="55%" stop-color="#F8FAFC" />
+      <stop offset="82%" stop-color="#94A3B8" />
+      <stop offset="100%" stop-color="#E2E8F0" />
+    </linearGradient>
+  </defs>
+
+  {isAnim && (
+    <g data-anniv-guides stroke="rgba(255, 224, 228, 0.36)" stroke-width="1" fill="none" opacity="0">
+      <line x1="42" y1="84" x2="278" y2="84" pathLength="1" data-anniv-guide-line stroke-dasharray="1" stroke-dashoffset="1" />
+      <line x1="42" y1="199" x2="278" y2="199" pathLength="1" data-anniv-guide-line stroke-dasharray="1" stroke-dashoffset="1" />
+      <path
+        d="M 160 12 L 160 28 M 160 292 L 160 308 M 12 160 L 28 160 M 292 160 L 308 160"
+        stroke="rgba(255, 255, 255, 0.48)"
+        stroke-width="1.25"
+      />
+      <circle cx="160" cy="160" r="144" stroke-dasharray="3 6" stroke="rgba(255, 224, 228, 0.28)" />
+    </g>
+  )}
+
+  <!-- Crimson Medallion Disc -->
+  <circle
+    data-anniv-disc={isAnim ? '' : undefined}
+    cx="160"
+    cy="160"
+    r="144"
+    fill={`url(#${discGradId})`}
+    opacity={isAnim ? '0' : '1'}
+  />
+
+  <!-- Subtle Inner Jubilee Hairline -->
+  <circle
+    data-anniv-inner-ring={isAnim ? '' : undefined}
+    cx="160"
+    cy="160"
+    r="130"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-opacity="0.28"
+    stroke-width="1.75"
+    opacity={isAnim ? '0' : '1'}
+  />
+
+  <!-- Brushed Silver-Platinum Outer Bezel Ring -->
+  <circle
+    data-anniv-ring={isAnim ? '' : undefined}
+    cx="160"
+    cy="160"
+    r="144"
+    fill="none"
+    stroke={`url(#${silverGradId})`}
+    stroke-width={isAnim ? '8' : '11'}
+    pathLength={isAnim ? '1' : undefined}
+    stroke-dasharray={isAnim ? '1' : undefined}
+    stroke-dashoffset={isAnim ? '1' : undefined}
+    transform={isAnim ? 'rotate(-90 160 160)' : undefined}
+  />
+
+  <!-- Custom Geometric Numeral 2 (Flush Swiss Diagonal Foot — Zero Protrusion) -->
+  <g
+    clip-path={`url(#${clipTwoId})`}
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width={isAnim ? '21' : '22'}
+    stroke-linecap="butt"
+    stroke-linejoin="miter"
+  >
+    <path
+      data-anniv-two-arch={isAnim ? '' : undefined}
+      d="M 76 125 C 76 104, 90 95, 110 95 C 131 95, 142 106, 142 121 C 142 135, 132 145, 113 159 L 64 197"
+      pathLength={isAnim ? '1' : undefined}
+      stroke-dasharray={isAnim ? '1' : undefined}
+      stroke-dashoffset={isAnim ? '1' : undefined}
+    />
+    <path
+      data-anniv-two-base={isAnim ? '' : undefined}
+      d="M 72 188 L 152 188"
+      pathLength={isAnim ? '1' : undefined}
+      stroke-dasharray={isAnim ? '1' : undefined}
+      stroke-dashoffset={isAnim ? '1' : undefined}
+    />
+  </g>
+
+  <!-- Custom Geometric Numeral 5 -->
+  <g
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width={isAnim ? '21' : '22'}
+    stroke-linecap="butt"
+    stroke-linejoin="miter"
+  >
+    <path
+      data-anniv-five-top={isAnim ? '' : undefined}
+      d="M 234 95 L 171 95"
+      pathLength={isAnim ? '1' : undefined}
+      stroke-dasharray={isAnim ? '1' : undefined}
+      stroke-dashoffset={isAnim ? '1' : undefined}
+    />
+    <path
+      data-anniv-five-body={isAnim ? '' : undefined}
+      d="M 181.5 95 L 181.5 137 C 190 130, 200 127, 212 127 C 232 127, 244 139, 244 157 C 244 177, 230 189, 208 189 C 191 189, 179 182, 173 171"
+      pathLength={isAnim ? '1' : undefined}
+      stroke-dasharray={isAnim ? '1' : undefined}
+      stroke-dashoffset={isAnim ? '1' : undefined}
+    />
+  </g>
+
+  <!-- Precision '+' Cross-Mark (Assembles cleanly after 25 settles) -->
+  <g
+    data-anniv-plus-group={isAnim ? '' : undefined}
+    fill="none"
+    stroke={isAnim ? '#FFFFFF' : '#F8FAFC'}
+    stroke-width={isAnim ? '7' : '8.5'}
+    stroke-linecap="butt"
+  >
+    <path
+      data-anniv-plus-h={isAnim ? '' : undefined}
+      d="M 244 108 L 270 108"
+      pathLength={isAnim ? '1' : undefined}
+      stroke-dasharray={isAnim ? '1' : undefined}
+      stroke-dashoffset={isAnim ? '1' : undefined}
+    />
+    <path
+      data-anniv-plus-v={isAnim ? '' : undefined}
+      d="M 257 95 L 257 121"
+      pathLength={isAnim ? '1' : undefined}
+      stroke-dasharray={isAnim ? '1' : undefined}
+      stroke-dashoffset={isAnim ? '1' : undefined}
+    />
+  </g>
+
+  <!-- Supporting YEARS Label -->
+  <text
+    data-anniv-years={isAnim ? '' : undefined}
+    x="160"
+    y={isAnim ? '242' : '244'}
+    text-anchor="middle"
+    fill="#F8FAFC"
+    font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif"
+    font-size={isAnim ? '29' : '32'}
+    font-weight="800"
+    letter-spacing={isAnim ? '7.5' : '6.5'}
+    opacity={isAnim ? '0' : '1'}
+  >YEARS</text>
+
+  {!isAnim && (
+    <g clip-path={`url(#${sheenClipId})`} class="v04-medallion-glint-group" aria-hidden="true">
+      <rect
+        x="-140"
+        y="-40"
+        width="76"
+        height="420"
+        fill="#FFFFFF"
+        fill-opacity="0.22"
+        transform="rotate(24 160 160)"
+        class="v04-medallion-glint"
+      />
+    </g>
+  )}
+</svg>

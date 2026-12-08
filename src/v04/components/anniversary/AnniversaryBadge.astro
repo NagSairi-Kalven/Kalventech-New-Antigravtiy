@@ -1,0 +1,28 @@
+---
+import '../../styles/anniversary.css';
+import AnniversaryMark from './AnniversaryMark.astro';
+
+interface Props {
+  idPrefix?: string;
+}
+
+const { idPrefix = 'kt25-header-badge' } = Astro.props;
+---
+
+<!-- Live-switchable Anniversary Header Emblem (Default: Floating Crimson + Silver Medallion) -->
+<span class="v04-anniv-slot relative inline-flex h-8 w-[44px] md:w-[54px] shrink-0 items-center justify-center" data-v04-anniv-slot>
+  <!-- Circular Medallion Variants (#1 Crimson+Silver, #1B Crimson+Gold, #3 In-Bar Jewel) -->
+  <span
+    data-v04-anniversary-target
+    class="v04-anniv-header-badge v04-anniv-medallion absolute top-[-2px] z-50 inline-flex h-[42px] w-[42px] md:h-[52px] md:w-[52px] items-center justify-center rounded-full"
+    aria-label="25+ Years"
+    title="KalvenTech — 25+ Years of Engineering Trust"
+  >
+    <AnniversaryMark idPrefix={idPrefix} mode="static" class="h-full w-full v04-anniv-svg-medallion" />
+    <span class="v04-anniv-pill-face hidden items-center gap-1.5 whitespace-nowrap px-3.5 text-white leading-none">
+      <span class="text-[13px] font-extrabold tracking-[-0.02em]">25+</span>
+      <span class="h-3 w-px bg-white/35" aria-hidden="true"></span>
+      <span class="text-[9.5px] font-bold tracking-[0.14em] uppercase text-rose-100">YEARS</span>
+    </span>
+  </span>
+</span>

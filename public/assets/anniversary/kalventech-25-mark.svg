@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="KalvenTech 25+ Years">
+  <title>KalvenTech 25+ Years — Precision Assembly Mark</title>
+  <defs>
+    <clipPath id="kt25-clip-two">
+      <path d="M 60 80 L 156 80 L 156 198.5 L 72 198.5 L 72 177.5 L 60 177.5 Z" />
+    </clipPath>
+    <linearGradient id="kt25-ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#91B5ED" />
+      <stop offset="50%" stop-color="#D5E2F6" />
+      <stop offset="100%" stop-color="#7899CE" />
+    </linearGradient>
+  </defs>
+
+  <!-- Midnight Navy Badge Disc -->
+  <circle cx="160" cy="160" r="144" fill="#001645" />
+
+  <!-- Architectural Outer Ring -->
+  <circle cx="160" cy="160" r="144" fill="none" stroke="url(#kt25-ring-grad)" stroke-width="5" />
+  <circle cx="160" cy="160" r="133" fill="none" stroke="#7899CE" stroke-opacity="0.28" stroke-width="1.25" />
+
+  <!-- Custom Geometric Numeral 2 (Flush Swiss Diagonal Foot — Zero Protrusion) -->
+  <g clip-path="url(#kt25-clip-two)" fill="none" stroke="#FFFFFF" stroke-width="21" stroke-linecap="butt" stroke-linejoin="miter">
+    <path d="M 76 125 C 76 104, 90 95, 110 95 C 131 95, 142 106, 142 121 C 142 135, 132 145, 113 159 L 64 197" />
+    <path d="M 72 188 L 152 188" />
+  </g>
+
+  <!-- Custom Geometric Numeral 5 (Centerline Bézier Geometry) -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="21" stroke-linecap="butt" stroke-linejoin="miter">
+    <path d="M 234 95 L 171 95" />
+    <path d="M 181.5 95 L 181.5 137 C 190 130, 200 127, 212 127 C 232 127, 244 139, 244 157 C 244 177, 230 189, 208 189 C 191 189, 179 182, 173 171" />
+  </g>
+
+  <!-- Precision '+' Cross-Mark (Assembles after 25 settles) -->
+  <g fill="none" stroke="#F87171" stroke-width="6.5" stroke-linecap="butt">
+    <path d="M 244 108 L 270 108" />
+    <path d="M 257 95 L 257 121" />
+  </g>
+
+  <!-- Supporting YEARS Label -->
+  <text
+    x="160"
+    y="240"
+    text-anchor="middle"
+    fill="#D5E2F6"
+    font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif"
+    font-size="28"
+    font-weight="700"
+    letter-spacing="7.5"
+  >YEARS</text>
+</svg>

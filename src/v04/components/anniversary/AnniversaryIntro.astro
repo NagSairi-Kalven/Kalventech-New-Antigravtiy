@@ -1,0 +1,83 @@
+---
+import '../../styles/anniversary.css';
+import { ENABLE_ANNIVERSARY_INTRO } from './config';
+import AnniversaryMark from './AnniversaryMark.astro';
+
+interface Props {
+  /** Dev-only review controls — NEVER pass true in production */
+  devControls?: boolean;
+}
+
+const { devControls = false } = Astro.props;
+---
+
+{ENABLE_ANNIVERSARY_INTRO && (
+  <div data-v04-anniversary-root>
+    <div
+      class="v04-anniv-overlay"
+      data-anniv-overlay
+      role="dialog"
+      aria-modal="true"
+      aria-label="KalvenTech 25+ Years Anniversary Sequence"
+    >
+      <div class="v04-anniv-backdrop" data-anniv-backdrop></div>
+      <div class="v04-anniv-frame" data-anniv-frame aria-hidden="true"></div>
+
+      <button type="button" class="v04-anniv-skip" data-anniv-skip>
+        Skip intro
+      </button>
+
+      <div class="v04-anniv-stage">
+        <div class="v04-anniv-eyebrow" data-anniv-eyebrow>KALVENTECH</div>
+
+        <div class="v04-anniv-lockup">
+          <div class="v04-anniv-side v04-anniv-side-left" data-anniv-left>
+            Engineering Trust.
+          </div>
+
+          <div class="v04-anniv-mark-wrap" data-anniv-mark-wrap>
+            <AnniversaryMark idPrefix="kt25-intro" mode="animated" />
+          </div>
+
+          <div class="v04-anniv-side v04-anniv-side-right" data-anniv-right>
+            Advancing Intelligence.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {devControls && (
+      <aside class="v04-anniv-devbar" aria-label="Anniversary Preview Controls">
+        <span class="px-1.5 font-mono text-[10.5px] text-sky-300">Badge Style:</span>
+        <button type="button" class="v04-anniv-devbar-btn is-selected" data-anniv-variant-btn="silver">
+          1 · Silver Medallion
+        </button>
+        <button type="button" class="v04-anniv-devbar-btn" data-anniv-variant-btn="gold">
+          1B · Gold Medallion
+        </button>
+        <button type="button" class="v04-anniv-devbar-btn" data-anniv-variant-btn="pill">
+          2 · Crimson Pill
+        </button>
+        <button type="button" class="v04-anniv-devbar-btn" data-anniv-variant-btn="inbar">
+          3 · In-Bar Jewel
+        </button>
+        <span class="h-4 w-px bg-white/20 mx-0.5 hidden sm:inline-block" aria-hidden="true"></span>
+        <button type="button" class="v04-anniv-devbar-btn is-primary" data-anniv-dev-replay>
+          ▶ Replay
+        </button>
+        <button type="button" class="v04-anniv-devbar-btn" data-anniv-dev-fast>
+          ⚡ 1.0×
+        </button>
+      </aside>
+    )}
+  </div>
+)}
+
+<script>
+  import { initAnniversaryIntro } from '../../scripts/anniversary/anniversary-controller';
+
+  const root = document.querySelector<HTMLElement>('[data-v04-anniversary-root]');
+  if (root) {
+    initAnniversaryIntro(root);
+  }
+</script>

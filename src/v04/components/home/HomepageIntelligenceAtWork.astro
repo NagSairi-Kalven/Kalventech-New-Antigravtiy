@@ -4,6 +4,7 @@ import V04Container from '../primitives/V04Container.astro';
 import V04Heading from '../primitives/V04Heading.astro';
 import V04Button from '../primitives/V04Button.astro';
 import V04WorkflowExplorer from './V04WorkflowExplorer.astro';
+import V04HeroCarousel from './V04HeroCarousel.astro';
 
 const deliveries = [
   {
@@ -75,77 +76,10 @@ const nextRoutes = [
 ];
 ---
 
-<!-- 1. The Promise (Transformance-inspired split showcase + live UI card) -->
-<V04Section surface="grid">
+<!-- 1. The Promise — Cinematic Hero Bento & Floating Thumbnail Carousel -->
+<V04Section surface="grid" spacing="none" class="py-6 sm:py-8 lg:py-10">
   <V04Container>
-    <div class="v04-showcase-panel p-6 sm:p-10 lg:p-12">
-      <div class="grid gap-10 lg:grid-cols-12 items-center">
-        <div class="lg:col-span-6">
-          <V04Heading
-            level="h1"
-            eyebrow="04 · Intelligence at Work"
-            signalDot={true}
-            lead="We design AI agents, workflow automation and connected enterprise software around the work your business needs to get done. From complex documents to everyday operational decisions, move forward with clarity and control."
-          >
-            AI That Does Real Work. Engineering That Makes It Dependable.
-          </V04Heading>
-          <div class="mt-8 flex flex-wrap gap-3">
-            <V04Button href="/ai-opportunity-review/" variant="primary">Book an AI Opportunity Review</V04Button>
-            <V04Button href="#intelligence-in-action" variant="secondary">Explore AI Workflows</V04Button>
-          </div>
-        </div>
-
-        <div class="lg:col-span-6">
-          <div class="v04-showcase-well p-5 sm:p-7">
-            <div class="v04-ui-card p-5 sm:p-6">
-              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--v04-border)] pb-4">
-                <div class="flex items-center gap-2.5">
-                  <span class="inline-flex h-8 w-8 items-center justify-center rounded-[8px] bg-[#EFF4FA] text-xs font-bold text-[var(--v04-navy)]">
-                    RFQ
-                  </span>
-                  <span class="text-sm font-bold text-[var(--v04-navy)]">Tendering &amp; BOQ Review</span>
-                </div>
-                <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[11px] font-semibold text-emerald-800">
-                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-600" aria-hidden="true"></span>
-                  Illustrative · Human-Gated
-                </span>
-              </div>
-
-              <div class="mt-4 rounded-[12px] border border-[var(--v04-border)] bg-[var(--v04-canvas)] p-4 flex items-center justify-between gap-4">
-                <div>
-                  <div class="text-sm font-bold text-[var(--v04-navy)]">Inbound Tender Package</div>
-                  <div class="text-xs text-[var(--v04-muted)]">Multi-sheet spec &amp; supplier quotation alignment</div>
-                </div>
-                <span class="font-mono text-xs font-bold text-[var(--v04-navy)] bg-white border border-[var(--v04-border)] rounded-md px-2.5 py-1">
-                  Draft BOQ
-                </span>
-              </div>
-
-              <div class="mt-4 divide-y divide-[var(--v04-border)] rounded-[12px] border border-[var(--v04-border)] bg-white px-4">
-                <div class="py-3 flex items-center justify-between gap-3 text-xs sm:text-sm">
-                  <span class="font-semibold text-[var(--v04-ink)]">01 · Line-Item Extraction</span>
-                  <span class="text-[var(--v04-muted)] font-mono text-xs">Structured</span>
-                </div>
-                <div class="py-3 flex items-center justify-between gap-3 text-xs sm:text-sm">
-                  <span class="font-semibold text-[var(--v04-ink)]">02 · Catalog &amp; Spec Check</span>
-                  <span class="text-[var(--v04-muted)] font-mono text-xs">Validated</span>
-                </div>
-                <div class="py-3 flex items-center justify-between gap-3 text-xs sm:text-sm">
-                  <span class="font-semibold text-[var(--v04-navy)]">03 · Estimator Sign-Off</span>
-                  <span class="rounded-full bg-red-50 border border-red-200 px-2.5 py-0.5 text-[11px] font-semibold text-[var(--v04-signal-aa)]">
-                    Human Gate
-                  </span>
-                </div>
-                <div class="py-3 flex items-center justify-between gap-3 text-xs sm:text-sm">
-                  <span class="font-semibold text-[var(--v04-ink)]">04 · ERP Quote Sync</span>
-                  <span class="text-[var(--v04-muted)] font-mono text-xs">Audit Logged</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+    <V04HeroCarousel />
   </V04Container>
 </V04Section>
 

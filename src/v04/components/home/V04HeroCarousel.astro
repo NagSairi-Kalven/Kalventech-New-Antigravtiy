@@ -2,95 +2,83 @@
 import V04Button from '../primitives/V04Button.astro';
 import { url } from '../../lib/url';
 
-export interface DeliveryItem {
+interface DeliveryItem {
   id: string;
-  num: string;
   tag: string;
   title: string;
   body: string;
   href: string;
   cta: string;
   accent: string;
-  accentGlow: string;
 }
 
 const deliveries: DeliveryItem[] = [
   {
     id: 'applied-ai',
-    num: '01',
     tag: 'Applied AI',
     title: 'Agents and automation around documents and tasks',
     body: 'Tendering workflows, email and task routing, document intelligence, and measurable AI evaluation.',
     href: url('/applied-ai/'),
     cta: 'Explore Applied AI',
     accent: '#38BDF8',
-    accentGlow: 'rgba(56, 189, 248, 0.24)',
   },
   {
     id: 'engineering',
-    num: '02',
     tag: 'Engineering',
     title: 'Connect and build dependable software',
     body: 'Custom software, enterprise ERP/CRM integration, legacy modernization, and reliable data pipelines.',
     href: url('/engineering/'),
     cta: 'Explore Engineering',
     accent: '#60A5FA',
-    accentGlow: 'rgba(96, 165, 250, 0.24)',
   },
   {
     id: 'compliance',
-    num: '03',
     tag: 'Compliance',
     title: 'Identify readiness gaps with clarity',
     body: 'Prepare technical controls and documentation alongside your security and legal teams (readiness scope pending approval).',
     href: url('/contact/'),
     cta: 'Discuss Readiness',
     accent: '#34D399',
-    accentGlow: 'rgba(52, 211, 153, 0.22)',
   },
   {
     id: 'talent',
-    num: '04',
     tag: 'Talent',
     title: 'Extend your engineering capacity',
     body: 'Add senior software, data, and integration engineers who work within your delivery standards.',
     href: url('/talent/'),
     cta: 'Explore Talent',
     accent: '#A78BFA',
-    accentGlow: 'rgba(167, 139, 250, 0.22)',
   },
   {
     id: 'advisory',
-    num: '05',
     tag: 'Advisory',
     title: 'Decide where to begin before building',
     body: 'Scope one practical workflow, map integration dependencies, and establish evaluation criteria.',
     href: url('/advisory/'),
     cta: 'Explore Advisory',
     accent: '#F87171',
-    accentGlow: 'rgba(248, 113, 113, 0.22)',
   },
 ];
 
-const thumbs = [
-  { id: 'overview', num: '01', label: 'Intelligence at Work', short: 'Overview', accent: '#38BDF8' },
-  { id: 'applied-ai', num: '02', label: 'Applied AI', short: 'Applied AI', accent: '#38BDF8' },
-  { id: 'engineering', num: '03', label: 'Engineering', short: 'Engineering', accent: '#60A5FA' },
-  { id: 'compliance', num: '04', label: 'Compliance', short: 'Compliance', accent: '#34D399' },
-  { id: 'talent', num: '05', label: 'Talent', short: 'Talent', accent: '#A78BFA' },
-  { id: 'advisory', num: '06', label: 'Advisory', short: 'Advisory', accent: '#F87171' },
+const pills = [
+  { id: 'overview', label: 'Overview', accent: '#38BDF8' },
+  { id: 'applied-ai', label: 'Applied AI', accent: '#38BDF8' },
+  { id: 'engineering', label: 'Engineering', accent: '#60A5FA' },
+  { id: 'compliance', label: 'Compliance', accent: '#34D399' },
+  { id: 'talent', label: 'Talent', accent: '#A78BFA' },
+  { id: 'advisory', label: 'Advisory', accent: '#F87171' },
 ];
 ---
 
 <div
-  class="v04-hero-carousel relative"
+  class="v04-hero-carousel relative pb-4"
   data-v04-hero-carousel
   role="region"
   aria-roledescription="carousel"
   aria-label="KalvenTech Intelligence at Work and Capabilities"
 >
-  <!-- Main Cinematic Stage -->
-  <div class="v04-hc-stage relative overflow-hidden rounded-[22px] sm:rounded-[28px] border border-white/15 bg-[#00123A] text-white shadow-[0_28px_70px_rgba(0,18,58,0.28)]">
+  <!-- Main Cinematic Stage (Compact, Above-the-Fold) -->
+  <div class="v04-hc-stage relative overflow-hidden rounded-[22px] sm:rounded-[28px] border border-white/15 bg-[#00123A] text-white shadow-[0_24px_64px_rgba(0,18,58,0.26)]">
     <!-- Cinematic Drifting Ambient Orbs & Subtle Grid -->
     <div class="v04-hc-ambient pointer-events-none absolute inset-0" aria-hidden="true">
       <div class="v04-hc-grid absolute inset-0"></div>
@@ -98,24 +86,21 @@ const thumbs = [
       <div class="v04-hc-orb v04-hc-orb-b"></div>
     </div>
 
-    <!-- Top Stage Controls Bar (Counter + Prev/Next for Mobile/Tablet/Desktop) -->
-    <div class="relative z-20 flex items-center justify-between gap-2 px-4 pt-4 sm:px-8 sm:pt-6 lg:px-10">
-      <div class="inline-flex min-w-0 items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-[10px] sm:text-[11px] font-bold tracking-[0.08em] uppercase text-sky-200 backdrop-blur-md">
+    <!-- Top Stage Bar (No Numbers — Clean Eyebrow + Prev/Next Arrows) -->
+    <div class="relative z-20 flex items-center justify-between gap-3 px-5 pt-5 sm:px-8 sm:pt-6 lg:px-10">
+      <div class="inline-flex min-w-0 items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1 text-[10px] sm:text-[11px] font-bold tracking-[0.1em] uppercase text-sky-200 backdrop-blur-md">
         <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--v04-signal)]" aria-hidden="true"></span>
-        <span class="truncate" data-v04-hc-eyebrow>04 · Intelligence at Work</span>
+        <span class="truncate" data-v04-hc-eyebrow>Intelligence at Work</span>
       </div>
 
-      <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
-        <span class="font-mono text-xs font-semibold text-slate-300 mr-1 whitespace-nowrap" data-v04-hc-counter aria-live="polite">
-          01 / 06
-        </span>
+      <div class="flex shrink-0 items-center gap-1.5">
         <button
           type="button"
           data-v04-hc-prev
           aria-label="Previous slide"
-          class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/[0.06] text-white hover:bg-white/15 transition-colors cursor-pointer"
+          class="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-white/20 bg-white/[0.06] text-white hover:bg-white/15 transition-colors cursor-pointer"
         >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m15 18-6-6 6-6" />
           </svg>
         </button>
@@ -123,212 +108,131 @@ const thumbs = [
           type="button"
           data-v04-hc-next
           aria-label="Next slide"
-          class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/[0.06] text-white hover:bg-white/15 transition-colors cursor-pointer"
+          class="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-white/20 bg-white/[0.06] text-white hover:bg-white/15 transition-colors cursor-pointer"
         >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m9 18 6-6-6-6" />
           </svg>
         </button>
       </div>
     </div>
 
-    <!-- Slides Container -->
-    <div class="relative z-10 px-4 pt-4 pb-14 sm:px-8 sm:pt-5 sm:pb-16 lg:px-10 lg:pb-20">
-      <!-- SLIDE 0: Hero Overview + Bento Signal Mosaic -->
+    <!-- Overlapping Crossfade Track (All Slides Share Grid Cell 1/1 for True Fade-Out -> Fade-In) -->
+    <div class="v04-hc-track relative z-10 grid px-5 pt-5 pb-14 sm:px-8 sm:pt-6 sm:pb-16 lg:px-10 lg:pb-18">
+      <!-- SLIDE 0: Hero Overview -->
       <div
-        class="v04-hc-slide is-active"
+        class="v04-hc-slide is-active flex items-center"
         data-v04-hc-slide="0"
-        data-eyebrow="04 · Intelligence at Work"
+        data-eyebrow="Intelligence at Work"
         role="tabpanel"
         aria-label="Intelligence at Work Overview"
+        aria-hidden="false"
       >
-        <div class="grid gap-6 lg:grid-cols-12 lg:gap-7 items-stretch">
-          <!-- Left Anchor Tile (Hero Promise) -->
-          <div class="lg:col-span-5 flex flex-col justify-between rounded-[18px] border border-white/12 bg-white/[0.05] p-5 sm:p-7 backdrop-blur-md v04-hc-reveal">
-            <div>
-              <h1 class="text-[clamp(1.75rem,3.1vw,2.65rem)] font-bold leading-[1.08] tracking-[-0.028em] text-white">
-                AI That Does Real Work. Engineering That Makes It Dependable.
-              </h1>
-              <p class="mt-3.5 text-sm sm:text-[15px] leading-[1.62] text-slate-200/90">
-                We design AI agents, workflow automation and connected enterprise software around the work your business needs to get done. From complex documents to everyday operational decisions, move forward with clarity and control.
-              </p>
-            </div>
-            <div class="mt-6 flex flex-wrap gap-2.5">
-              <V04Button href={url('/ai-opportunity-review/')} variant="inverse">
-                Book an AI Opportunity Review
-              </V04Button>
-              <a
-                href="#intelligence-in-action"
-                class="inline-flex min-h-[44px] items-center justify-center rounded-full border border-white/25 bg-white/[0.06] px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/15 transition-colors no-underline"
-              >
-                Explore AI Workflows
-              </a>
-            </div>
+        <div class="mx-auto max-w-3xl text-center py-3 sm:py-5 lg:py-6">
+          <h1 class="text-[clamp(1.85rem,4vw,3.35rem)] font-bold leading-[1.07] tracking-[-0.03em] text-white">
+            AI That Does Real Work. Engineering That Makes It Dependable.
+          </h1>
+          <p class="mx-auto mt-4 max-w-[60ch] text-sm sm:text-base lg:text-[17px] leading-[1.65] text-slate-200/90">
+            We design AI agents, workflow automation and connected enterprise software around the work your business needs to get done. From complex documents to everyday operational decisions, move forward with clarity and control.
+          </p>
+          <div class="mt-6 sm:mt-7 flex flex-wrap items-center justify-center gap-3">
+            <V04Button href={url('/ai-opportunity-review/')} variant="inverse">
+              Book an AI Opportunity Review
+            </V04Button>
+            <a
+              href="#intelligence-in-action"
+              class="inline-flex min-h-[44px] items-center justify-center rounded-full border border-white/25 bg-white/[0.06] px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/15 transition-colors no-underline"
+            >
+              Explore AI Workflows
+            </a>
           </div>
+        </div>
+      </div>
 
-          <!-- Right Bento Grid (What We Deliver — 2x2 + Advisory Span with Slide-Up Hover Curtain) -->
-          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 v04-hc-reveal-delay">
-            {deliveries.map((item, idx) => (
+      <!-- SLIDES 1–5: What We Deliver Spotlights -->
+      {deliveries.map((item, idx) => (
+        <div
+          class="v04-hc-slide flex items-center"
+          data-v04-hc-slide={String(idx + 1)}
+          data-eyebrow={`What We Deliver · ${item.tag}`}
+          role="tabpanel"
+          aria-label={item.tag}
+          aria-hidden="true"
+        >
+          <div class="w-full grid gap-5 lg:grid-cols-12 lg:gap-8 items-center py-1 sm:py-3">
+            <!-- Left Side: What We Deliver Anchor -->
+            <div class="lg:col-span-6">
+              <h2 class="text-[clamp(1.65rem,3vw,2.6rem)] font-bold leading-[1.1] tracking-[-0.025em] text-white">
+                More than AI. Everything needed to make it work.
+              </h2>
+              <p class="mt-3.5 text-sm sm:text-base leading-[1.65] text-slate-200/90 max-w-[48ch]">
+                Practical AI only works when software integration, data quality, security readiness, and engineering capacity work together.
+              </p>
+              <div class="mt-5 hidden sm:flex flex-wrap gap-3">
+                <V04Button href={item.href} variant="inverse">
+                  {item.cta} →
+                </V04Button>
+              </div>
+            </div>
+
+            <!-- Right Side: Interactive Bento Signal Card with Opaque Slide-Up Hover Curtain -->
+            <div class="lg:col-span-6">
               <div
-                class:list={[
-                  'v04-bento-tile group relative overflow-hidden rounded-[16px] border border-white/12 bg-white/[0.055] p-5 flex flex-col justify-between transition-all duration-300 hover:border-white/30',
-                  idx === 4 && 'sm:col-span-2',
-                ]}
-                style={`--tile-accent: ${item.accent}; --tile-glow: ${item.accentGlow};`}
+                class="v04-bento-tile group relative overflow-hidden rounded-[18px] border border-white/20 bg-white/[0.07] p-5 sm:p-7 flex flex-col justify-between min-h-[210px] sm:min-h-[240px]"
+                style={`--tile-accent: ${item.accent};`}
               >
-                <!-- Base Resting Content -->
-                <div class="v04-bento-base relative z-10 flex flex-col justify-between h-full min-h-[108px] sm:min-h-[120px] transition-opacity duration-200">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.07] px-2.5 py-0.5 text-[11px] font-bold tracking-[0.06em] uppercase text-sky-200">
-                      <span class="h-1.5 w-1.5 rounded-full" style={`background-color: ${item.accent};`} aria-hidden="true"></span>
+                <!-- Base Content (fades cleanly on desktop hover so zero bleed-through) -->
+                <div class="v04-bento-base relative z-10 flex flex-col justify-between h-full transition-opacity duration-200">
+                  <div class="flex items-center justify-between gap-3">
+                    <span class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-bold tracking-[0.06em] uppercase text-white">
+                      <span class="h-2 w-2 rounded-full" style={`background-color: ${item.accent};`} aria-hidden="true"></span>
                       {item.tag}
                     </span>
-                    <span class="font-mono text-[11px] text-slate-400">{item.num}</span>
                   </div>
 
-                  <div class="mt-3">
-                    <h2 class="text-base sm:text-[17px] font-bold leading-snug text-white">
+                  <div class="mt-4">
+                    <h3 class="text-xl sm:text-2xl font-bold leading-snug tracking-[-0.015em] text-white">
                       {item.title}
-                    </h2>
-                    <!-- Always visible on touch/mobile; hidden on desktop hover where curtain reveals -->
-                    <p class="mt-1.5 text-xs leading-relaxed text-slate-300 lg:hidden">
+                    </h3>
+                    <p class="mt-2.5 text-sm leading-relaxed text-slate-200/90">
                       {item.body}
                     </p>
+                  </div>
+
+                  <div class="mt-4 pt-3 border-t border-white/12">
                     <a
                       href={item.href}
-                      class="mt-3 inline-flex items-center text-xs font-semibold text-sky-300 hover:text-white no-underline lg:hidden"
+                      class="inline-flex items-center gap-1.5 text-sm font-semibold text-sky-300 hover:text-white transition-colors no-underline"
                     >
-                      {item.cta} →
+                      <span>{item.cta}</span>
+                      <span aria-hidden="true">→</span>
                     </a>
                   </div>
                 </div>
 
-                <!-- Cinematic Slide-Up Hover Curtain (Desktop / Pointer Hover & Focus-Within) -->
-                <div class="v04-bento-curtain hidden lg:flex absolute inset-0 z-20 flex-col justify-between p-5 backdrop-blur-md">
+                <!-- Opaque Slide-Up Hover Curtain (Desktop) -->
+                <div class="v04-bento-curtain hidden lg:flex absolute inset-0 z-20 flex-col justify-between p-7">
                   <div>
-                    <div class="text-[11px] font-bold tracking-[0.08em] uppercase text-white/80">
+                    <div class="text-xs font-bold tracking-[0.08em] uppercase text-sky-200">
                       {item.tag}
                     </div>
-                    <p class="mt-2 text-sm leading-relaxed text-white font-medium">
+                    <h3 class="mt-2.5 text-xl font-bold leading-snug text-white">
+                      {item.title}
+                    </h3>
+                    <p class="mt-2 text-sm leading-relaxed text-slate-100">
                       {item.body}
                     </p>
                   </div>
                   <a
                     href={item.href}
-                    class="inline-flex w-fit items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-bold text-[#001645] shadow-sm hover:bg-slate-100 transition-colors no-underline"
+                    class="inline-flex w-fit min-h-[42px] items-center gap-2 rounded-full bg-white px-5 py-2 text-sm font-bold text-[#001645] shadow-md hover:bg-slate-100 transition-colors no-underline"
                   >
                     <span>{item.cta}</span>
                     <span aria-hidden="true">→</span>
                   </a>
                 </div>
 
-                <!-- Signature Bottom Accent Bar -->
                 <span class="v04-bento-bar absolute bottom-0 left-0 right-0 h-[3px]" aria-hidden="true"></span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <!-- SLIDES 1–5: Dedicated "04 · What We Deliver" Spotlight Slides -->
-      {deliveries.map((item, idx) => (
-        <div
-          class="v04-hc-slide"
-          data-v04-hc-slide={String(idx + 1)}
-          data-eyebrow={`04 · What We Deliver · ${item.tag}`}
-          role="tabpanel"
-          aria-label={item.tag}
-          hidden
-        >
-          <div class="grid gap-6 lg:grid-cols-12 lg:gap-7 items-stretch">
-            <!-- Left Anchor Tile ("More than AI. Everything needed to make it work.") -->
-            <div class="lg:col-span-5 flex flex-col justify-between rounded-[18px] border border-white/12 bg-white/[0.05] p-6 sm:p-8 backdrop-blur-md v04-hc-reveal">
-              <div>
-                <div class="text-xs font-bold tracking-[0.1em] uppercase text-sky-300">
-                  04 · What We Deliver
-                </div>
-                <h2 class="mt-3 text-[clamp(1.75rem,3.1vw,2.55rem)] font-bold leading-[1.1] tracking-[-0.025em] text-white">
-                  More than AI. Everything needed to make it work.
-                </h2>
-                <p class="mt-4 text-sm sm:text-base leading-[1.68] text-slate-200/90">
-                  Practical AI only works when software integration, data quality, security readiness, and engineering capacity work together.
-                </p>
-              </div>
-              <div class="mt-7 flex flex-wrap gap-3">
-                <V04Button href={item.href} variant="inverse">
-                  {item.cta} →
-                </V04Button>
-                <a
-                  href={url('/ai-opportunity-review/')}
-                  class="inline-flex min-h-[44px] items-center justify-center rounded-full border border-white/25 bg-white/[0.06] px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/15 transition-colors no-underline"
-                >
-                  Book a Review
-                </a>
-              </div>
-            </div>
-
-            <!-- Right Spotlight Bento Card (with Slide-Up Hover Curtain + Pillar Switcher) -->
-            <div class="lg:col-span-7 flex flex-col gap-4 v04-hc-reveal-delay">
-              <div
-                class="v04-bento-tile group relative flex-1 overflow-hidden rounded-[18px] border border-white/20 bg-white/[0.07] p-6 sm:p-8 flex flex-col justify-between min-h-[260px] sm:min-h-[300px]"
-                style={`--tile-accent: ${item.accent}; --tile-glow: ${item.accentGlow};`}
-              >
-                <div class="v04-bento-base relative z-10 flex flex-col justify-between h-full transition-opacity duration-200">
-                  <div class="flex items-center justify-between gap-3">
-                    <span class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-bold tracking-[0.08em] uppercase text-white">
-                      <span class="h-2 w-2 rounded-full" style={`background-color: ${item.accent};`} aria-hidden="true"></span>
-                      {item.tag}
-                    </span>
-                    <span class="font-mono text-xs font-semibold text-slate-300">
-                      Capability {item.num} / 05
-                    </span>
-                  </div>
-
-                  <div class="mt-6">
-                    <h3 class="text-2xl sm:text-3xl font-bold leading-tight tracking-[-0.02em] text-white">
-                      {item.title}
-                    </h3>
-                    <p class="mt-3 text-sm sm:text-base leading-relaxed text-slate-200 max-w-[54ch]">
-                      {item.body}
-                    </p>
-                  </div>
-
-                  <div class="mt-6 flex items-center justify-between gap-4 pt-4 border-t border-white/12">
-                    <a
-                      href={item.href}
-                      class="inline-flex items-center gap-2 text-sm font-semibold text-sky-300 hover:text-white transition-colors no-underline"
-                    >
-                      <span>{item.cta}</span>
-                      <span aria-hidden="true">→</span>
-                    </a>
-                  </div>
-                </div>
-
-                <!-- Cinematic Slide-Up Hover Curtain (Desktop) -->
-                <div class="v04-bento-curtain hidden lg:flex absolute inset-0 z-20 flex-col justify-between p-8 backdrop-blur-md">
-                  <div>
-                    <div class="text-xs font-bold tracking-[0.1em] uppercase text-white/80">
-                      {item.tag} · KalvenTech Delivery
-                    </div>
-                    <h3 class="mt-3 text-2xl font-bold leading-snug text-white">
-                      {item.title}
-                    </h3>
-                    <p class="mt-3 text-base leading-relaxed text-white/95 max-w-[52ch]">
-                      {item.body}
-                    </p>
-                  </div>
-                  <div class="flex flex-wrap items-center gap-3">
-                    <a
-                      href={item.href}
-                      class="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white px-6 py-2.5 text-sm font-bold text-[#001645] shadow-md hover:bg-slate-100 transition-colors no-underline"
-                    >
-                      <span>{item.cta}</span>
-                      <span aria-hidden="true">→</span>
-                    </a>
-                  </div>
-                </div>
-
-                <span class="v04-bento-bar absolute bottom-0 left-0 right-0 h-[4px]" aria-hidden="true"></span>
               </div>
             </div>
           </div>
@@ -337,41 +241,31 @@ const thumbs = [
     </div>
   </div>
 
-  <!-- Floating / Overlapping Bottom Thumbnail Slider Dock (Responsive: 6-col Desktop, 3x2 Tablet, Scroll-Snap Mobile) -->
-  <div class="relative z-30 -mt-9 sm:-mt-11 px-3 sm:px-6 lg:px-10">
+  <!-- Pattern B: Floating Frosted-Glass Pill Bar (Single Row, Zero Numbers, Compact Above-the-Fold) -->
+  <div class="relative z-30 -mt-7 flex justify-center px-3 sm:px-6">
     <div
       role="tablist"
-      aria-label="Hero Carousel Thumbnails"
+      aria-label="Hero Carousel Navigation"
       data-v04-hc-thumbs
-      class="v04-hc-dock flex overflow-x-auto snap-x snap-mandatory gap-2.5 pb-2 md:grid md:grid-cols-3 md:overflow-visible md:pb-0 lg:grid-cols-6 lg:gap-3"
+      class="v04-hc-capsule inline-flex max-w-full items-center gap-1 overflow-x-auto snap-x snap-mandatory rounded-full border border-white/18 bg-[#07163E]/92 p-1.5 shadow-[0_16px_38px_rgba(0,18,58,0.28)] backdrop-blur-xl"
     >
-      {thumbs.map((t, idx) => (
+      {pills.map((p, idx) => (
         <button
           type="button"
           role="tab"
           aria-selected={idx === 0 ? 'true' : 'false'}
           data-v04-hc-thumb={String(idx)}
           class:list={[
-            'v04-hc-thumb group relative shrink-0 snap-start min-w-[144px] sm:min-w-[164px] md:min-w-0 overflow-hidden rounded-[14px] border text-left p-3 sm:p-3.5 transition-all duration-300 cursor-pointer',
+            'v04-hc-pill relative shrink-0 snap-center overflow-hidden rounded-full px-4 sm:px-5 py-2 text-xs sm:text-[13px] font-semibold whitespace-nowrap transition-all duration-300 cursor-pointer',
             idx === 0 ? 'is-active' : '',
           ]}
-          style={`--thumb-accent: ${t.accent};`}
+          style={`--pill-accent: ${p.accent};`}
         >
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-mono text-[10px] font-bold tracking-[0.06em] opacity-75">
-              {t.num}
-            </span>
-            <span
-              class="h-2 w-2 rounded-full transition-transform duration-300 group-hover:scale-125"
-              style={`background-color: ${t.accent};`}
-              aria-hidden="true"
-            ></span>
-          </div>
-          <div class="mt-2 text-xs sm:text-[13px] font-bold leading-snug truncate">
-            {t.short}
-          </div>
-          <!-- Animated Autoplay Progress Bar on Active Thumbnail -->
-          <span class="v04-hc-progress absolute bottom-0 left-0 h-[3px] w-full origin-left" aria-hidden="true"></span>
+          <span class="relative z-10 inline-flex items-center gap-2">
+            <span class="h-1.5 w-1.5 rounded-full" style={`background-color: ${p.accent};`} aria-hidden="true"></span>
+            <span>{p.label}</span>
+          </span>
+          <span class="v04-hc-progress absolute bottom-0 left-3 right-3 h-[2px] rounded-full origin-left" aria-hidden="true"></span>
         </button>
       ))}
     </div>
@@ -385,31 +279,31 @@ const thumbs = [
       linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
       linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
     background-size: 36px 36px;
-    mask-image: radial-gradient(ellipse at 50% 35%, black 35%, transparent 85%);
+    mask-image: radial-gradient(ellipse at 50% 40%, black 35%, transparent 85%);
   }
 
   .v04-hc-orb {
     position: absolute;
     border-radius: 9999px;
     filter: blur(72px);
-    opacity: 0.32;
+    opacity: 0.34;
     animation: v04-orb-drift 14s ease-in-out infinite alternate;
   }
 
   .v04-hc-orb-a {
     top: -120px;
     left: -80px;
-    width: 420px;
-    height: 420px;
+    width: 380px;
+    height: 380px;
     background: radial-gradient(circle, rgba(56, 189, 248, 0.55) 0%, transparent 70%);
   }
 
   .v04-hc-orb-b {
     right: -100px;
     bottom: -140px;
-    width: 460px;
-    height: 460px;
-    background: radial-gradient(circle, rgba(52, 211, 153, 0.42) 0%, rgba(0, 30, 95, 0.3) 60%, transparent 75%);
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, rgba(52, 211, 153, 0.4) 0%, rgba(0, 30, 95, 0.3) 60%, transparent 75%);
     animation-delay: -6s;
   }
 
@@ -418,50 +312,38 @@ const thumbs = [
       transform: translate(0, 0) scale(1);
     }
     100% {
-      transform: translate(28px, -18px) scale(1.08);
+      transform: translate(26px, -16px) scale(1.08);
     }
   }
 
-  /* Cinematic Slide Entrance */
+  /* True Overlapping Cinematic Crossfade (Fade-Out -> Fade-In) */
   .v04-hc-slide {
+    grid-area: 1 / 1;
     opacity: 0;
-    transform: translateY(10px) scale(0.992);
-    transition: opacity 550ms cubic-bezier(0.16, 1, 0.3, 1), transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(8px) scale(0.99);
+    transition:
+      opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 900ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 900ms;
   }
 
   .v04-hc-slide.is-active {
     opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
     transform: translateY(0) scale(1);
+    transition:
+      opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 900ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 0s;
   }
 
-  .v04-hc-slide.is-active .v04-hc-reveal {
-    animation: v04-slide-up 580ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-
-  .v04-hc-slide.is-active .v04-hc-reveal-delay {
-    animation: v04-slide-up 680ms cubic-bezier(0.16, 1, 0.3, 1) 70ms both;
-  }
-
-  @keyframes v04-slide-up {
-    from {
-      opacity: 0;
-      transform: translateY(14px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  /* Bento Tile Slide-Up Hover Curtain (Reference-Inspired) */
+  /* Bento Card Slide-Up Hover Curtain */
   .v04-bento-bar {
-    background: linear-gradient(90deg, var(--tile-accent), rgba(255, 255, 255, 0.4));
-    opacity: 0.75;
-    transition: opacity 250ms ease;
-  }
-
-  .v04-bento-tile:hover .v04-bento-bar {
-    opacity: 1;
+    background: linear-gradient(90deg, var(--tile-accent), rgba(255, 255, 255, 0.45));
+    opacity: 0.8;
   }
 
   .v04-bento-curtain {
@@ -483,53 +365,47 @@ const thumbs = [
     }
   }
 
-  /* Floating Bottom Thumbnail Dock */
-  .v04-hc-dock {
+  /* Floating Frosted-Glass Pill Capsule */
+  .v04-hc-capsule {
     scrollbar-width: none;
   }
-  .v04-hc-dock::-webkit-scrollbar {
+  .v04-hc-capsule::-webkit-scrollbar {
     display: none;
   }
 
-  .v04-hc-thumb {
-    background: rgba(11, 25, 62, 0.92);
-    border-color: rgba(255, 255, 255, 0.16);
+  .v04-hc-pill {
     color: rgba(226, 232, 240, 0.82);
-    box-shadow: 0 12px 26px rgba(0, 18, 58, 0.18);
-    backdrop-filter: blur(12px);
+    background: transparent;
   }
 
-  .v04-hc-thumb:hover {
+  .v04-hc-pill:hover {
     color: #ffffff;
-    border-color: rgba(255, 255, 255, 0.42);
-    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.08);
   }
 
-  .v04-hc-thumb.is-active {
+  .v04-hc-pill.is-active {
     background: #ffffff;
-    border-color: var(--thumb-accent);
     color: #001645;
-    transform: translateY(-4px);
-    box-shadow: 0 16px 34px rgba(0, 22, 69, 0.22), 0 0 0 2px var(--thumb-accent);
+    box-shadow: 0 6px 18px rgba(0, 18, 58, 0.22);
   }
 
-  :global(.v04-root[data-v04-theme="dark"]) .v04-hc-thumb.is-active {
-    background: #102452;
+  :global(.v04-root[data-v04-theme="dark"]) .v04-hc-pill.is-active {
+    background: #1E3A8A;
     color: #ffffff;
   }
 
   .v04-hc-progress {
-    background: var(--thumb-accent);
+    background: var(--pill-accent);
     transform: scaleX(0);
     opacity: 0;
   }
 
-  .v04-hc-thumb.is-active .v04-hc-progress {
+  .v04-hc-pill.is-active .v04-hc-progress {
     opacity: 1;
-    animation: v04-hc-fill 6500ms linear forwards;
+    animation: v04-hc-fill 5000ms linear forwards;
   }
 
-  .v04-hero-carousel.is-paused .v04-hc-thumb.is-active .v04-hc-progress {
+  .v04-hero-carousel.is-paused .v04-hc-pill.is-active .v04-hc-progress {
     animation-play-state: paused;
   }
 
@@ -545,13 +421,11 @@ const thumbs = [
   @media (prefers-reduced-motion: reduce) {
     .v04-hc-orb,
     .v04-hc-slide,
-    .v04-hc-reveal,
-    .v04-hc-reveal-delay,
     .v04-hc-progress {
       animation: none !important;
       transition: none !important;
     }
-    .v04-hc-thumb.is-active .v04-hc-progress {
+    .v04-hc-pill.is-active .v04-hc-progress {
       transform: scaleX(1);
     }
   }
@@ -563,52 +437,42 @@ const thumbs = [
     if (!root) return;
 
     const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-v04-hc-slide]'));
-    const thumbs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-v04-hc-thumb]'));
+    const pills = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-v04-hc-thumb]'));
     const eyebrowEl = root.querySelector<HTMLElement>('[data-v04-hc-eyebrow]');
-    const counterEl = root.querySelector<HTMLElement>('[data-v04-hc-counter]');
     const prevBtn = root.querySelector<HTMLButtonElement>('[data-v04-hc-prev]');
     const nextBtn = root.querySelector<HTMLButtonElement>('[data-v04-hc-next]');
 
-    const INTERVAL_MS = 6500;
+    const INTERVAL_MS = 5000;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let current = 0;
     let timer: number | null = null;
     let paused = false;
 
-    function goTo(index: number, scrollThumb = false) {
+    function goTo(index: number, scrollPill = false) {
       const nextIdx = (index + slides.length) % slides.length;
       current = nextIdx;
 
       slides.forEach((slide, i) => {
         const active = i === current;
-        slide.hidden = !active;
-        slide.classList.remove('is-active');
-        if (active) {
-          // Force reflow so cinematic entrance replays smoothly
-          void slide.offsetWidth;
-          slide.classList.add('is-active');
-          if (eyebrowEl && slide.dataset.eyebrow) {
-            eyebrowEl.textContent = slide.dataset.eyebrow;
-          }
+        slide.classList.toggle('is-active', active);
+        slide.setAttribute('aria-hidden', String(!active));
+        if (active && eyebrowEl && slide.dataset.eyebrow) {
+          eyebrowEl.textContent = slide.dataset.eyebrow;
         }
       });
 
-      thumbs.forEach((thumb, i) => {
+      pills.forEach((pill, i) => {
         const active = i === current;
-        thumb.setAttribute('aria-selected', String(active));
-        thumb.classList.remove('is-active');
+        pill.setAttribute('aria-selected', String(active));
+        pill.classList.remove('is-active');
         if (active) {
-          void thumb.offsetWidth;
-          thumb.classList.add('is-active');
-          if (scrollThumb) {
-            thumb.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          void pill.offsetWidth;
+          pill.classList.add('is-active');
+          if (scrollPill) {
+            pill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
           }
         }
       });
-
-      if (counterEl) {
-        counterEl.textContent = `0${current + 1} / 0${slides.length}`;
-      }
 
       restartTimer();
     }
@@ -632,14 +496,13 @@ const thumbs = [
       }
     }
 
-    thumbs.forEach((thumb, idx) => {
-      thumb.addEventListener('click', () => goTo(idx, true));
+    pills.forEach((pill, idx) => {
+      pill.addEventListener('click', () => goTo(idx, true));
     });
 
     prevBtn?.addEventListener('click', () => goTo(current - 1, true));
     nextBtn?.addEventListener('click', () => goTo(current + 1, true));
 
-    // Pause autoplay on hover or keyboard focus inside carousel
     root.addEventListener('mouseenter', () => setPaused(true));
     root.addEventListener('mouseleave', () => setPaused(false));
     root.addEventListener('focusin', () => setPaused(true));
@@ -647,7 +510,6 @@ const thumbs = [
       if (!root.contains(e.relatedTarget as Node | null)) setPaused(false);
     });
 
-    // Keyboard navigation
     root.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight') {
         e.preventDefault();
@@ -658,7 +520,6 @@ const thumbs = [
       }
     });
 
-    // Touch swipe support for mobile/tablet
     let touchStartX = 0;
     let touchStartY = 0;
     root.addEventListener('touchstart', (e) => {

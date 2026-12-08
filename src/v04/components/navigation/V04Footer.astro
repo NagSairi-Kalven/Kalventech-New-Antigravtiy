@@ -54,8 +54,76 @@ const gridColsClass = visibleColumns.length === 5 ? 'lg:grid-cols-5' : 'lg:grid-
       ))}
     </div>
 
+    <!-- Creative Frosted Corporate Office & Direct Channels Bar -->
+    <div class="mb-8 rounded-[18px] border border-white/12 bg-white/[0.04] p-5 sm:p-6 backdrop-blur-md">
+      <div class="grid gap-6 lg:grid-cols-12 items-center">
+        <!-- Headquarters Identity -->
+        <div class="lg:col-span-5 flex items-start gap-4">
+          <span class="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] border border-sky-400/25 bg-sky-400/10 text-sky-300" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+          </span>
+          <div class="min-w-0">
+            <div class="text-[10px] font-bold tracking-[0.12em] uppercase text-sky-300">Corporate Office</div>
+            <p class="mt-1 text-sm font-semibold text-white leading-snug">
+              1701 E. Woodfield Rd, Suite 300
+            </p>
+            <p class="text-xs text-slate-300 mt-0.5">Schaumburg, IL 60173 · United States</p>
+          </div>
+        </div>
+
+        <!-- Direct Contact Channels -->
+        <div class="lg:col-span-7 grid gap-3 sm:grid-cols-3">
+          <div class="rounded-[12px] border border-white/10 bg-white/[0.04] px-3.5 py-3">
+            <div class="flex items-center gap-1.5 text-[10px] font-bold tracking-[0.1em] uppercase text-slate-400">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span>Phone</span>
+            </div>
+            <div class="mt-1 text-xs font-semibold text-white whitespace-nowrap">
+              <a href="tel:+18473640455" class="text-white hover:text-sky-300 transition-colors no-underline">(847) 364-0455</a>
+              <span class="text-slate-400 mx-0.5">/</span>
+              <a href="tel:+18473640486" class="text-white hover:text-sky-300 transition-colors no-underline">0486</a>
+            </div>
+          </div>
+
+          <div class="rounded-[12px] border border-white/10 bg-white/[0.04] px-3.5 py-3">
+            <div class="flex items-center gap-1.5 text-[10px] font-bold tracking-[0.1em] uppercase text-slate-400">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" />
+                <rect x="6" y="14" width="12" height="8" rx="1" />
+              </svg>
+              <span>Fax</span>
+            </div>
+            <div class="mt-1 text-xs font-semibold text-white whitespace-nowrap">
+              (847) 364-3631
+            </div>
+          </div>
+
+          <div class="rounded-[12px] border border-white/10 bg-white/[0.04] px-3.5 py-3">
+            <div class="flex items-center gap-1.5 text-[10px] font-bold tracking-[0.1em] uppercase text-slate-400">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              <span>E-Mail</span>
+            </div>
+            <div class="mt-1 text-xs font-semibold truncate">
+              <a href="mailto:info@kalventech.com" class="text-sky-300 hover:text-white transition-colors no-underline">
+                info@kalventech.com
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Bottom Corporate & Legal Strip -->
-    <div class="flex flex-col justify-between gap-4 border-t border-white/15 pt-8 text-xs text-slate-300 md:flex-row md:items-center">
+    <div class="flex flex-col justify-between gap-4 border-t border-white/15 pt-7 text-xs text-slate-300 md:flex-row md:items-center">
       <div class="flex flex-wrap items-center gap-4">
         <img
           src={assetUrl('/v04/kalven-logo-dark.svg')}
@@ -64,7 +132,7 @@ const gridColsClass = visibleColumns.length === 5 ? 'lg:grid-cols-5' : 'lg:grid-
           height="48"
           class="h-7 w-auto brightness-0 invert"
         />
-        <span>Kalven Technologies, Inc. · 1701 E. Woodfield Rd, Suite 300, Schaumburg, IL 60173</span>
+        <span>© {new Date().getFullYear()} Kalven Technologies, Inc.</span>
       </div>
       {visibleLegal.length > 0 && (
         <nav aria-label="Legal and Policy Links" class="flex flex-wrap items-center gap-x-5 gap-y-2">

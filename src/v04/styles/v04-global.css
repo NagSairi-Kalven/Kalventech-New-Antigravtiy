@@ -23,8 +23,22 @@
 }
 
 .v04-root[data-v04-theme="dark"] .bg-white,
-.v04-root[data-v04-theme="dark"] .bg-white\/95 {
+.v04-root[data-v04-theme="dark"] .bg-white\/95,
+.v04-root[data-v04-theme="dark"] .bg-white\/90 {
   background-color: var(--v04-white);
+}
+
+.v04-root[data-v04-theme="dark"] .border-white\/80 {
+  border-color: var(--v04-border);
+}
+
+.v04-root[data-v04-theme="dark"] .ring-white\/80 {
+  --tw-ring-color: rgba(13, 27, 62, 0.85);
+}
+
+.v04-root[data-v04-theme="dark"] .hover\:bg-slate-50:hover,
+.v04-root[data-v04-theme="dark"] .hover\:bg-slate-100:hover {
+  background-color: var(--v04-surface-subtle);
 }
 
 .v04-root[data-v04-theme="dark"] .bg-\[\#EFF4FA\] {
@@ -50,10 +64,32 @@
   color: #F1F5F9;
 }
 
-.v04-root[data-v04-theme="dark"] [data-v04-surface="midnight"] .bg-white,
-.v04-root[data-v04-theme="dark"] footer .bg-white {
-  background-color: #FFFFFF;
-  color: #001E5F;
+.v04-root[data-v04-theme="dark"] :is(
+  [data-v04-surface="midnight"],
+  footer,
+  .v04-hc-stage,
+  .v04-ind-overlay,
+  .v04-login-brand
+) .bg-white {
+  background-color: #FFFFFF !important;
+  color: #001645 !important;
+}
+
+.v04-root[data-v04-theme="dark"] :is(
+  [data-v04-surface="midnight"],
+  footer,
+  .v04-hc-stage,
+  .v04-ind-overlay,
+  .v04-login-brand
+) .bg-white:hover {
+  background-color: #F1F5F9 !important;
+  color: #001645 !important;
+}
+
+.v04-root[data-v04-theme="dark"] .v04-blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
 }
 
 .v04-root :is(a, button, summary, input, select, textarea):focus-visible {
@@ -274,6 +310,23 @@
     background-color: var(--v04-navy);
     color: #FFFFFF;
     border-color: var(--v04-navy);
+  }
+}
+
+.v04-root[data-v04-theme="dark"] .v04-review-pill-sync {
+  animation-name: v04-review-pill-approve-dark;
+}
+
+@keyframes v04-review-pill-approve-dark {
+  0%, 48%, 76%, 100% {
+    background-color: #132554;
+    color: #E2E8F0;
+    border-color: rgba(148, 163, 184, 0.3);
+  }
+  55%, 68% {
+    background-color: #2563EB;
+    color: #FFFFFF;
+    border-color: #38BDF8;
   }
 }
 

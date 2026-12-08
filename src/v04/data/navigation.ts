@@ -127,6 +127,7 @@ export const v04MainNav: V04NavSection[] = [
           { label: 'Distribution', href: url('/industries/distribution/'), description: 'Connect the work behind every order.' },
           { label: 'Construction', href: url('/industries/construction/'), description: 'From complex bid packages to project decisions.' },
           { label: 'Defense Suppliers', href: url('/industries/defense-suppliers/'), description: 'Modernize with security obligations in mind.' },
+          { label: 'Healthcare', href: url('/industries/healthcare/'), description: 'Intake documents, prior authorizations, and compliant system workflows.' },
         ],
       },
     ],
@@ -222,6 +223,7 @@ export const v04FooterColumns = [
       { label: 'Distribution', href: url('/industries/distribution/') },
       { label: 'Construction', href: url('/industries/construction/') },
       { label: 'Defense Suppliers', href: url('/industries/defense-suppliers/') },
+      { label: 'Healthcare', href: url('/industries/healthcare/') },
     ],
   },
   {

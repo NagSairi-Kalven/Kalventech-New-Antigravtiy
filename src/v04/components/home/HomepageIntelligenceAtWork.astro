@@ -6,51 +6,13 @@ import V04Button from '../primitives/V04Button.astro';
 import V04WorkflowExplorer from './V04WorkflowExplorer.astro';
 import V04HeroCarousel from './V04HeroCarousel.astro';
 
-const deliveries = [
-  {
-    tag: 'Applied AI',
-    title: 'Agents and automation around documents and tasks',
-    body: 'Tendering workflows, email and task routing, document intelligence, and measurable AI evaluation.',
-    href: '/applied-ai/',
-    cta: 'Explore Applied AI',
-  },
-  {
-    tag: 'Engineering',
-    title: 'Connect and build dependable software',
-    body: 'Custom software, enterprise ERP/CRM integration, legacy modernization, and reliable data pipelines.',
-    href: '/engineering/',
-    cta: 'Explore Engineering',
-  },
-  {
-    tag: 'Compliance',
-    title: 'Identify readiness gaps with clarity',
-    body: 'Prepare technical controls and documentation alongside your security and legal teams (readiness scope pending approval).',
-    href: '/contact/',
-    cta: 'Discuss Readiness',
-  },
-  {
-    tag: 'Talent',
-    title: 'Extend your engineering capacity',
-    body: 'Add senior software, data, and integration engineers who work within your delivery standards.',
-    href: '/talent/',
-    cta: 'Explore Talent',
-  },
-  {
-    tag: 'Advisory',
-    title: 'Decide where to begin before building',
-    body: 'Scope one practical workflow, map integration dependencies, and establish evaluation criteria.',
-    href: '/advisory/',
-    cta: 'Explore Advisory',
-  },
-];
-
 const controlStages = [
-  { num: '01', name: 'Receive', desc: 'Capture inbound RFQs, emails, or operational events.' },
-  { num: '02', name: 'Understand', desc: 'Extract structured fields and classify intent.' },
-  { num: '03', name: 'Validate', desc: 'Check rules, tolerances, and system permissions.' },
-  { num: '04', name: 'Review', desc: 'Route exceptions for explicit human approval.', highlight: true },
-  { num: '05', name: 'Execute', desc: 'Commit approved updates to systems of record.' },
-  { num: '06', name: 'Record', desc: 'Preserve traceable logs for audit and oversight.' },
+  { id: 'receive', name: 'Receive', desc: 'Capture inbound RFQs, emails, or operational events.' },
+  { id: 'understand', name: 'Understand', desc: 'Extract structured fields and classify intent.' },
+  { id: 'validate', name: 'Validate', desc: 'Check rules, tolerances, and system permissions.' },
+  { id: 'review', name: 'Review', desc: 'Route exceptions for explicit human approval.', highlight: true },
+  { id: 'execute', name: 'Execute', desc: 'Commit approved updates to systems of record.' },
+  { id: 'record', name: 'Record', desc: 'Preserve traceable logs for audit and oversight.' },
 ];
 
 const industries = [
@@ -58,14 +20,15 @@ const industries = [
   { name: 'Distribution', href: '/industries/distribution/', desc: 'Order intake, supplier quotes, and fulfillment communication.' },
   { name: 'Construction', href: '/industries/construction/', desc: 'Complex tender packages, addenda, and BOQ decisions.' },
   { name: 'Defense Suppliers', href: '/industries/defense-suppliers/', desc: 'Modernization aligned with security and readiness obligations.' },
+  { name: 'Healthcare', href: '/industries/healthcare/', desc: 'Intake documents, prior authorization routing, and compliant system workflows.' },
 ];
 
 const deliverySteps = [
-  { step: '01', title: 'Discover the process', desc: 'Map how work actually moves across inboxes, files, and people.' },
-  { step: '02', title: 'Design scope', desc: 'Define boundaries, integration touchpoints, and human review gates.' },
-  { step: '03', title: 'Validate scenarios', desc: 'Test behavior against representative documents and edge cases.' },
-  { step: '04', title: 'Deploy with controls', desc: 'Release with role access, monitoring, and rollback paths.' },
-  { step: '05', title: 'Evolve on evidence', desc: 'Refine thresholds and expand to adjacent workflows based on observed use.' },
+  { title: 'Discover the process', desc: 'Map how work actually moves across inboxes, files, and people.' },
+  { title: 'Design scope', desc: 'Define boundaries, integration touchpoints, and human review gates.' },
+  { title: 'Validate scenarios', desc: 'Test behavior against representative documents and edge cases.' },
+  { title: 'Deploy with controls', desc: 'Release with role access, monitoring, and rollback paths.' },
+  { title: 'Evolve on evidence', desc: 'Refine thresholds and expand to adjacent workflows based on observed use.' },
 ];
 
 const nextRoutes = [
@@ -95,7 +58,7 @@ const nextRoutes = [
         <div class="lg:col-span-6">
           <V04Heading
             level="h2"
-            eyebrow="02 · The Business Reality"
+            eyebrow="The Business Reality"
             lead="A request arrives in an inbox. A supplier sends a quotation. An approval waits in a message. Your people connect the dots. Explore ways to connect that work."
           >
             Your business runs on more than software. It runs on work.
@@ -144,7 +107,7 @@ const nextRoutes = [
       <V04Heading
         level="h2"
         tone="dark"
-        eyebrow="03 · Intelligence in Action"
+        eyebrow="Intelligence in Action"
         lead="Explore tendering, email/task, and messaging scenarios. Each illustrates the operational problem, workflow steps, human review gate, and intended benefit."
       >
         See what AI could do inside your business.
@@ -156,51 +119,14 @@ const nextRoutes = [
   </V04Container>
 </V04Section>
 
-<!-- 4. What We Deliver -->
-<V04Section surface="canvas">
-  <V04Container>
-    <div class="grid gap-10 lg:grid-cols-12">
-      <div class="lg:col-span-4">
-        <V04Heading
-          level="h2"
-          eyebrow="04 · What We Deliver"
-          lead="Practical AI only works when software integration, data quality, security readiness, and engineering capacity work together."
-        >
-          More than AI. Everything needed to make it work.
-        </V04Heading>
-      </div>
-      <div class="lg:col-span-8 divide-y divide-[var(--v04-border)] border border-[var(--v04-border)] bg-white px-6 rounded-[20px] shadow-[0_12px_32px_rgba(0,30,95,0.04)]">
-        {deliveries.map((item) => (
-          <div class="py-6 grid gap-4 md:grid-cols-12 items-center">
-            <div class="md:col-span-3">
-              <span class="inline-block rounded-full bg-[var(--v04-surface-subtle)] px-3 py-1 text-xs font-bold text-[var(--v04-navy)]">
-                {item.tag}
-              </span>
-            </div>
-            <div class="md:col-span-6">
-              <h3 class="text-base font-bold text-[var(--v04-navy)]">{item.title}</h3>
-              <p class="mt-1 text-sm text-[var(--v04-muted)]">{item.body}</p>
-            </div>
-            <div class="md:col-span-3 md:text-right">
-              <a href={item.href} class="text-sm font-semibold text-[var(--v04-navy)] underline-offset-4 hover:underline">
-                {item.cta} →
-              </a>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </V04Container>
-</V04Section>
-
-<!-- 5. Human Control (Transformance-inspired conduit showcase + animated signal track) -->
+<!-- Human Control (Transformance-inspired conduit showcase + animated signal track) -->
 <V04Section surface="white">
   <V04Container>
     <div class="v04-showcase-panel p-6 sm:p-10 lg:p-12">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <V04Heading
           level="h2"
-          eyebrow="05 · Human Control"
+          eyebrow="Human Control"
           signalDot={true}
           lead="Define access, validation, approvals and monitoring around the workflow."
         >
@@ -228,19 +154,25 @@ const nextRoutes = [
           </div>
 
           <div class="relative z-10 grid gap-4 grid-cols-1 lg:grid-cols-6">
-            {controlStages.map((stage, idx) => (
+            {controlStages.map((stage) => (
               <div class="flex flex-row items-start gap-3.5 lg:flex-col lg:items-stretch lg:gap-0">
-                <!-- Step Number Badge -->
+                <!-- Stage Icon Node -->
                 <div class="mt-1 lg:mt-0 lg:mb-3 shrink-0 flex items-center gap-2">
                   <span
                     class:list={[
-                      'inline-flex h-9 w-9 items-center justify-center rounded-[10px] font-mono text-xs font-bold shadow-sm transition-transform duration-200',
+                      'inline-flex h-9 w-9 items-center justify-center rounded-[10px] shadow-sm transition-transform duration-200',
                       stage.highlight
                         ? 'bg-[var(--v04-navy)] text-white ring-4 ring-white/80 v04-review-badge-sync'
                         : 'bg-white text-[var(--v04-navy)] border border-[var(--v04-border)]',
                     ]}
+                    aria-hidden="true"
                   >
-                    {idx + 1}
+                    <span
+                      class:list={[
+                        'h-2.5 w-2.5 rounded-full',
+                        stage.highlight ? 'bg-[var(--v04-signal)]' : 'bg-[var(--v04-navy)]/75',
+                      ]}
+                    />
                   </span>
                 </div>
 
@@ -281,13 +213,13 @@ const nextRoutes = [
   </V04Container>
 </V04Section>
 
-<!-- 6. Industries -->
+<!-- Industries -->
 <V04Section surface="grid">
   <V04Container>
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
       <V04Heading
         level="h2"
-        eyebrow="06 · Industries"
+        eyebrow="Industries"
         lead="Illustrative workflow applications designed for document-heavy, multi-system operations."
       >
         Built around the realities of your industry.
@@ -295,14 +227,14 @@ const nextRoutes = [
       <V04Button href="/industries/" variant="secondary" class="shrink-0">Explore Industries</V04Button>
     </div>
 
-    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-      {industries.map((ind, idx) => (
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+      {industries.map((ind) => (
         <a
           href={ind.href}
           class="group block rounded-[18px] border border-[var(--v04-border)] bg-white p-6 shadow-[0_8px_24px_rgba(0,30,95,0.04)] hover:border-[var(--v04-navy)] transition-colors no-underline"
         >
-          <div class="font-mono text-xs font-bold text-[var(--v04-signal-aa)]">0{idx + 1}</div>
-          <h3 class="mt-2 text-lg font-bold text-[var(--v04-navy)] group-hover:underline underline-offset-4">{ind.name}</h3>
+          <span class="inline-block h-2 w-2 rounded-full bg-[var(--v04-signal)]" aria-hidden="true" />
+          <h3 class="mt-3 text-lg font-bold text-[var(--v04-navy)] group-hover:underline underline-offset-4">{ind.name}</h3>
           <p class="mt-2 text-sm text-[var(--v04-muted)] leading-relaxed">{ind.desc}</p>
         </a>
       ))}
@@ -310,12 +242,12 @@ const nextRoutes = [
   </V04Container>
 </V04Section>
 
-<!-- 7. Delivery -->
+<!-- Delivery -->
 <V04Section surface="white">
   <V04Container>
     <V04Heading
       level="h2"
-      eyebrow="07 · Delivery"
+      eyebrow="Delivery"
       lead="Discover the process, design scope, validate scenarios, deploy with agreed controls, and evolve based on evidence."
     >
       Start with one workflow. Build towards dependable operations.
@@ -324,9 +256,8 @@ const nextRoutes = [
     <div class="mt-10 grid gap-5 md:grid-cols-5">
       {deliverySteps.map((item) => (
         <div class="border-t-2 border-[var(--v04-navy)] pt-4">
-          <div class="font-mono text-xs font-bold text-[var(--v04-muted)]">{item.step}</div>
-          <h3 class="mt-2 text-base font-bold text-[var(--v04-navy)]">{item.title}</h3>
-          <p class="mt-1.5 text-sm text-[var(--v04-muted)] leading-relaxed">{item.desc}</p>
+          <h3 class="text-base font-bold text-[var(--v04-navy)]">{item.title}</h3>
+          <p class="mt-2 text-sm text-[var(--v04-muted)] leading-relaxed">{item.desc}</p>
         </div>
       ))}
     </div>
@@ -337,12 +268,12 @@ const nextRoutes = [
   </V04Container>
 </V04Section>
 
-<!-- 8. Choose Your Next Step -->
+<!-- Choose Your Next Step -->
 <V04Section surface="canvas" class="v04-hairline">
   <V04Container>
     <V04Heading
       level="h2"
-      eyebrow="08 · Choose Your Next Step"
+      eyebrow="Choose Your Next Step"
       lead="Start with the challenge you are trying to solve."
     >
       What would you like to move forward?

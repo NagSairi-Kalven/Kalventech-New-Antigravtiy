@@ -12,7 +12,7 @@ interface Props {
 const {
   level = 'h2',
   eyebrow,
-  signalDot = false,
+  signalDot = true,
   lead,
   tone = 'light',
   align = 'left',
@@ -30,7 +30,9 @@ const headingSize = {
 }[level];
 
 const titleColor = isDark ? 'text-white' : 'text-[var(--v04-navy)]';
-const eyebrowColor = isDark ? 'text-sky-300' : 'text-[var(--v04-navy)]';
+const eyebrowPillClass = isDark
+  ? 'border-white/15 bg-white/[0.06] text-sky-200 backdrop-blur-md'
+  : 'border-[var(--v04-navy)]/15 bg-[var(--v04-navy)]/[0.05] text-[var(--v04-navy)]';
 const leadColor = isDark ? 'text-slate-300' : 'text-[var(--v04-muted)]';
 const alignClass = align === 'center' ? 'text-center mx-auto' : 'text-left';
 ---
@@ -39,12 +41,12 @@ const alignClass = align === 'center' ? 'text-center mx-auto' : 'text-left';
   {eyebrow && (
     <div
       class:list={[
-        'mb-3 inline-flex items-center gap-2 text-xs font-bold tracking-[0.1em] uppercase',
-        eyebrowColor,
+        'mb-3.5 inline-flex max-w-full items-center gap-2 rounded-full border px-3.5 py-1 text-[10px] sm:text-[11px] font-bold tracking-[0.1em] uppercase',
+        eyebrowPillClass,
       ]}
     >
-      {signalDot && <span class="inline-block h-1.5 w-1.5 rounded-full bg-[var(--v04-signal)]" aria-hidden="true" />}
-      <span>{eyebrow}</span>
+      {signalDot && <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--v04-signal)]" aria-hidden="true" />}
+      <span class="truncate">{eyebrow}</span>
     </div>
   )}
   <Tag class:list={[headingSize, titleColor]}>

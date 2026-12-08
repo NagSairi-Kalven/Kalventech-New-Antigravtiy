@@ -93,11 +93,43 @@ const deliverySteps = [
 ];
 
 const nextRoutes = [
-  { title: 'Automate a workflow', desc: 'Book an AI Opportunity Review around one high-friction process.', href: '/ai-opportunity-review/', cta: 'Book Review' },
-  { title: 'Prepare for compliance', desc: 'Understand readiness priorities across security and AI controls.', href: '/contact/', cta: 'Discuss Readiness' },
-  { title: 'Extend your team', desc: 'Tell us what engineering expertise your roadmap requires.', href: '/request-engineers/', cta: 'Request Engineers' },
-  { title: 'Build or integrate software', desc: 'Connect core systems or modernize critical applications.', href: '/contact/', cta: 'Start Conversation' },
+  {
+    tag: 'Applied AI',
+    title: 'Automate a workflow',
+    desc: 'Book an AI Opportunity Review around one high-friction process.',
+    href: '/ai-opportunity-review/',
+    cta: 'Book Review',
+    featured: true,
+    icon: 'sparkles',
+  },
+  {
+    tag: 'Governance',
+    title: 'Prepare for compliance',
+    desc: 'Understand readiness priorities across security and AI controls.',
+    href: '/contact/',
+    cta: 'Discuss Readiness',
+    icon: 'shield',
+  },
+  {
+    tag: 'Engineering Bench',
+    title: 'Extend your team',
+    desc: 'Tell us what engineering expertise your roadmap requires.',
+    href: '/request-engineers/',
+    cta: 'Request Engineers',
+    icon: 'users',
+  },
+  {
+    tag: 'Enterprise Systems',
+    title: 'Build or integrate software',
+    desc: 'Connect core systems or modernize critical applications.',
+    href: '/contact/',
+    cta: 'Start Conversation',
+    icon: 'layers',
+  },
 ];
+
+const nextColLeft = [nextRoutes[0], nextRoutes[2]];
+const nextColRight = [nextRoutes[1], nextRoutes[3]];
 ---
 
 <!-- 1. The Promise — Cinematic Hero Bento & Floating Thumbnail Carousel -->
@@ -511,29 +543,225 @@ const nextRoutes = [
 
 <script type="application/json" id="v04-delivery-steps-data" set:html={JSON.stringify(deliverySteps)}></script>
 
-<!-- Choose Your Next Step -->
+<!-- Choose Your Next Step (Luxury Editorial Overlay Masonry Split) -->
 <V04Section surface="canvas" class="v04-hairline">
   <V04Container>
-    <V04Heading
-      level="h2"
-      eyebrow="Choose Your Next Step"
-      lead="Start with the challenge you are trying to solve."
-    >
-      What would you like to move forward?
-    </V04Heading>
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-14 items-center">
+      <!-- Left Column: Staggered 2x2 Architectural Overlay Masonry Grid -->
+      <div class="lg:col-span-7 order-2 lg:order-1">
+        <div class="grid gap-5 sm:grid-cols-2 items-start">
+          <!-- Masonry Column 1 -->
+          <div class="space-y-5">
+            {nextColLeft.map((route) => (
+              <a
+                href={route.href}
+                class:list={[
+                  'v04-next-card group relative flex flex-col justify-between overflow-hidden rounded-[22px] p-6 sm:p-7 transition-all duration-300 no-underline',
+                  route.featured ? 'v04-next-card-featured min-h-[250px]' : 'v04-next-card-light min-h-[218px]',
+                ]}
+              >
+                <!-- Base Content -->
+                <div class="v04-next-base relative z-10 flex flex-col justify-between h-full transition-opacity duration-200">
+                  <div>
+                    <div class="flex items-center justify-between gap-3">
+                      <span
+                        class:list={[
+                          'text-[10.5px] font-bold uppercase tracking-[0.11em]',
+                          route.featured ? 'text-sky-300' : 'text-[var(--v04-signal-aa)]',
+                        ]}
+                      >
+                        {route.tag}
+                      </span>
+                      <span
+                        class:list={[
+                          'inline-flex h-9 w-9 items-center justify-center rounded-[11px] border',
+                          route.featured
+                            ? 'border-white/15 bg-white/10 text-sky-200'
+                            : 'border-[var(--v04-border)] bg-[var(--v04-canvas)] text-[var(--v04-navy)]',
+                        ]}
+                        aria-hidden="true"
+                      >
+                        {route.icon === 'sparkles' ? (
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+                          </svg>
+                        ) : (
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                          </svg>
+                        )}
+                      </span>
+                    </div>
 
-    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-      {nextRoutes.map((route) => (
-        <div class="flex flex-col justify-between rounded-[18px] border border-[var(--v04-border)] bg-white p-6 shadow-[0_8px_24px_rgba(0,30,95,0.04)]">
-          <div>
-            <h3 class="text-lg font-bold text-[var(--v04-navy)]">{route.title}</h3>
-            <p class="mt-2 text-sm text-[var(--v04-muted)] leading-relaxed">{route.desc}</p>
+                    <h3
+                      class:list={[
+                        'mt-4 text-xl font-bold leading-snug tracking-[-0.02em]',
+                        route.featured ? 'text-white' : 'text-[var(--v04-navy)]',
+                      ]}
+                    >
+                      {route.title}
+                    </h3>
+                    <p
+                      class:list={[
+                        'mt-2.5 text-sm leading-[1.65]',
+                        route.featured ? 'text-slate-200/90' : 'text-[var(--v04-muted)]',
+                      ]}
+                    >
+                      {route.desc}
+                    </p>
+                  </div>
+
+                  <div
+                    class:list={[
+                      'mt-6 inline-flex items-center gap-1.5 text-sm font-semibold',
+                      route.featured ? 'text-sky-300' : 'text-[var(--v04-navy)]',
+                    ]}
+                  >
+                    <span>{route.cta}</span>
+                    <span aria-hidden="true">→</span>
+                  </div>
+                </div>
+
+                <!-- Luxury Slide-Up Aurora Overlay (Desktop) -->
+                <div class="v04-next-overlay hidden lg:flex absolute inset-0 z-20 flex-col justify-between gap-4 p-6 sm:p-7 text-white">
+                  <div>
+                    <div class="text-[10.5px] font-bold uppercase tracking-[0.11em] text-sky-200">
+                      {route.tag}
+                    </div>
+                    <h3 class="mt-2 text-xl font-bold leading-snug tracking-[-0.02em] text-white">
+                      {route.title}
+                    </h3>
+                    <p class="mt-2 text-[13.5px] leading-[1.6] text-slate-100/95">
+                      {route.desc}
+                    </p>
+                  </div>
+                  <span class="inline-flex w-fit min-h-[38px] shrink-0 items-center gap-2 rounded-full bg-white px-4.5 py-2 text-[13px] font-bold text-[#001645] shadow-md">
+                    <span>{route.cta}</span>
+                    <span aria-hidden="true">→</span>
+                  </span>
+                </div>
+
+                <span class="v04-next-bar absolute bottom-0 left-0 right-0 h-[3px] z-30" aria-hidden="true" />
+              </a>
+            ))}
           </div>
-          <a href={route.href} class="mt-5 inline-flex items-center text-sm font-semibold text-[var(--v04-navy)] underline-offset-4 hover:underline">
-            {route.cta} →
-          </a>
+
+          <!-- Masonry Column 2 (Offset downward for true staggered editorial rhythm) -->
+          <div class="space-y-5 sm:mt-10">
+            {nextColRight.map((route) => (
+              <a
+                href={route.href}
+                class="v04-next-card v04-next-card-light group relative flex flex-col justify-between overflow-hidden rounded-[22px] p-6 sm:p-7 min-h-[224px] transition-all duration-300 no-underline"
+              >
+                <!-- Base Content -->
+                <div class="v04-next-base relative z-10 flex flex-col justify-between h-full transition-opacity duration-200">
+                  <div>
+                    <div class="flex items-center justify-between gap-3">
+                      <span class="text-[10.5px] font-bold uppercase tracking-[0.11em] text-[var(--v04-signal-aa)]">
+                        {route.tag}
+                      </span>
+                      <span
+                        class="inline-flex h-9 w-9 items-center justify-center rounded-[11px] border border-[var(--v04-border)] bg-[var(--v04-canvas)] text-[var(--v04-navy)]"
+                        aria-hidden="true"
+                      >
+                        {route.icon === 'shield' ? (
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+                            <path d="m9 12 2 2 4-4" />
+                          </svg>
+                        ) : (
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" />
+                            <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" />
+                            <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" />
+                          </svg>
+                        )}
+                      </span>
+                    </div>
+
+                    <h3 class="mt-4 text-xl font-bold leading-snug tracking-[-0.02em] text-[var(--v04-navy)]">
+                      {route.title}
+                    </h3>
+                    <p class="mt-2.5 text-sm leading-[1.65] text-[var(--v04-muted)]">
+                      {route.desc}
+                    </p>
+                  </div>
+
+                  <div class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--v04-navy)]">
+                    <span>{route.cta}</span>
+                    <span aria-hidden="true">→</span>
+                  </div>
+                </div>
+
+                <!-- Luxury Slide-Up Aurora Overlay (Desktop) -->
+                <div class="v04-next-overlay hidden lg:flex absolute inset-0 z-20 flex-col justify-between gap-4 p-6 sm:p-7 text-white">
+                  <div>
+                    <div class="text-[10.5px] font-bold uppercase tracking-[0.11em] text-sky-200">
+                      {route.tag}
+                    </div>
+                    <h3 class="mt-2 text-xl font-bold leading-snug tracking-[-0.02em] text-white">
+                      {route.title}
+                    </h3>
+                    <p class="mt-2 text-[13.5px] leading-[1.6] text-slate-100/95">
+                      {route.desc}
+                    </p>
+                  </div>
+                  <span class="inline-flex w-fit min-h-[38px] shrink-0 items-center gap-2 rounded-full bg-white px-4.5 py-2 text-[13px] font-bold text-[#001645] shadow-md">
+                    <span>{route.cta}</span>
+                    <span aria-hidden="true">→</span>
+                  </span>
+                </div>
+
+                <span class="v04-next-bar absolute bottom-0 left-0 right-0 h-[3px] z-30" aria-hidden="true" />
+              </a>
+            ))}
+          </div>
         </div>
-      ))}
+      </div>
+
+      <!-- Right Column: Refined Editorial Anchor -->
+      <div class="lg:col-span-5 order-1 lg:order-2">
+        <div class="mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-[var(--v04-navy)]/15 bg-[var(--v04-navy)]/[0.05] px-3.5 py-1 text-[10px] sm:text-[11px] font-bold tracking-[0.1em] uppercase text-[var(--v04-navy)]">
+          <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--v04-signal)]" aria-hidden="true"></span>
+          <span class="truncate">Choose Your Next Step</span>
+        </div>
+
+        <h2 class="text-[clamp(2rem,3.4vw,3rem)] font-bold leading-[1.07] tracking-[-0.03em] text-[var(--v04-navy)]">
+          What would you like
+          <span class="v04-delivery-accent block mt-1">
+            to move forward?
+          </span>
+        </h2>
+
+        <p class="mt-5 text-[15.5px] sm:text-[16.5px] leading-[1.7] text-[var(--v04-muted)] max-w-[42ch]">
+          Start with the challenge you are trying to solve. Whether scoping a single AI workflow, strengthening readiness, or extending engineering capacity, we begin with clarity and measurable boundaries.
+        </p>
+
+        <div class="mt-7 pt-6 border-t border-[var(--v04-border)] flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold tracking-[0.04em] text-[var(--v04-muted)]">
+          <span class="inline-flex items-center gap-2">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#2563EB]" aria-hidden="true"></span>
+            <span>Scoped First Step</span>
+          </span>
+          <span class="inline-flex items-center gap-2">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#2563EB]" aria-hidden="true"></span>
+            <span>Human Accountability</span>
+          </span>
+          <span class="inline-flex items-center gap-2">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#2563EB]" aria-hidden="true"></span>
+            <span>Direct Engineering Team</span>
+          </span>
+        </div>
+
+        <div class="mt-7">
+          <V04Button href="/contact/" variant="primary" class="group">
+            <span>Start a Conversation</span>
+            <span class="inline-block transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
+          </V04Button>
+        </div>
+      </div>
     </div>
   </V04Container>
 </V04Section>
@@ -576,6 +804,8 @@ const nextRoutes = [
   @media (prefers-reduced-motion: reduce) {
     .v04-ind-overlay,
     .v04-ind-base,
+    .v04-next-overlay,
+    .v04-next-base,
     .v04-delivery-card,
     .v04-delivery-badge {
       transition: none !important;
@@ -584,6 +814,68 @@ const nextRoutes = [
     .v04-delivery-card {
       opacity: 1 !important;
       transform: none !important;
+    }
+  }
+
+  /* =====================================================================
+     CHOOSE YOUR NEXT STEP — Luxury Overlay Masonry Cards
+     ===================================================================== */
+  .v04-next-card-light {
+    background: #FFFFFF;
+    border: 1px solid rgba(0, 22, 69, 0.09);
+    box-shadow: 0 12px 34px -14px rgba(0, 22, 69, 0.08);
+  }
+
+  :global(.v04-root[data-v04-theme="dark"]) .v04-next-card-light {
+    background: #0D1B3E;
+    border-color: rgba(148, 163, 184, 0.18);
+    box-shadow: 0 14px 36px -14px rgba(2, 6, 23, 0.65);
+  }
+
+  .v04-next-card-featured {
+    background:
+      radial-gradient(110% 90% at 100% 0%, rgba(56, 189, 248, 0.25) 0%, transparent 58%),
+      linear-gradient(150deg, #001A57 0%, #072668 55%, #001033 100%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 22px 48px -18px rgba(0, 18, 58, 0.45);
+  }
+
+  .v04-next-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 22px 46px -14px rgba(0, 18, 58, 0.18);
+  }
+
+  .v04-next-bar {
+    background: linear-gradient(90deg, #001645 0%, #2563EB 50%, #38BDF8 100%);
+    opacity: 0.82;
+    transition: opacity 250ms ease;
+  }
+
+  .v04-next-overlay {
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(56, 189, 248, 0.42) 0%, transparent 55%),
+      radial-gradient(95% 85% at 0% 100%, rgba(99, 102, 241, 0.36) 0%, transparent 60%),
+      linear-gradient(145deg, #001A57 0%, #0A2E7A 48%, #00123A 100%);
+    transform: translateY(102%);
+    opacity: 0;
+    transition:
+      transform 420ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 280ms ease;
+  }
+
+  @media (hover: hover) {
+    .v04-next-card:hover .v04-next-base,
+    .v04-next-card:focus-visible .v04-next-base {
+      opacity: 0;
+    }
+    .v04-next-card:hover .v04-next-overlay,
+    .v04-next-card:focus-visible .v04-next-overlay {
+      transform: translateY(0%);
+      opacity: 1;
+    }
+    .v04-next-card:hover .v04-next-bar,
+    .v04-next-card:focus-visible .v04-next-bar {
+      opacity: 1;
     }
   }
 

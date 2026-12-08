@@ -1,0 +1,153 @@
+name: Turbify Backup, Compare & Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "Mode: backup-and-compare (read-only) or deploy"
+        required: true
+        default: "backup-and-compare"
+        type: choice
+        options:
+          - backup-and-compare
+          - deploy
+      remote_dir:
+        description: "Remote directory relative to FTP root (use / if FTP account root is public_html)"
+        required: true
+        default: "/"
+        type: string
+
+jobs:
+  turbify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies & build V04
+        env:
+          ASTRO_TELEMETRY_DISABLED: "1"
+        run: |
+          npm install
+          npx astro check
+          npm run build
+          if grep -rn "preview/04" src/ dist/; then
+            echo "ERROR: Found preview/04 in src/ or dist/"
+            exit 1
+          fi
+
+      - name: Install lftp
+        run: sudo apt-get update && sudo apt-get install -y lftp
+
+      - name: Backup current Turbify public_html (excluding nag-bk/)
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          REMOTE_DIR: ${{ inputs.remote_dir }}
+        run: |
+          mkdir -p turbify-backup
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" <<'EOF'
+          set ftp:ssl-allow true
+          set ssl:verify-certificate false
+          set ftp:passive-mode true
+          set net:timeout 30
+          set net:max-retries 3
+          echo "=== Top-level remote listing ==="
+          cls -la "${REMOTE_DIR}"
+          mirror --verbose --parallel=4 --exclude-glob nag-bk/ --exclude-glob nag-bk/** --exclude-glob .well-known/ --exclude-glob cgi-bin/ "${REMOTE_DIR}" ./turbify-backup
+          bye
+          EOF
+
+      - name: Upload Turbify backup artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: turbify-public-html-backup-${{ github.run_number }}
+          path: turbify-backup/
+          retention-days: 30
+
+      - name: Compare Turbify public_html vs V04 dist/
+        run: |
+          python3 - <<'PY'
+          import hashlib, os
+
+          def walk_hashes(root):
+              out = {}
+              for dp, dn, fns in os.walk(root):
+                  dn[:] = sorted(d for d in dn if d not in ("nag-bk", ".well-known", "cgi-bin"))
+                  for fn in sorted(fns):
+                      full = os.path.join(dp, fn)
+                      rel = os.path.relpath(full, root).replace(os.sep, "/")
+                      h = hashlib.sha256()
+                      with open(full, "rb") as f:
+                          for chunk in iter(lambda: f.read(65536), b""):
+                              h.update(chunk)
+                      out[rel] = (h.hexdigest(), os.path.getsize(full))
+              return out
+
+          remote = walk_hashes("turbify-backup")
+          local = walk_hashes("dist")
+
+          identical = sorted(k for k in local if k in remote and local[k][0] == remote[k][0])
+          modified = sorted(k for k in local if k in remote and local[k][0] != remote[k][0])
+          new_in_v04 = sorted(k for k in local if k not in remote)
+          extra_on_server = sorted(k for k in remote if k not in local)
+
+          lines = [
+              "## Turbify `public_html/` vs V04 `dist/` Comparison",
+              "",
+              f"- **Current server files (excluding `nag-bk/`):** {len(remote)}",
+              f"- **V04 `dist/` files:** {len(local)}",
+              f"- **Identical (same content):** {len(identical)}",
+              f"- **Modified (same path, different content):** {len(modified)}",
+              f"- **New in V04 (not on server yet):** {len(new_in_v04)}",
+              f"- **Extra on server (not in V04 `dist/`):** {len(extra_on_server)}",
+              "",
+          ]
+
+          def add_list(title, items, limit=60):
+              lines.append(f"### {title} ({len(items)})")
+              if not items:
+                  lines.append("_None_")
+              else:
+                  for p in items[:limit]:
+                      lines.append(f"- `{p}`")
+                  if len(items) > limit:
+                      lines.append(f"- _...and {len(items) - limit} more_")
+              lines.append("")
+
+          add_list("Modified Files", modified)
+          add_list("New in V04", new_in_v04)
+          add_list("Extra Files Currently on Server", extra_on_server)
+          add_list("Identical Files", identical)
+
+          report = "\n".join(lines)
+          print(report)
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary_path:
+              with open(summary_path, "a", encoding="utf-8") as sf:
+                  sf.write(report + "\n")
+          PY
+
+      - name: Deploy V04 dist/ to Turbify (excluding nag-bk/)
+        if: inputs.action == 'deploy'
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          REMOTE_DIR: ${{ inputs.remote_dir }}
+        run: |
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" <<'EOF'
+          set ftp:ssl-allow true
+          set ssl:verify-certificate false
+          set ftp:passive-mode true
+          set net:timeout 30
+          set net:max-retries 3
+          mirror -R --verbose --parallel=4 --exclude-glob nag-bk/ --exclude-glob nag-bk/** --exclude-glob .well-known/ --exclude-glob cgi-bin/ ./dist "${REMOTE_DIR}"
+          bye
+          EOF

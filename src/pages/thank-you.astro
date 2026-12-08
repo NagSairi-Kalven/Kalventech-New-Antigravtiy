@@ -31,64 +31,150 @@ const nextSteps = [
 >
   <V04Section surface="grid" spacing="compact">
     <V04Container width="reading">
-      <div class="v04-showcase-panel p-7 sm:p-10 md:p-12 text-center">
-        <div
-          class="mx-auto inline-flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 shadow-sm"
-          aria-hidden="true"
-        >
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20 6 9 17l-5-5" />
-          </svg>
-        </div>
+      <div class="v04-showcase-panel overflow-hidden">
+        <!-- Premium Ambient Confirmation Header -->
+        <div class="v04-ty-hero relative px-6 pt-12 pb-10 sm:px-10 md:px-12 text-center">
+          <div class="flex flex-col items-center">
+            <!-- Layered Animated Success Medallion -->
+            <div class="v04-ty-medallion relative flex h-20 w-20 items-center justify-center">
+              <span class="v04-ty-halo absolute inset-0 rounded-full" aria-hidden="true"></span>
+              <span
+                class="relative z-10 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-[#001E5F] to-[#001645] text-white shadow-[0_12px_28px_rgba(0,30,95,0.28)] ring-4 ring-white/90"
+                aria-hidden="true"
+              >
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path class="v04-ty-check" d="M20 6 9 17l-5-5" />
+                </svg>
+              </span>
+            </div>
 
-        <div class="mt-5 inline-flex items-center gap-2 rounded-full bg-[var(--v04-surface-subtle)] border border-[var(--v04-border)] px-3.5 py-1 text-xs font-bold tracking-[0.08em] uppercase text-[var(--v04-navy)]">
-          <span class="h-1.5 w-1.5 rounded-full bg-[var(--v04-signal)]" aria-hidden="true"></span>
-          <span id="v04-ty-intent">Inquiry Received</span>
-        </div>
+            <!-- Status Pill (Cleanly Stacked Below Emblem) -->
+            <div class="mt-6 inline-flex items-center gap-2 rounded-full bg-white/90 border border-[var(--v04-border-strong)] px-4 py-1.5 text-[11px] font-bold tracking-[0.1em] uppercase text-[var(--v04-navy)] shadow-[0_2px_10px_rgba(0,30,95,0.06)] backdrop-blur-sm">
+              <span class="relative flex h-2 w-2" aria-hidden="true">
+                <span class="v04-ty-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+              </span>
+              <span id="v04-ty-intent">Inquiry Received</span>
+            </div>
 
-        <h1
-          id="v04-ty-heading"
-          class="mt-5 text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.1] tracking-[-0.025em] text-[var(--v04-navy)]"
-        >
-          Thank you for reaching out.
-        </h1>
+            <!-- Headline & Subcopy -->
+            <h1
+              id="v04-ty-heading"
+              class="mt-5 text-[clamp(2rem,4.2vw,3.125rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[var(--v04-navy)]"
+            >
+              Thank you for reaching out.
+            </h1>
 
-        <p class="mx-auto mt-4 max-w-[52ch] text-base md:text-lg leading-[1.65] text-[var(--v04-muted)]">
-          Your message has been delivered to our team. We review every submission directly and respond within 1 business day.
-        </p>
-
-        <div class="v04-showcase-well mt-8 p-5 sm:p-6 text-left">
-          <div class="text-xs font-bold tracking-[0.08em] uppercase text-[var(--v04-navy)] mb-4">
-            What Happens Next
+            <p class="mx-auto mt-4 max-w-[50ch] text-base md:text-lg leading-[1.65] text-[var(--v04-muted)]">
+              Your message has been delivered to our engineering team. We review every submission directly and respond within <strong class="font-semibold text-[var(--v04-ink)]">1 business day</strong>.
+            </p>
           </div>
-          <div class="grid gap-4 sm:grid-cols-3">
-            {nextSteps.map((item) => (
-              <div class="rounded-[12px] border border-[var(--v04-border)] bg-white p-4">
-                <div class="font-mono text-xs font-bold text-[var(--v04-signal-aa)]">{item.step}</div>
-                <h2 class="mt-1.5 text-sm font-bold text-[var(--v04-navy)]">{item.title}</h2>
-                <p class="mt-1.5 text-xs leading-relaxed text-[var(--v04-muted)]">{item.body}</p>
-              </div>
-            ))}
+        </div>
+
+        <!-- Subtle Hairline Divider -->
+        <div class="h-px w-full bg-gradient-to-r from-transparent via-[var(--v04-border-strong)] to-transparent" aria-hidden="true"></div>
+
+        <!-- Body: Next Steps & Actions -->
+        <div class="px-6 py-8 sm:px-10 md:px-12 text-center">
+          <div class="v04-showcase-well p-5 sm:p-6 text-left">
+            <div class="text-xs font-bold tracking-[0.08em] uppercase text-[var(--v04-navy)] mb-4">
+              What Happens Next
+            </div>
+            <div class="grid gap-4 sm:grid-cols-3">
+              {nextSteps.map((item) => (
+                <div class="rounded-[12px] border border-[var(--v04-border)] bg-white p-4 shadow-[0_4px_14px_rgba(0,30,95,0.04)]">
+                  <div class="font-mono text-xs font-bold text-[var(--v04-signal-aa)]">{item.step}</div>
+                  <h2 class="mt-1.5 text-sm font-bold text-[var(--v04-navy)]">{item.title}</h2>
+                  <p class="mt-1.5 text-xs leading-relaxed text-[var(--v04-muted)]">{item.body}</p>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
 
-        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <V04Button href={url('/')} variant="primary">Return to Home</V04Button>
-          <V04Button href={url('/applied-ai/')} variant="secondary">Explore Applied AI</V04Button>
-          <V04Button href={url('/how-we-work/')} variant="ghost">How We Work →</V04Button>
-        </div>
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <V04Button href={url('/')} variant="primary">Return to Home</V04Button>
+            <V04Button href={url('/applied-ai/')} variant="secondary">Explore Applied AI</V04Button>
+            <V04Button href={url('/how-we-work/')} variant="ghost">How We Work →</V04Button>
+          </div>
 
-        <p class="mt-6 text-xs text-[var(--v04-muted)]">
-          Need to add context right away? Email us directly at{' '}
-          <a href="mailto:info@kalventech.com" class="font-semibold text-[var(--v04-navy)] underline underline-offset-4">
-            info@kalventech.com
-          </a>
-          .
-        </p>
+          <p class="mt-6 text-xs text-[var(--v04-muted)]">
+            Need to add context right away? Email us directly at{' '}
+            <a href="mailto:info@kalventech.com" class="font-semibold text-[var(--v04-navy)] underline underline-offset-4">
+              info@kalventech.com
+            </a>
+            .
+          </p>
+        </div>
       </div>
     </V04Container>
   </V04Section>
 </V04Layout>
+
+<style>
+  .v04-ty-hero {
+    background:
+      radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.16) 0%, transparent 60%),
+      radial-gradient(circle at 50% 22%, rgba(52, 211, 153, 0.12) 0%, transparent 48%),
+      linear-gradient(180deg, #F5F9FF 0%, #FFFFFF 100%);
+  }
+
+  :global(.v04-root[data-v04-theme="dark"]) .v04-ty-hero {
+    background:
+      radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.18) 0%, transparent 60%),
+      radial-gradient(circle at 50% 22%, rgba(52, 211, 153, 0.12) 0%, transparent 48%),
+      linear-gradient(180deg, #102452 0%, #0D1B3E 100%);
+  }
+
+  .v04-ty-halo {
+    background: radial-gradient(circle, rgba(52, 211, 153, 0.34) 0%, rgba(56, 189, 248, 0.18) 55%, transparent 72%);
+    animation: v04-ty-breathe 3.2s ease-in-out infinite;
+  }
+
+  .v04-ty-check {
+    stroke-dasharray: 28;
+    stroke-dashoffset: 28;
+    animation: v04-ty-draw 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards;
+  }
+
+  .v04-ty-ping {
+    animation: v04-ty-dot-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  @keyframes v04-ty-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes v04-ty-breathe {
+    0%, 100% {
+      transform: scale(1);
+      opacity: 0.85;
+    }
+    50% {
+      transform: scale(1.18);
+      opacity: 0.4;
+    }
+  }
+
+  @keyframes v04-ty-dot-ping {
+    75%, 100% {
+      transform: scale(2.1);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .v04-ty-check {
+      stroke-dashoffset: 0;
+      animation: none;
+    }
+    .v04-ty-halo,
+    .v04-ty-ping {
+      animation: none;
+    }
+  }
+</style>
 
 <script>
   (() => {

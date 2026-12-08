@@ -1,0 +1,25 @@
+---
+interface Props {
+  label?: string;
+  tone?: 'info' | 'caution';
+  class?: string;
+}
+
+const {
+  label = 'Scope & Governance Notice',
+  tone = 'info',
+  class: className = '',
+} = Astro.props;
+
+const toneClass =
+  tone === 'caution'
+    ? 'border-l-4 border-l-[var(--v04-signal-aa)] bg-red-50/70 border-y border-r border-red-200/80'
+    : 'border-l-4 border-l-[var(--v04-navy)] bg-white border-y border-r border-[var(--v04-border)]';
+---
+
+<aside role="note" aria-label={label} class:list={['rounded-r-[6px] p-4 md:p-5 text-sm text-[var(--v04-ink)]', toneClass, className]}>
+  <div class="text-xs font-bold tracking-[0.08em] uppercase text-[var(--v04-navy)] mb-1">{label}</div>
+  <div class="leading-relaxed text-[var(--v04-muted)]">
+    <slot />
+  </div>
+</aside>

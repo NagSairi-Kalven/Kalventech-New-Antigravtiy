@@ -1,0 +1,36 @@
+---
+interface Props {
+  id?: string;
+  surface?: 'canvas' | 'white' | 'midnight' | 'grid';
+  spacing?: 'default' | 'compact' | 'none';
+  class?: string;
+}
+
+const {
+  id,
+  surface = 'canvas',
+  spacing = 'default',
+  class: className = '',
+} = Astro.props;
+
+const surfaceClass = {
+  canvas: 'bg-[var(--v04-canvas)] text-[var(--v04-ink)]',
+  white: 'bg-[var(--v04-white)] text-[var(--v04-ink)]',
+  midnight: 'bg-[var(--v04-midnight)] text-[var(--v04-white)]',
+  grid: 'v04-blueprint-grid text-[var(--v04-ink)]',
+}[surface];
+
+const spacingClass = {
+  default: 'py-14 md:py-24',
+  compact: 'py-10 md:py-16',
+  none: '',
+}[spacing];
+---
+
+<section
+  id={id}
+  data-v04-surface={surface}
+  class:list={[surfaceClass, spacingClass, className]}
+>
+  <slot />
+</section>

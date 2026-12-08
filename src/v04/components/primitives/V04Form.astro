@@ -1,0 +1,177 @@
+---
+import V04Button from './V04Button.astro';
+import { assetUrl } from '../../lib/url';
+
+interface Props {
+  formId?: string;
+  submitLabel?: string;
+  intentContext?: string;
+}
+
+const {
+  formId = 'v04-inquiry-form',
+  submitLabel = 'Submit Request',
+  intentContext = 'General Engineering / Contact',
+} = Astro.props;
+
+const defaultIntent =
+  intentContext.toLowerCase().includes('engineer')
+    ? 'Engineering Talent'
+    : intentContext.toLowerCase().includes('opportunity')
+      ? 'AI Opportunity Review'
+      : intentContext.toLowerCase().includes('readiness') || intentContext.toLowerCase().includes('compliance')
+        ? 'Compliance Readiness'
+        : 'General Engineering / Contact';
+---
+
+<form id={formId} data-v04-sandbox-form data-v04-endpoint={assetUrl('/mail.php')} class="space-y-5 rounded-[8px] border border-[var(--v04-border)] bg-white p-6 md:p-8" novalidate>
+  <p class="text-xs text-[var(--v04-muted)]">
+    Please share a high-level summary of your workflow or engineering goals. Do not include confidential files or CUI.
+  </p>
+
+  <div class="hidden" aria-hidden="true">
+    <label for={`${formId}-company-site`}>Leave this empty</label>
+    <input id={`${formId}-company-site`} name="company_website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="grid gap-5 md:grid-cols-2">
+    <div>
+      <label for={`${formId}-name`} class="block text-sm font-semibold text-[var(--v04-navy)]">Full Name *</label>
+      <input id={`${formId}-name`} name="name" type="text" required autocomplete="name" class="mt-1.5 w-full min-h-[44px] rounded-[6px] border border-[var(--v04-border-strong)] px-3.5 py-2 text-sm text-[var(--v04-ink)]" />
+    </div>
+    <div>
+      <label for={`${formId}-email`} class="block text-sm font-semibold text-[var(--v04-navy)]">Work Email *</label>
+      <input id={`${formId}-email`} name="email" type="email" required autocomplete="email" class="mt-1.5 w-full min-h-[44px] rounded-[6px] border border-[var(--v04-border-strong)] px-3.5 py-2 text-sm text-[var(--v04-ink)]" />
+    </div>
+  </div>
+
+  <div class="grid gap-5 md:grid-cols-2">
+    <div>
+      <label for={`${formId}-org`} class="block text-sm font-semibold text-[var(--v04-navy)]">Company / Organization *</label>
+      <input id={`${formId}-org`} name="organization" type="text" required autocomplete="organization" class="mt-1.5 w-full min-h-[44px] rounded-[6px] border border-[var(--v04-border-strong)] px-3.5 py-2 text-sm text-[var(--v04-ink)]" />
+    </div>
+    <div>
+      <label for={`${formId}-intent`} class="block text-sm font-semibold text-[var(--v04-navy)]">Inquiry Intent *</label>
+      <select id={`${formId}-intent`} name="intent" data-v04-intent-select class="mt-1.5 w-full min-h-[44px] rounded-[6px] border border-[var(--v04-border-strong)] bg-white px-3 text-sm text-[var(--v04-ink)]">
+        <option value="AI Opportunity Review" selected={defaultIntent === 'AI Opportunity Review'}>AI Opportunity Review</option>
+        <option value="Compliance Readiness" selected={defaultIntent === 'Compliance Readiness'}>Compliance Readiness</option>
+        <option value="Engineering Talent" selected={defaultIntent === 'Engineering Talent'}>Engineering Talent</option>
+        <option value="General Engineering / Contact" selected={defaultIntent === 'General Engineering / Contact'}>General Engineering / Contact</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Conditional: Engineering Talent fields -->
+  <div data-v04-talent-fields hidden={defaultIntent !== 'Engineering Talent'} class="grid gap-4 md:grid-cols-3 rounded-[6px] border border-[var(--v04-border)] bg-[var(--v04-canvas)] p-4">
+    <div>
+      <label for={`${formId}-role`} class="block text-xs font-semibold text-[var(--v04-navy)]">Target Role</label>
+      <input id={`${formId}-role`} name="role" type="text" placeholder="e.g. Senior Backend" class="mt-1 w-full min-h-[44px] rounded-[6px] border border-[var(--v04-border-strong)] bg-white px-3 text-sm" />
+    </div>
+    <div>
+      <label for={`${formId}-skills`} class="block text-xs font-semibold text-[var(--v04-navy)]">Core Skills</label>
+      <input id={`${formId}-skills`} name="skills" type="text" placeholder="e.g. TypeScript, SQL" class="mt-1 w-full min-h-[44px] rounded-[6px] border border-[var(--v04-border-strong)] bg-white px-3 text-sm" />
+    </div>
+    <div>
+      <label for={`${formId}-duration`} class="block text-xs font-semibold text-[var(--v04-navy)]">Duration &amp; Start</label>
+      <input id={`${formId}-duration`} name="duration" type="text" placeholder="e.g. 6 months" class="mt-1 w-full min-h-[44px] rounded-[6px] border border-[var(--v04-border-strong)] bg-white px-3 text-sm" />
+    </div>
+  </div>
+
+  <!-- Conditional: Compliance Readiness fields -->
+  <div data-v04-readiness-fields hidden={defaultIntent !== 'Compliance Readiness'} class="rounded-[6px] border border-[var(--v04-border)] bg-[var(--v04-canvas)] p-4">
+    <label for={`${formId}-framework`} class="block text-xs font-semibold text-[var(--v04-navy)]">High-Level Framework &amp; Scope (No CUI / Sensitive Uploads)</label>
+    <input id={`${formId}-framework`} name="framework" type="text" placeholder="e.g. SOC 2 Type II readiness, NIST 800-171 gap review" class="mt-1 w-full min-h-[44px] rounded-[6px] border border-[var(--v04-border-strong)] bg-white px-3 text-sm" />
+  </div>
+
+  <div>
+    <label for={`${formId}-details`} class="block text-sm font-semibold text-[var(--v04-navy)]">Brief Non-Confidential Challenge *</label>
+    <textarea id={`${formId}-details`} name="details" rows="4" required class="mt-1.5 w-full rounded-[6px] border border-[var(--v04-border-strong)] p-3.5 text-sm text-[var(--v04-ink)]"></textarea>
+  </div>
+
+  <div class="flex items-start gap-3">
+    <input id={`${formId}-consent`} name="consent" type="checkbox" required class="mt-1 h-4 w-4 rounded border-[var(--v04-border-strong)]" />
+    <label for={`${formId}-consent`} class="text-xs leading-relaxed text-[var(--v04-muted)]">
+      I agree to be contacted by KalvenTech regarding this request. Communications are scoped strictly to this inquiry.
+    </label>
+  </div>
+
+  <div data-v04-form-status role="status" aria-live="polite" class="hidden rounded-[6px] p-3.5 text-xs font-semibold"></div>
+
+  <V04Button type="submit" variant="primary">{submitLabel}</V04Button>
+</form>
+
+<script>
+  (() => {
+    document.querySelectorAll<HTMLFormElement>('[data-v04-sandbox-form]').forEach((form) => {
+      const select = form.querySelector<HTMLSelectElement>('[data-v04-intent-select]');
+      const talentBox = form.querySelector<HTMLElement>('[data-v04-talent-fields]');
+      const readinessBox = form.querySelector<HTMLElement>('[data-v04-readiness-fields]');
+      const statusBox = form.querySelector<HTMLElement>('[data-v04-form-status]');
+
+      function syncIntent() {
+        if (!select) return;
+        if (talentBox) talentBox.hidden = select.value !== 'Engineering Talent';
+        if (readinessBox) readinessBox.hidden = select.value !== 'Compliance Readiness';
+      }
+      select?.addEventListener('change', syncIntent);
+      syncIntent();
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!statusBox) return;
+        const data = new FormData(form);
+        const honeypot = String(data.get('company_website') || '').trim();
+        if (honeypot) return;
+
+        const name = String(data.get('name') || '').trim();
+        const email = String(data.get('email') || '').trim();
+        const org = String(data.get('organization') || '').trim();
+        const intent = String(data.get('intent') || 'General Engineering / Contact').trim();
+        const details = String(data.get('details') || '').trim();
+        const consent = form.querySelector<HTMLInputElement>('input[name="consent"]')?.checked;
+        const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+        statusBox.classList.remove('hidden', 'bg-red-50', 'text-[var(--v04-signal-aa)]', 'border', 'border-red-200', 'bg-sky-50', 'text-[var(--v04-navy)]', 'border-sky-200');
+        if (!name || !emailOk || !org || !details || !consent) {
+          statusBox.textContent = 'Please complete all required fields with a valid work email and consent checkbox.';
+          statusBox.classList.add('bg-red-50', 'text-[var(--v04-signal-aa)]', 'border', 'border-red-200');
+          return;
+        }
+
+        const extra: string[] = [];
+        if (intent === 'Engineering Talent') {
+          const role = String(data.get('role') || '').trim();
+          const skills = String(data.get('skills') || '').trim();
+          const duration = String(data.get('duration') || '').trim();
+          if (role) extra.push(`Role: ${role}`);
+          if (skills) extra.push(`Skills: ${skills}`);
+          if (duration) extra.push(`Duration: ${duration}`);
+        } else if (intent === 'Compliance Readiness') {
+          const fw = String(data.get('framework') || '').trim();
+          if (fw) extra.push(`Framework/Scope: ${fw}`);
+        }
+
+        const payload = new FormData();
+        payload.append('full_name', name);
+        payload.append('work_email', email);
+        payload.append('company_name', org);
+        payload.append('project_area', intent);
+        payload.append('project_context', extra.length ? `${details}\n\n[${extra.join(' | ')}]` : details);
+        payload.append('company_fax', '');
+
+        const endpoint = form.dataset.v04Endpoint || '/mail.php';
+        try {
+          const res = await fetch(endpoint, { method: 'POST', body: payload });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          statusBox.textContent = `Thank you, ${name}. Your "${intent}" inquiry has been submitted. Our team will respond shortly.`;
+          statusBox.classList.add('bg-sky-50', 'text-[var(--v04-navy)]', 'border', 'border-sky-200');
+          form.reset();
+          syncIntent();
+        } catch {
+          statusBox.textContent = 'Unable to send right now. Please try again or email info@kalventech.com.';
+          statusBox.classList.add('bg-red-50', 'text-[var(--v04-signal-aa)]', 'border', 'border-red-200');
+        }
+      });
+    });
+  })();
+</script>

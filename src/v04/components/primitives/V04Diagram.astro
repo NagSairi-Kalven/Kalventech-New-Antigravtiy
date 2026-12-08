@@ -1,0 +1,39 @@
+---
+interface Props {
+  title: string;
+  caption?: string;
+  textAlternative: string;
+  tone?: 'light' | 'dark';
+  class?: string;
+}
+
+const {
+  title,
+  caption,
+  textAlternative,
+  tone = 'light',
+  class: className = '',
+} = Astro.props;
+
+const isDark = tone === 'dark';
+const frameClass = isDark
+  ? 'bg-white/5 border border-white/15 text-white'
+  : 'bg-white border border-[var(--v04-border)] text-[var(--v04-ink)]';
+---
+
+<figure class:list={['rounded-[8px] p-5 md:p-6', frameClass, className]}>
+  <div class="mb-3 flex items-center justify-between gap-4">
+    <figcaption class:list={['text-xs font-bold tracking-[0.08em] uppercase', isDark ? 'text-sky-300' : 'text-[var(--v04-muted)]']}>
+      {title}
+    </figcaption>
+    {caption && (
+      <span class:list={['text-[11px] font-mono', isDark ? 'text-slate-300' : 'text-[var(--v04-muted)]']}>
+        {caption}
+      </span>
+    )}
+  </div>
+  <div class="w-full overflow-hidden">
+    <slot />
+  </div>
+  <p class="sr-only">{textAlternative}</p>
+</figure>

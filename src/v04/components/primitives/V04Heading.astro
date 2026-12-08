@@ -1,0 +1,58 @@
+---
+interface Props {
+  level?: 'h1' | 'h2' | 'h3' | 'h4';
+  eyebrow?: string;
+  signalDot?: boolean;
+  lead?: string;
+  tone?: 'light' | 'dark';
+  align?: 'left' | 'center';
+  class?: string;
+}
+
+const {
+  level = 'h2',
+  eyebrow,
+  signalDot = false,
+  lead,
+  tone = 'light',
+  align = 'left',
+  class: className = '',
+} = Astro.props;
+
+const Tag = level;
+const isDark = tone === 'dark';
+
+const headingSize = {
+  h1: 'text-[clamp(2.25rem,4.4vw,3.75rem)] leading-[1.08] tracking-[-0.025em] font-bold',
+  h2: 'text-[clamp(1.625rem,3vw,2.5rem)] leading-[1.15] tracking-[-0.02em] font-bold',
+  h3: 'text-[clamp(1.25rem,2vw,1.5rem)] leading-[1.25] tracking-[-0.015em] font-semibold',
+  h4: 'text-lg leading-[1.35] font-semibold',
+}[level];
+
+const titleColor = isDark ? 'text-white' : 'text-[var(--v04-navy)]';
+const eyebrowColor = isDark ? 'text-sky-300' : 'text-[var(--v04-navy)]';
+const leadColor = isDark ? 'text-slate-300' : 'text-[var(--v04-muted)]';
+const alignClass = align === 'center' ? 'text-center mx-auto' : 'text-left';
+---
+
+<div class:list={[alignClass, className]}>
+  {eyebrow && (
+    <div
+      class:list={[
+        'mb-3 inline-flex items-center gap-2 text-xs font-bold tracking-[0.1em] uppercase',
+        eyebrowColor,
+      ]}
+    >
+      {signalDot && <span class="inline-block h-1.5 w-1.5 rounded-full bg-[var(--v04-signal)]" aria-hidden="true" />}
+      <span>{eyebrow}</span>
+    </div>
+  )}
+  <Tag class:list={[headingSize, titleColor]}>
+    <slot />
+  </Tag>
+  {lead && (
+    <p class:list={['mt-4 max-w-[62ch] text-base md:text-lg leading-[1.65]', leadColor, align === 'center' && 'mx-auto']}>
+      {lead}
+    </p>
+  )}
+</div>

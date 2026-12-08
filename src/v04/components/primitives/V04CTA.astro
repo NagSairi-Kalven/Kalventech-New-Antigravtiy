@@ -1,0 +1,48 @@
+---
+import V04Button from './V04Button.astro';
+import V04Container from './V04Container.astro';
+import V04Section from './V04Section.astro';
+
+interface Props {
+  eyebrow?: string;
+  heading: string;
+  body?: string;
+  primaryLabel: string;
+  primaryHref: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+}
+
+const {
+  eyebrow = 'Next Step',
+  heading,
+  body,
+  primaryLabel,
+  primaryHref,
+  secondaryLabel,
+  secondaryHref,
+} = Astro.props;
+---
+
+<V04Section surface="midnight" spacing="compact" class="border-b border-white/15">
+  <V04Container>
+    <div class="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+      <div class="max-w-2xl">
+        <div class="text-xs font-bold tracking-[0.1em] uppercase text-sky-300">{eyebrow}</div>
+        <h2 class="mt-2 text-2xl md:text-3xl font-bold text-white leading-tight">{heading}</h2>
+        {body && <p class="mt-3 text-base text-slate-300 leading-relaxed">{body}</p>}
+      </div>
+      <div class="flex flex-wrap gap-3 shrink-0">
+        <V04Button href={primaryHref} variant="inverse">{primaryLabel}</V04Button>
+        {secondaryLabel && secondaryHref && (
+          <a
+            href={secondaryHref}
+            class="inline-flex min-h-[44px] items-center justify-center rounded-[6px] border border-white/30 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10 no-underline"
+          >
+            {secondaryLabel}
+          </a>
+        )}
+      </div>
+    </div>
+  </V04Container>
+</V04Section>

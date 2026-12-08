@@ -1,0 +1,112 @@
+---
+import V04Layout from '../v04/layouts/V04Layout.astro';
+import V04Section from '../v04/components/primitives/V04Section.astro';
+import V04Container from '../v04/components/primitives/V04Container.astro';
+import V04Button from '../v04/components/primitives/V04Button.astro';
+import { url } from '../v04/lib/url';
+
+const nextSteps = [
+  {
+    step: '01',
+    title: 'Engineering Review',
+    body: 'Our engineering leads in Schaumburg, IL review your inquiry and operational context.',
+  },
+  {
+    step: '02',
+    title: 'Direct Response Within 1 Business Day',
+    body: 'We follow up with focused questions or a brief discovery call slot tailored to your goals.',
+  },
+  {
+    step: '03',
+    title: 'Scoped Starting Point',
+    body: 'Before any build begins, we align on workflow boundaries, human review gates, and system fit.',
+  },
+];
+---
+
+<V04Layout
+  title="Thank You | KalvenTech"
+  description="Your inquiry has been received by the KalvenTech engineering team."
+  noindex={true}
+>
+  <V04Section surface="grid" spacing="compact">
+    <V04Container width="reading">
+      <div class="v04-showcase-panel p-7 sm:p-10 md:p-12 text-center">
+        <div
+          class="mx-auto inline-flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 shadow-sm"
+          aria-hidden="true"
+        >
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
+        </div>
+
+        <div class="mt-5 inline-flex items-center gap-2 rounded-full bg-[var(--v04-surface-subtle)] border border-[var(--v04-border)] px-3.5 py-1 text-xs font-bold tracking-[0.08em] uppercase text-[var(--v04-navy)]">
+          <span class="h-1.5 w-1.5 rounded-full bg-[var(--v04-signal)]" aria-hidden="true"></span>
+          <span id="v04-ty-intent">Inquiry Received</span>
+        </div>
+
+        <h1
+          id="v04-ty-heading"
+          class="mt-5 text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.1] tracking-[-0.025em] text-[var(--v04-navy)]"
+        >
+          Thank you for reaching out.
+        </h1>
+
+        <p class="mx-auto mt-4 max-w-[52ch] text-base md:text-lg leading-[1.65] text-[var(--v04-muted)]">
+          Your message has been delivered to our team. We review every submission directly and respond within 1 business day.
+        </p>
+
+        <div class="v04-showcase-well mt-8 p-5 sm:p-6 text-left">
+          <div class="text-xs font-bold tracking-[0.08em] uppercase text-[var(--v04-navy)] mb-4">
+            What Happens Next
+          </div>
+          <div class="grid gap-4 sm:grid-cols-3">
+            {nextSteps.map((item) => (
+              <div class="rounded-[12px] border border-[var(--v04-border)] bg-white p-4">
+                <div class="font-mono text-xs font-bold text-[var(--v04-signal-aa)]">{item.step}</div>
+                <h2 class="mt-1.5 text-sm font-bold text-[var(--v04-navy)]">{item.title}</h2>
+                <p class="mt-1.5 text-xs leading-relaxed text-[var(--v04-muted)]">{item.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <V04Button href={url('/')} variant="primary">Return to Home</V04Button>
+          <V04Button href={url('/applied-ai/')} variant="secondary">Explore Applied AI</V04Button>
+          <V04Button href={url('/how-we-work/')} variant="ghost">How We Work →</V04Button>
+        </div>
+
+        <p class="mt-6 text-xs text-[var(--v04-muted)]">
+          Need to add context right away? Email us directly at{' '}
+          <a href="mailto:info@kalventech.com" class="font-semibold text-[var(--v04-navy)] underline underline-offset-4">
+            info@kalventech.com
+          </a>
+          .
+        </p>
+      </div>
+    </V04Container>
+  </V04Section>
+</V04Layout>
+
+<script>
+  (() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const rawName = (params.get('name') || '').trim().slice(0, 60);
+      const rawIntent = (params.get('intent') || '').trim().slice(0, 60);
+
+      const heading = document.getElementById('v04-ty-heading');
+      const intentBadge = document.getElementById('v04-ty-intent');
+
+      if (rawName && heading) {
+        const firstName = rawName.split(/\s+/)[0];
+        heading.textContent = `Thank you, ${firstName}.`;
+      }
+      if (rawIntent && intentBadge) {
+        intentBadge.textContent = `${rawIntent} · Received`;
+      }
+    } catch {}
+  })();
+</script>

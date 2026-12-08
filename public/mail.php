@@ -248,6 +248,6 @@ if ($isAjax) {
         ]);
     }
 } else {
-    header('Location: /contact/?status=received');
+    header('Location: /thank-you/');
 }
 exit;

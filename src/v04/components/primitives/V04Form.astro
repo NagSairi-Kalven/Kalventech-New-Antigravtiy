@@ -1,6 +1,6 @@
 ---
 import V04Button from './V04Button.astro';
-import { assetUrl } from '../../lib/url';
+import { assetUrl, url } from '../../lib/url';
 
 interface Props {
   formId?: string;
@@ -24,7 +24,7 @@ const defaultIntent =
         : 'General Engineering / Contact';
 ---
 
-<form id={formId} data-v04-sandbox-form data-v04-endpoint={assetUrl('/mail.php')} class="space-y-5 rounded-[8px] border border-[var(--v04-border)] bg-white p-6 md:p-8" novalidate>
+<form id={formId} data-v04-sandbox-form data-v04-endpoint={assetUrl('/mail.php')} data-v04-thankyou={url('/thank-you/')} class="space-y-5 rounded-[8px] border border-[var(--v04-border)] bg-white p-6 md:p-8" novalidate>
   <p class="text-xs text-[var(--v04-muted)]">
     Please share a high-level summary of your workflow or engineering goals. Do not include confidential files or CUI.
   </p>
@@ -160,14 +160,23 @@ const defaultIntent =
         payload.append('company_fax', '');
 
         const endpoint = form.dataset.v04Endpoint || '/mail.php';
+        const thankYouUrl = form.dataset.v04Thankyou || '/thank-you/';
+        const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+        const originalBtnText = submitBtn?.textContent || '';
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Submitting...';
+        }
         try {
           const res = await fetch(endpoint, { method: 'POST', body: payload });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          statusBox.textContent = `Thank you, ${name}. Your "${intent}" inquiry has been submitted. Our team will respond shortly.`;
-          statusBox.classList.add('bg-sky-50', 'text-[var(--v04-navy)]', 'border', 'border-sky-200');
-          form.reset();
-          syncIntent();
+          const qs = new URLSearchParams({ name, intent }).toString();
+          window.location.assign(`${thankYouUrl}?${qs}`);
         } catch {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalBtnText;
+          }
           statusBox.textContent = 'Unable to send right now. Please try again or email info@kalventech.com.';
           statusBox.classList.add('bg-red-50', 'text-[var(--v04-signal-aa)]', 'border', 'border-red-200');
         }

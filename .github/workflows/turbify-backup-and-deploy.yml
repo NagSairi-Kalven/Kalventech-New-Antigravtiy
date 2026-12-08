@@ -52,15 +52,15 @@ jobs:
           REMOTE_DIR: ${{ inputs.remote_dir }}
         run: |
           mkdir -p turbify-backup
-          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" <<'EOF'
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" <<EOF
           set ftp:ssl-allow true
           set ssl:verify-certificate false
           set ftp:passive-mode true
           set net:timeout 30
           set net:max-retries 3
           echo "=== Top-level remote listing ==="
-          cls -la "${REMOTE_DIR}"
-          mirror --verbose --parallel=4 --exclude-glob nag-bk/ --exclude-glob nag-bk/** --exclude-glob .well-known/ --exclude-glob cgi-bin/ "${REMOTE_DIR}" ./turbify-backup
+          cls -la "$REMOTE_DIR"
+          mirror --verbose --parallel=4 --exclude-glob nag-bk/ --exclude-glob nag-bk/** --exclude-glob .well-known/ --exclude-glob cgi-bin/ "$REMOTE_DIR" ./turbify-backup
           bye
           EOF
 
@@ -142,12 +142,12 @@ jobs:
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           REMOTE_DIR: ${{ inputs.remote_dir }}
         run: |
-          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" <<'EOF'
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" <<EOF
           set ftp:ssl-allow true
           set ssl:verify-certificate false
           set ftp:passive-mode true
           set net:timeout 30
           set net:max-retries 3
-          mirror -R --verbose --parallel=4 --exclude-glob nag-bk/ --exclude-glob nag-bk/** --exclude-glob .well-known/ --exclude-glob cgi-bin/ ./dist "${REMOTE_DIR}"
+          mirror -R --verbose --parallel=4 --exclude-glob nag-bk/ --exclude-glob nag-bk/** --exclude-glob .well-known/ --exclude-glob cgi-bin/ ./dist "$REMOTE_DIR"
           bye
           EOF

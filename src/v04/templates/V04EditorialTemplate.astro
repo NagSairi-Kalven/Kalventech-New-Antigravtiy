@@ -1,0 +1,59 @@
+---
+import V04Layout from '../layouts/V04Layout.astro';
+import V04Section from '../components/primitives/V04Section.astro';
+import V04Container from '../components/primitives/V04Container.astro';
+import V04Heading from '../components/primitives/V04Heading.astro';
+import V04Breadcrumb from '../components/primitives/V04Breadcrumb.astro';
+import V04Button from '../components/primitives/V04Button.astro';
+import V04Disclosure from '../components/primitives/V04Disclosure.astro';
+import V04CTA from '../components/primitives/V04CTA.astro';
+import type { V04Link, V04SectionBlock } from '../types';
+
+interface Props {
+  title: string;
+  description: string;
+  eyebrow: string;
+  headline: string;
+  lead: string;
+  breadcrumbs: V04Link[];
+  sections: V04SectionBlock[];
+  disclosure?: string;
+  primaryCta: V04Link;
+}
+
+const { title, description, eyebrow, headline, lead, breadcrumbs, sections, disclosure, primaryCta } = Astro.props;
+---
+
+<V04Layout title={title} description={description} pageType="article" breadcrumbs={breadcrumbs}>
+  <V04Section surface="grid">
+    <V04Container width="reading">
+      <V04Breadcrumb items={breadcrumbs} class="mb-6" />
+      <V04Heading level="h1" eyebrow={eyebrow} signalDot={true} lead={lead}>{headline}</V04Heading>
+      <div class="mt-7">
+        <V04Button href={primaryCta.href} variant="primary">{primaryCta.label}</V04Button>
+      </div>
+      {disclosure && <V04Disclosure label="Governance Notice" tone="caution" class="mt-6">{disclosure}</V04Disclosure>}
+    </V04Container>
+  </V04Section>
+
+  <V04Section surface="white">
+    <V04Container width="reading">
+      <div class="space-y-10">
+        {sections.map((sec) => (
+          <article id={sec.id} class="border-t border-[var(--v04-border)] pt-6">
+            {sec.eyebrow && <div class="text-xs font-bold tracking-[0.08em] uppercase text-[var(--v04-muted)] mb-2">{sec.eyebrow}</div>}
+            <h2 class="text-xl font-bold text-[var(--v04-navy)]">{sec.heading}</h2>
+            <p class="mt-3 text-base text-[var(--v04-muted)] leading-relaxed">{sec.body}</p>
+            {sec.bullets && sec.bullets.length > 0 && (
+              <ul class="mt-4 space-y-2 text-sm text-[var(--v04-muted)] list-disc pl-5">
+                {sec.bullets.map((b) => <li>{b}</li>)}
+              </ul>
+            )}
+          </article>
+        ))}
+      </div>
+    </V04Container>
+  </V04Section>
+
+  <V04CTA heading="Ready to discuss your next step?" primaryLabel={primaryCta.label} primaryHref={primaryCta.href} />
+</V04Layout>

@@ -1,0 +1,113 @@
+---
+---
+
+<div class="rounded-[10px] border border-[var(--v04-border)] bg-white p-6 md:p-8" data-v04-finder>
+  <div class="mb-6">
+    <div class="text-xs font-bold tracking-[0.08em] uppercase text-[var(--v04-navy)]">Interactive Tool · Preliminary Scope</div>
+    <h2 class="mt-1.5 text-xl md:text-2xl font-bold text-[var(--v04-navy)]">AI Opportunity Finder</h2>
+    <p class="mt-2 text-sm text-[var(--v04-muted)]">
+      Select your industry, primary operational challenge, and current system environment to view a preliminary starting recommendation. No personal data is collected here.
+    </p>
+  </div>
+
+  <div class="grid gap-5 md:grid-cols-3">
+    <div>
+      <label for="v04-finder-industry" class="block text-sm font-semibold text-[var(--v04-navy)]">Industry</label>
+      <select id="v04-finder-industry" class="mt-1.5 w-full min-h-[44px] rounded-[6px] border border-[var(--v04-border-strong)] bg-white px-3 text-sm text-[var(--v04-ink)]">
+        <option value="Manufacturing">Manufacturing</option>
+        <option value="Distribution">Distribution</option>
+        <option value="Construction">Construction</option>
+        <option value="Defense Suppliers">Defense Suppliers</option>
+        <option value="Other Operations">Other Operations</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="v04-finder-challenge" class="block text-sm font-semibold text-[var(--v04-navy)]">Primary Challenge</label>
+      <select id="v04-finder-challenge" class="mt-1.5 w-full min-h-[44px] rounded-[6px] border border-[var(--v04-border-strong)] bg-white px-3 text-sm text-[var(--v04-ink)]">
+        <option value="tender">Manual RFQ / Tender &amp; BOQ Reconciliation</option>
+        <option value="document">Complex PDF / Spec / Document Extraction</option>
+        <option value="email">High-Volume Shared Inbox &amp; Task Triage</option>
+        <option value="disconnected">Disconnected ERP, CRM &amp; Spreadsheets</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="v04-finder-env" class="block text-sm font-semibold text-[var(--v04-navy)]">System Environment</label>
+      <select id="v04-finder-env" class="mt-1.5 w-full min-h-[44px] rounded-[6px] border border-[var(--v04-border-strong)] bg-white px-3 text-sm text-[var(--v04-ink)]">
+        <option value="ERP + Spreadsheets">ERP + Spreadsheets</option>
+        <option value="Shared Inboxes + Ticketing">Shared Inboxes + Ticketing</option>
+        <option value="Legacy / Custom Applications">Legacy / Custom Applications</option>
+        <option value="Mixed Cloud & On-Prem">Mixed Cloud &amp; On-Prem</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="mt-6 rounded-[8px] border border-[var(--v04-border)] bg-[var(--v04-canvas)] p-5 md:p-6" aria-live="polite" data-v04-finder-output>
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="text-xs font-bold tracking-[0.08em] uppercase text-[var(--v04-signal-aa)]">Preliminary Recommendation</div>
+        <h3 class="mt-1 text-lg font-bold text-[var(--v04-navy)]" id="v04-finder-title">Tendering Agent</h3>
+      </div>
+      <a id="v04-finder-link" href="/applied-ai/tendering-agent/" class="inline-flex min-h-[44px] items-center rounded-[6px] border border-[var(--v04-border-strong)] bg-white px-4 py-2 text-sm font-semibold text-[var(--v04-navy)] hover:bg-slate-50 no-underline">
+        View Capability →
+      </a>
+    </div>
+    <p class="mt-3 text-sm text-[var(--v04-muted)] leading-relaxed" id="v04-finder-desc">
+      Extract line items into a draft BOQ, compare supplier quotations, and route flagged exceptions to estimators before external release.
+    </p>
+    <div class="mt-4 rounded-[6px] bg-white border border-[var(--v04-border)] p-3.5 text-xs text-[var(--v04-ink)]" id="v04-finder-summary">
+      Summary: Manufacturing · Manual RFQ / Tender &amp; BOQ Reconciliation · ERP + Spreadsheets
+    </div>
+  </div>
+</div>
+
+<script>
+  (() => {
+    const root = document.querySelector('[data-v04-finder]');
+    if (!root) return;
+    const ind = root.querySelector<HTMLSelectElement>('#v04-finder-industry');
+    const chg = root.querySelector<HTMLSelectElement>('#v04-finder-challenge');
+    const env = root.querySelector<HTMLSelectElement>('#v04-finder-env');
+    const titleEl = root.querySelector<HTMLElement>('#v04-finder-title');
+    const descEl = root.querySelector<HTMLElement>('#v04-finder-desc');
+    const linkEl = root.querySelector<HTMLAnchorElement>('#v04-finder-link');
+    const sumEl = root.querySelector<HTMLElement>('#v04-finder-summary');
+
+    const map: Record<string, { title: string; href: string; desc: string }> = {
+      tender: {
+        title: 'Tendering Agent',
+        href: '/applied-ai/tendering-agent/',
+        desc: 'Extract line items into a draft BOQ, compare supplier quotations, and route flagged exceptions to estimators before external release.',
+      },
+      document: {
+        title: 'Document Intelligence',
+        href: '/applied-ai/document-intelligence/',
+        desc: 'Parse complex PDFs, specifications, and operational forms into structured fields with confidence checks and source traceability.',
+      },
+      email: {
+        title: 'Email & Task Agents',
+        href: '/applied-ai/email-task-agents/',
+        desc: 'Classify incoming operational emails, draft structured task payloads, and require human sign-off on policy-sensitive actions.',
+      },
+      disconnected: {
+        title: 'Enterprise Integration',
+        href: '/engineering/enterprise-integration/',
+        desc: 'Connect ERP, CRM, and custom applications with dependable APIs and data flows before introducing workflow automation.',
+      },
+    };
+
+    function update() {
+      if (!chg || !ind || !env || !titleEl || !descEl || !linkEl || !sumEl) return;
+      const rec = map[chg.value] || map.tender;
+      titleEl.textContent = rec.title;
+      descEl.textContent = rec.desc;
+      linkEl.href = rec.href;
+      const chgLabel = chg.options[chg.selectedIndex]?.text || chg.value;
+      sumEl.textContent = `Enquiry Summary: ${ind.value} · ${chgLabel} · ${env.value}`;
+    }
+
+    [ind, chg, env].forEach((el) => el?.addEventListener('change', update));
+    update();
+  })();
+</script>

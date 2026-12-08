@@ -1,0 +1,65 @@
+---
+import V04Layout from '../layouts/V04Layout.astro';
+import V04Section from '../components/primitives/V04Section.astro';
+import V04Container from '../components/primitives/V04Container.astro';
+import V04Heading from '../components/primitives/V04Heading.astro';
+import V04Breadcrumb from '../components/primitives/V04Breadcrumb.astro';
+import V04Disclosure from '../components/primitives/V04Disclosure.astro';
+import V04CTA from '../components/primitives/V04CTA.astro';
+import type { V04Link } from '../types';
+
+interface Props {
+  title: string;
+  description: string;
+  eyebrow: string;
+  headline: string;
+  lead: string;
+  breadcrumbs: V04Link[];
+  disclaimer: string;
+  scopeItems: string[];
+  processSteps: string[];
+  references: string[];
+  primaryCta: V04Link;
+}
+
+const { title, description, eyebrow, headline, lead, breadcrumbs, disclaimer, scopeItems, processSteps, references, primaryCta } = Astro.props;
+---
+
+<V04Layout title={title} description={description}>
+  <V04Section surface="grid">
+    <V04Container>
+      <V04Breadcrumb items={breadcrumbs} class="mb-6" />
+      <V04Heading level="h1" eyebrow={eyebrow} signalDot={true} lead={lead}>{headline}</V04Heading>
+      <V04Disclosure label="Readiness & Legal Scope Disclaimer" tone="caution" class="mt-6">
+        {disclaimer}
+      </V04Disclosure>
+    </V04Container>
+  </V04Section>
+
+  <V04Section surface="white">
+    <V04Container>
+      <div class="grid gap-8 md:grid-cols-3">
+        <div class="rounded-[8px] border border-[var(--v04-border)] p-6">
+          <h2 class="text-base font-bold text-[var(--v04-navy)]">Readiness Scope</h2>
+          <ul class="mt-3 space-y-2 text-sm text-[var(--v04-muted)] list-disc pl-5">
+            {scopeItems.map((s) => <li>{s}</li>)}
+          </ul>
+        </div>
+        <div class="rounded-[8px] border border-[var(--v04-border)] p-6">
+          <h2 class="text-base font-bold text-[var(--v04-navy)]">Preparation Process</h2>
+          <ol class="mt-3 space-y-2 text-sm text-[var(--v04-muted)] list-decimal pl-5">
+            {processSteps.map((p) => <li>{p}</li>)}
+          </ol>
+        </div>
+        <div class="rounded-[8px] border border-[var(--v04-border)] p-6">
+          <h2 class="text-base font-bold text-[var(--v04-navy)]">Framework References</h2>
+          <ul class="mt-3 space-y-2 text-sm text-[var(--v04-muted)] list-disc pl-5">
+            {references.map((r) => <li>{r}</li>)}
+          </ul>
+        </div>
+      </div>
+    </V04Container>
+  </V04Section>
+
+  <V04CTA heading="Prepare your systems and documentation with clarity." primaryLabel={primaryCta.label} primaryHref={primaryCta.href} />
+</V04Layout>

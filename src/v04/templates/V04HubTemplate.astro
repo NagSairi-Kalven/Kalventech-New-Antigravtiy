@@ -1,0 +1,78 @@
+---
+import V04Layout from '../layouts/V04Layout.astro';
+import V04Section from '../components/primitives/V04Section.astro';
+import V04Container from '../components/primitives/V04Container.astro';
+import V04Heading from '../components/primitives/V04Heading.astro';
+import V04Breadcrumb from '../components/primitives/V04Breadcrumb.astro';
+import V04Button from '../components/primitives/V04Button.astro';
+import V04CTA from '../components/primitives/V04CTA.astro';
+import type { V04Link } from '../types';
+
+export interface HubCard {
+  title: string;
+  description: string;
+  href: string;
+  tag?: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  eyebrow: string;
+  headline: string;
+  lead: string;
+  breadcrumbs: V04Link[];
+  cards: HubCard[];
+  primaryCta: V04Link;
+  secondaryCta?: V04Link;
+}
+
+const { title, description, eyebrow, headline, lead, breadcrumbs, cards, primaryCta, secondaryCta } = Astro.props;
+---
+
+<V04Layout title={title} description={description} pageType="service" breadcrumbs={breadcrumbs}>
+  <V04Section surface="grid">
+    <V04Container>
+      <V04Breadcrumb items={breadcrumbs} class="mb-6" />
+      <V04Heading level="h1" eyebrow={eyebrow} signalDot={true} lead={lead}>
+        {headline}
+      </V04Heading>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <V04Button href={primaryCta.href} variant="primary">{primaryCta.label}</V04Button>
+        {secondaryCta && <V04Button href={secondaryCta.href} variant="secondary">{secondaryCta.label}</V04Button>}
+      </div>
+    </V04Container>
+  </V04Section>
+
+  <V04Section surface="white">
+    <V04Container>
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {cards.map((card) => (
+          <a
+            href={card.href}
+            class="group flex flex-col justify-between rounded-[8px] border border-[var(--v04-border)] bg-[var(--v04-canvas)] p-6 hover:border-[var(--v04-navy)] transition-colors no-underline"
+          >
+            <div>
+              {card.tag && (
+                <div class="text-[11px] font-bold tracking-[0.08em] uppercase text-[var(--v04-signal-aa)] mb-2">
+                  {card.tag}
+                </div>
+              )}
+              <h2 class="text-lg font-bold text-[var(--v04-navy)] group-hover:underline underline-offset-4">{card.title}</h2>
+              <p class="mt-2 text-sm text-[var(--v04-muted)] leading-relaxed">{card.description}</p>
+            </div>
+            <span class="mt-5 text-sm font-semibold text-[var(--v04-navy)]">Explore →</span>
+          </a>
+        ))}
+      </div>
+    </V04Container>
+  </V04Section>
+
+  <V04CTA
+    heading="Let's Make Your Next Workflow Work Better."
+    primaryLabel={primaryCta.label}
+    primaryHref={primaryCta.href}
+    secondaryLabel={secondaryCta?.label}
+    secondaryHref={secondaryCta?.href}
+  />
+</V04Layout>

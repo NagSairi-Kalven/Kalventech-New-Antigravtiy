@@ -1,0 +1,124 @@
+---
+import V04Layout from '../layouts/V04Layout.astro';
+import V04Section from '../components/primitives/V04Section.astro';
+import V04Container from '../components/primitives/V04Container.astro';
+import V04Heading from '../components/primitives/V04Heading.astro';
+import V04Breadcrumb from '../components/primitives/V04Breadcrumb.astro';
+import V04Button from '../components/primitives/V04Button.astro';
+import V04FAQ from '../components/primitives/V04FAQ.astro';
+import V04Disclosure from '../components/primitives/V04Disclosure.astro';
+import V04CTA from '../components/primitives/V04CTA.astro';
+import type { V04Link } from '../types';
+
+interface Props {
+  title: string;
+  description: string;
+  eyebrow: string;
+  headline: string;
+  lead: string;
+  breadcrumbs: V04Link[];
+  problem: string;
+  capabilities: string[];
+  flowSteps: string[];
+  safeguards: string[];
+  integrations: string[];
+  fitCriteria: string[];
+  faqs: { question: string; answer: string }[];
+  disclosure?: string;
+  primaryCta: V04Link;
+}
+
+const {
+  title,
+  description,
+  eyebrow,
+  headline,
+  lead,
+  breadcrumbs,
+  problem,
+  capabilities,
+  flowSteps,
+  safeguards,
+  integrations,
+  fitCriteria,
+  faqs,
+  disclosure,
+  primaryCta,
+} = Astro.props;
+---
+
+<V04Layout title={title} description={description} pageType="service" breadcrumbs={breadcrumbs} faqs={faqs}>
+  <V04Section surface="grid">
+    <V04Container>
+      <V04Breadcrumb items={breadcrumbs} class="mb-6" />
+      <V04Heading level="h1" eyebrow={eyebrow} signalDot={true} lead={lead}>
+        {headline}
+      </V04Heading>
+      {disclosure && <V04Disclosure label="Scope & Governance Notice" tone="caution" class="mt-6">{disclosure}</V04Disclosure>}
+      <div class="mt-7">
+        <V04Button href={primaryCta.href} variant="primary">{primaryCta.label}</V04Button>
+      </div>
+    </V04Container>
+  </V04Section>
+
+  <V04Section surface="white">
+    <V04Container>
+      <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <V04Heading level="h2" eyebrow="Operational Problem" lead={problem}>Why Teams Address This Workflow</V04Heading>
+          <h3 class="mt-8 text-base font-bold text-[var(--v04-navy)]">Core Capabilities</h3>
+          <ul class="mt-3 space-y-2 text-sm text-[var(--v04-muted)] list-disc pl-5">
+            {capabilities.map((c) => <li>{c}</li>)}
+          </ul>
+        </div>
+        <div class="lg:col-span-7 rounded-[8px] border border-[var(--v04-border)] bg-[var(--v04-canvas)] p-6 md:p-8">
+          <div class="text-xs font-bold tracking-[0.08em] uppercase text-[var(--v04-navy)] mb-4">Workflow Execution Flow</div>
+          <ol class="space-y-3 list-none p-0 m-0">
+            {flowSteps.map((step, i) => (
+              <li class="flex items-start gap-3 rounded-[6px] bg-white border border-[var(--v04-border)] p-3.5 text-sm">
+                <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--v04-navy)] text-xs font-bold text-white">{i + 1}</span>
+                <span class="text-[var(--v04-ink)]">{step}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </V04Container>
+  </V04Section>
+
+  <V04Section surface="canvas">
+    <V04Container>
+      <div class="grid gap-6 md:grid-cols-3">
+        <div class="rounded-[8px] border border-[var(--v04-border)] bg-white p-6">
+          <h3 class="text-base font-bold text-[var(--v04-navy)]">Human Safeguards</h3>
+          <ul class="mt-3 space-y-2 text-sm text-[var(--v04-muted)] list-disc pl-5">
+            {safeguards.map((s) => <li>{s}</li>)}
+          </ul>
+        </div>
+        <div class="rounded-[8px] border border-[var(--v04-border)] bg-white p-6">
+          <h3 class="text-base font-bold text-[var(--v04-navy)]">System Integrations</h3>
+          <ul class="mt-3 space-y-2 text-sm text-[var(--v04-muted)] list-disc pl-5">
+            {integrations.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <div class="rounded-[8px] border border-[var(--v04-border)] bg-white p-6">
+          <h3 class="text-base font-bold text-[var(--v04-navy)]">Where It Fits Best</h3>
+          <ul class="mt-3 space-y-2 text-sm text-[var(--v04-muted)] list-disc pl-5">
+            {fitCriteria.map((f) => <li>{f}</li>)}
+          </ul>
+        </div>
+      </div>
+    </V04Container>
+  </V04Section>
+
+  {faqs.length > 0 && (
+    <V04Section surface="white">
+      <V04Container width="reading">
+        <V04Heading level="h2" eyebrow="Questions" class="mb-6">Frequently Asked Questions</V04Heading>
+        <V04FAQ items={faqs} />
+      </V04Container>
+    </V04Section>
+  )}
+
+  <V04CTA heading="Scope this workflow for your environment." primaryLabel={primaryCta.label} primaryHref={primaryCta.href} />
+</V04Layout>

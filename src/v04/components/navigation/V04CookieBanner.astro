@@ -1,0 +1,145 @@
+---
+---
+
+<div
+  id="v04-cookie-banner"
+  role="region"
+  aria-label="Cookie Preferences"
+  hidden
+  class="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-[1120px] rounded-[20px] border border-[var(--v04-border)] bg-white/95 backdrop-blur-md p-5 md:p-6 shadow-[0_20px_50px_rgba(0,30,95,0.16)]"
+>
+  <div class="flex items-center justify-between gap-4 mb-2">
+    <span class="text-[11px] font-bold tracking-[0.12em] uppercase text-[var(--v04-muted)]">
+      COOKIES · YOUR PRIVACY
+    </span>
+    <button
+      id="v04-cookie-close"
+      type="button"
+      aria-label="Dismiss cookie banner"
+      class="inline-flex h-8 w-8 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100 hover:text-[var(--v04-navy)] cursor-pointer"
+    >
+      ✕
+    </button>
+  </div>
+
+  <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+    <div class="max-w-2xl">
+      <h2 class="text-base md:text-lg font-bold text-[var(--v04-ink)]">
+        We use cookies to improve <span class="text-[var(--v04-navy)]">KalvenTech</span><span class="text-[var(--v04-signal)]">.</span>
+      </h2>
+      <p class="mt-1.5 text-xs md:text-sm text-[var(--v04-muted)] leading-relaxed">
+        Essential cookies keep core navigation and security working. Optional analytics and functional cookies help us understand which workflows are most useful. Accept all, reject optional cookies, or customize your preferences anytime.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3 shrink-0">
+      <button
+        id="v04-cookie-customize-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="v04-cookie-prefs"
+        class="min-h-[44px] px-3 text-xs font-bold tracking-[0.08em] uppercase text-[var(--v04-navy)] underline underline-offset-4 hover:text-[var(--v04-midnight)] cursor-pointer"
+      >
+        Customize
+      </button>
+      <button
+        id="v04-cookie-reject"
+        type="button"
+        class="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[var(--v04-border-strong)] bg-white px-5 py-2 text-sm font-semibold text-[var(--v04-ink)] hover:bg-slate-50 cursor-pointer"
+      >
+        Reject all
+      </button>
+      <button
+        id="v04-cookie-accept"
+        type="button"
+        class="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[var(--v04-navy)] px-6 py-2 text-sm font-semibold text-white hover:bg-[var(--v04-midnight)] cursor-pointer"
+      >
+        Accept all
+      </button>
+    </div>
+  </div>
+
+  <!-- Expandable Customize Preferences -->
+  <div id="v04-cookie-prefs" hidden class="mt-5 border-t border-[var(--v04-border)] pt-4">
+    <div class="grid gap-3 sm:grid-cols-3 text-xs">
+      <label class="flex items-start gap-2.5 rounded-[10px] border border-[var(--v04-border)] bg-[var(--v04-canvas)] p-3">
+        <input type="checkbox" checked disabled class="mt-0.5 h-4 w-4" />
+        <span>
+          <strong class="block text-[var(--v04-navy)]">Essential (Always On)</strong>
+          <span class="text-[var(--v04-muted)]">Required for navigation, accessibility, and preview state.</span>
+        </span>
+      </label>
+      <label class="flex items-start gap-2.5 rounded-[10px] border border-[var(--v04-border)] bg-[var(--v04-canvas)] p-3 cursor-pointer">
+        <input id="v04-pref-analytics" type="checkbox" class="mt-0.5 h-4 w-4" />
+        <span>
+          <strong class="block text-[var(--v04-navy)]">Analytics</strong>
+          <span class="text-[var(--v04-muted)]">Helps measure page usefulness without personal profiling.</span>
+        </span>
+      </label>
+      <label class="flex items-start gap-2.5 rounded-[10px] border border-[var(--v04-border)] bg-[var(--v04-canvas)] p-3 cursor-pointer">
+        <input id="v04-pref-functional" type="checkbox" class="mt-0.5 h-4 w-4" />
+        <span>
+          <strong class="block text-[var(--v04-navy)]">Functional</strong>
+          <span class="text-[var(--v04-muted)]">Remembers interactive workflow and estimator selections.</span>
+        </span>
+      </label>
+    </div>
+    <div class="mt-4 flex justify-end">
+      <button
+        id="v04-cookie-save"
+        type="button"
+        class="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[var(--v04-navy)] px-5 py-2 text-xs font-semibold text-white hover:bg-[var(--v04-midnight)] cursor-pointer"
+      >
+        Save Preferences
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (() => {
+    const STORAGE_KEY = 'kalventech_v04_cookie_consent';
+    const banner = document.getElementById('v04-cookie-banner');
+    const prefs = document.getElementById('v04-cookie-prefs');
+    const custBtn = document.getElementById('v04-cookie-customize-btn');
+    const acceptBtn = document.getElementById('v04-cookie-accept');
+    const rejectBtn = document.getElementById('v04-cookie-reject');
+    const saveBtn = document.getElementById('v04-cookie-save');
+    const closeBtn = document.getElementById('v04-cookie-close');
+    const analyticsBox = document.getElementById('v04-pref-analytics') as HTMLInputElement | null;
+    const functionalBox = document.getElementById('v04-pref-functional') as HTMLInputElement | null;
+
+    if (!banner) return;
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) banner.hidden = false;
+    } catch {
+      banner.hidden = false;
+    }
+
+    function saveChoice(analytics: boolean, functional: boolean) {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({ essential: true, analytics, functional, updatedAt: new Date().toISOString() })
+        );
+      } catch {}
+      banner!.hidden = true;
+    }
+
+    custBtn?.addEventListener('click', () => {
+      if (!prefs) return;
+      const open = prefs.hidden;
+      prefs.hidden = !open;
+      custBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    acceptBtn?.addEventListener('click', () => saveChoice(true, true));
+    rejectBtn?.addEventListener('click', () => saveChoice(false, false));
+    closeBtn?.addEventListener('click', () => saveChoice(false, false));
+    saveBtn?.addEventListener('click', () =>
+      saveChoice(Boolean(analyticsBox?.checked), Boolean(functionalBox?.checked))
+    );
+  })();
+</script>

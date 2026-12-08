@@ -1,0 +1,70 @@
+---
+import '../styles/v04-global.css';
+import V04Header from '../components/navigation/V04Header.astro';
+import V04Footer from '../components/navigation/V04Footer.astro';
+import V04CookieBanner from '../components/navigation/V04CookieBanner.astro';
+import V04StructuredData from '../components/seo/V04StructuredData.astro';
+import { canonicalFromPath } from '../lib/url';
+import type { V04Link } from '../types';
+
+interface Props {
+  title: string;
+  description?: string;
+  noindex?: boolean;
+  pageType?: 'home' | 'service' | 'article' | 'general';
+  breadcrumbs?: V04Link[];
+  faqs?: { question: string; answer: string }[];
+}
+
+const isSubpathPreview = (import.meta.env.BASE_URL || '/') !== '/';
+
+const {
+  title,
+  description = 'Explore practical AI agents, workflow automation, and dependable enterprise software engineering with KalvenTech.',
+  noindex = isSubpathPreview,
+  pageType = 'general',
+  breadcrumbs = [],
+  faqs = [],
+} = Astro.props;
+
+const canonicalUrl = canonicalFromPath(Astro.url.pathname, Astro.site?.toString() || 'https://kalventech.com');
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  {noindex ? <meta name="robots" content="noindex, nofollow" /> : <meta name="robots" content="index, follow" />}
+  <link rel="canonical" href={canonicalUrl} />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta property="og:type" content={pageType === 'article' ? 'article' : 'website'} />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta name="twitter:card" content="summary" />
+  <V04StructuredData
+    title={title}
+    description={description}
+    pageType={pageType}
+    breadcrumbs={breadcrumbs}
+    faqs={faqs}
+    canonicalUrl={canonicalUrl}
+  />
+</head>
+<body class="v04-root min-h-screen flex flex-col" data-v04-experience="04">
+  <a
+    href="#v04-main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[6px] focus:bg-[var(--v04-navy)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+  >
+    Skip to content
+  </a>
+  <V04Header />
+  <main id="v04-main-content" class="flex-1">
+    <slot />
+  </main>
+  <V04Footer />
+  <V04CookieBanner />
+</body>
+</html>

@@ -1,0 +1,107 @@
+---
+import type { V04Link } from '../../types';
+
+interface Props {
+  title: string;
+  description: string;
+  pageType?: 'home' | 'service' | 'article' | 'general';
+  breadcrumbs?: V04Link[];
+  faqs?: { question: string; answer: string }[];
+  canonicalUrl?: string;
+}
+
+const {
+  title,
+  description,
+  pageType = 'general',
+  breadcrumbs = [],
+  faqs = [],
+  canonicalUrl = 'https://kalventech.com/',
+} = Astro.props;
+
+const siteOrigin = 'https://kalventech.com';
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Kalven Technologies, Inc.',
+  alternateName: 'KalvenTech',
+  url: siteOrigin,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '1701 E. Woodfield Rd, Suite 300',
+    addressLocality: 'Schaumburg',
+    addressRegion: 'IL',
+    postalCode: '60173',
+    addressCountry: 'US',
+  },
+};
+
+const breadcrumbSchema =
+  breadcrumbs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map((b, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: b.label,
+          item: b.href ? `${siteOrigin}${b.href.startsWith('/') ? b.href : `/${b.href}`}` : canonicalUrl,
+        })),
+      }
+    : null;
+
+const serviceSchema =
+  pageType === 'service'
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: title.replace(' | KalvenTech', ''),
+        description,
+        url: canonicalUrl,
+        provider: {
+          '@type': 'Organization',
+          name: 'Kalven Technologies, Inc.',
+          url: siteOrigin,
+        },
+      }
+    : null;
+
+const articleSchema =
+  pageType === 'article'
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: title.replace(' | KalvenTech', ''),
+        description,
+        url: canonicalUrl,
+        publisher: {
+          '@type': 'Organization',
+          name: 'Kalven Technologies, Inc.',
+          url: siteOrigin,
+        },
+      }
+    : null;
+
+const faqSchema =
+  faqs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: f.answer,
+          },
+        })),
+      }
+    : null;
+
+const schemas = [orgSchema, breadcrumbSchema, serviceSchema, articleSchema, faqSchema].filter(Boolean);
+---
+
+{schemas.map((schema) => (
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+))}

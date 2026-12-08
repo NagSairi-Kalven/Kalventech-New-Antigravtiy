@@ -1,0 +1,52 @@
+/* Version 04 — Intelligence at Work (Isolated Design Tokens)
+ * Strictly scoped to .v04-root / [data-v04-experience] — zero global leakage.
+ */
+.v04-root,
+[data-v04-experience] {
+  /* Brand & Surface Palette (05_DESIGN.md) */
+  --v04-navy: #001E5F;
+  --v04-midnight: #001645;
+  --v04-canvas: #F7F9FC;
+  --v04-white: #FFFFFF;
+  --v04-ink: #1D1D1D;
+  --v04-muted: #475569;
+  --v04-signal: #FE0113;
+  --v04-signal-aa: #B80010;
+  --v04-accent-sky: #38BDF8;
+
+  /* Hairlines & Surfaces */
+  --v04-border: rgba(0, 30, 95, 0.12);
+  --v04-border-strong: rgba(0, 30, 95, 0.24);
+  --v04-border-inverse: rgba(255, 255, 255, 0.16);
+  --v04-surface-subtle: #EFF4FA;
+
+  /* Typography */
+  --v04-font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  --v04-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Type Scale */
+  --v04-text-h1: clamp(2.25rem, 4.4vw, 3.75rem);
+  --v04-text-h2: clamp(1.625rem, 3vw, 2.5rem);
+  --v04-text-h3: clamp(1.25rem, 2vw, 1.5rem);
+  --v04-text-h4: 1.125rem;
+  --v04-text-lead: 1.125rem;
+  --v04-text-body: 1rem;
+  --v04-text-sm: 0.875rem;
+  --v04-text-xs: 0.75rem;
+
+  /* Layout & Rhythm */
+  --v04-container-max: 1280px;
+  --v04-gutter-desktop: 24px;
+  --v04-gutter-mobile: 20px;
+  --v04-section-py-desktop: 96px;
+  --v04-section-py-mobile: 56px;
+  --v04-radius-sm: 4px;
+  --v04-radius-md: 8px;
+  --v04-radius-lg: 12px;
+  --v04-touch-min: 44px;
+
+  /* Motion */
+  --v04-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --v04-duration-fast: 160ms;
+  --v04-duration-base: 260ms;
+}

@@ -1,0 +1,77 @@
+---
+import { V04_INCLUDE_GATED, v04FooterColumns, v04LegalLinks } from '../../data/navigation';
+import { url, assetUrl } from '../../lib/url';
+
+const visibleColumns = v04FooterColumns
+  .map((col) => ({
+    ...col,
+    links: col.links.filter((l) => V04_INCLUDE_GATED || !l.gated),
+  }))
+  .filter((col) => col.links.length > 0);
+
+const visibleLegal = v04LegalLinks.filter((l) => V04_INCLUDE_GATED || !l.gated);
+const gridColsClass = visibleColumns.length === 5 ? 'lg:grid-cols-5' : 'lg:grid-cols-6';
+---
+
+<footer class="bg-[var(--v04-midnight)] text-white pt-16 pb-10">
+  <div class="mx-auto max-w-[1240px] px-5 md:px-6">
+    <!-- Top Footer CTA -->
+    <div class="flex flex-col justify-between gap-6 pb-12 border-b border-white/15 md:flex-row md:items-center">
+      <div>
+        <div class="text-xs font-bold tracking-[0.1em] uppercase text-sky-300">
+          04 · Intelligence at Work
+        </div>
+        <h2 class="mt-2 text-2xl md:text-3xl font-bold text-white leading-tight">
+          Let's Make Your Next Workflow Work Better.
+        </h2>
+      </div>
+      <a
+        href={url('/ai-opportunity-review/')}
+        class="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-[6px] bg-white px-5 py-3 text-sm font-semibold text-[var(--v04-navy)] hover:bg-slate-100 no-underline"
+      >
+        Book an AI Opportunity Review
+      </a>
+    </div>
+
+    <!-- Responsive Footer Links -->
+    <div class:list={['grid gap-8 py-12 grid-cols-1 sm:grid-cols-2', gridColsClass]}>
+      {visibleColumns.map((col) => (
+        <div>
+          <h3 class="text-xs font-bold tracking-[0.08em] uppercase text-slate-300 mb-4">
+            {col.heading}
+          </h3>
+          <ul class="space-y-2.5 list-none p-0 m-0 text-sm">
+            {col.links.map((link) => (
+              <li>
+                <a href={link.href} class="text-slate-200 hover:text-white no-underline">
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <!-- Bottom Corporate & Legal Strip -->
+    <div class="flex flex-col justify-between gap-4 border-t border-white/15 pt-8 text-xs text-slate-300 md:flex-row md:items-center">
+      <div class="flex flex-wrap items-center gap-4">
+        <img
+          src={assetUrl('/v04/kalven-logo-dark.svg')}
+          alt="KalvenTech"
+          width="116"
+          height="48"
+          class="h-7 w-auto brightness-0 invert"
+        />
+        <span>Kalven Technologies, Inc. · 1701 E. Woodfield Rd, Suite 300, Schaumburg, IL 60173</span>
+      </div>
+      {visibleLegal.length > 0 && (
+        <div class="flex items-center gap-5">
+          {visibleLegal.map((item) => (
+            <a href={item.href} class="text-slate-300 hover:text-white no-underline">{item.label}</a>
+          ))}
+        </div>
+      )}
+    </div>
+  </div>
+</footer>

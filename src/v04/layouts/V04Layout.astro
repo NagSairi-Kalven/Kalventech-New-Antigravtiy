@@ -4,7 +4,7 @@ import V04Header from '../components/navigation/V04Header.astro';
 import V04Footer from '../components/navigation/V04Footer.astro';
 import V04CookieBanner from '../components/navigation/V04CookieBanner.astro';
 import V04StructuredData from '../components/seo/V04StructuredData.astro';
-import { canonicalFromPath } from '../lib/url';
+import { canonicalFromPath, assetUrl } from '../lib/url';
 import type { V04Link } from '../types';
 
 interface Props {
@@ -35,6 +35,7 @@ const canonicalUrl = canonicalFromPath(Astro.url.pathname, Astro.site?.toString(
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/svg+xml" href={assetUrl('/favicon.svg')} />
   {noindex ? <meta name="robots" content="noindex, nofollow" /> : <meta name="robots" content="index, follow" />}
   <link rel="canonical" href={canonicalUrl} />
   <title>{title}</title>

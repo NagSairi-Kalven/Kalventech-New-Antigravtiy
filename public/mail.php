@@ -2,7 +2,7 @@
 /**
  * KALVENTECH — Enterprise Form Submission Handler
  * Compatible with Turbify cPanel / LiteSpeed Web Server
- * Target Delivery: info@kalventech.com
+ * Target Delivery: info@kalventech.com, nagsairi@gmail.com
  */
 
 header('X-Content-Type-Options: nosniff');
@@ -54,7 +54,7 @@ if (!empty($errors)) {
 }
 
 // 4. Construct Email Message
-$to = 'info@kalventech.com';
+$to = 'info@kalventech.com, nagsairi@gmail.com';
 $subject = "Enterprise Inquiry: {$companyName} — {$projectArea}";
 
 $body = "=====================================================\n";

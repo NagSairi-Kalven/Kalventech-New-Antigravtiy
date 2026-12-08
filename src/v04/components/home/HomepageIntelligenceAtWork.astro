@@ -225,11 +225,33 @@ const nextRoutes = [
       {industries.map((ind) => (
         <a
           href={ind.href}
-          class="group block rounded-[18px] border border-[var(--v04-border)] bg-white p-6 shadow-[0_8px_24px_rgba(0,30,95,0.04)] hover:border-[var(--v04-navy)] transition-colors no-underline"
+          class="v04-ind-card group relative flex flex-col justify-between overflow-hidden rounded-[18px] border border-[var(--v04-border)] bg-white p-6 min-h-[210px] shadow-[0_8px_24px_rgba(0,30,95,0.04)] hover:border-[var(--v04-navy)] hover:shadow-[0_18px_40px_rgba(0,18,58,0.14)] transition-all duration-300 no-underline"
         >
-          <span class="inline-block h-2 w-2 rounded-full bg-[var(--v04-signal)]" aria-hidden="true" />
-          <h3 class="mt-3 text-lg font-bold text-[var(--v04-navy)] group-hover:underline underline-offset-4">{ind.name}</h3>
-          <p class="mt-2 text-sm text-[var(--v04-muted)] leading-relaxed">{ind.desc}</p>
+          <!-- Base Card Content -->
+          <div class="v04-ind-base relative z-10 flex flex-col justify-between h-full transition-opacity duration-200">
+            <div>
+              <h3 class="text-lg font-bold text-[var(--v04-navy)] leading-snug">{ind.name}</h3>
+              <p class="mt-2.5 text-sm text-[var(--v04-muted)] leading-relaxed">{ind.desc}</p>
+            </div>
+            <div class="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--v04-navy)] lg:opacity-75">
+              <span>Explore</span>
+              <span aria-hidden="true">→</span>
+            </div>
+          </div>
+
+          <!-- Slide-Up Hover Overlay (Desktop) -->
+          <div class="v04-ind-overlay hidden lg:flex absolute inset-0 z-20 flex-col justify-between p-6 text-white">
+            <div>
+              <h3 class="text-lg font-bold text-white leading-snug">{ind.name}</h3>
+              <p class="mt-2 text-xs leading-relaxed text-slate-200/90">{ind.desc}</p>
+            </div>
+            <span class="inline-flex w-fit items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-bold text-[#001645] shadow-md">
+              <span>Explore {ind.name.split(' ')[0]}</span>
+              <span aria-hidden="true">→</span>
+            </span>
+          </div>
+
+          <span class="v04-ind-bar absolute bottom-0 left-0 right-0 h-[3px] z-30" aria-hidden="true" />
         </a>
       ))}
     </div>
@@ -288,3 +310,46 @@ const nextRoutes = [
     </div>
   </V04Container>
 </V04Section>
+
+<style>
+  .v04-ind-bar {
+    background: linear-gradient(90deg, #001645 0%, #2563EB 50%, #38BDF8 100%);
+    opacity: 0.85;
+    transition: opacity 250ms ease;
+  }
+
+  .v04-ind-overlay {
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(56, 189, 248, 0.42) 0%, transparent 55%),
+      radial-gradient(95% 85% at 0% 100%, rgba(99, 102, 241, 0.36) 0%, transparent 60%),
+      linear-gradient(145deg, #001A57 0%, #0A2E7A 48%, #00123A 100%);
+    transform: translateY(102%);
+    opacity: 0;
+    transition:
+      transform 420ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 280ms ease;
+  }
+
+  @media (hover: hover) {
+    .v04-ind-card:hover .v04-ind-base,
+    .v04-ind-card:focus-visible .v04-ind-base {
+      opacity: 0;
+    }
+    .v04-ind-card:hover .v04-ind-overlay,
+    .v04-ind-card:focus-visible .v04-ind-overlay {
+      transform: translateY(0%);
+      opacity: 1;
+    }
+    .v04-ind-card:hover .v04-ind-bar,
+    .v04-ind-card:focus-visible .v04-ind-bar {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .v04-ind-overlay,
+    .v04-ind-base {
+      transition: none !important;
+    }
+  }
+</style>

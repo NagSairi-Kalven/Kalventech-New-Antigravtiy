@@ -154,25 +154,19 @@ const nextRoutes = [
           </div>
 
           <div class="relative z-10 grid gap-4 grid-cols-1 lg:grid-cols-6">
-            {controlStages.map((stage) => (
+            {controlStages.map((stage, idx) => (
               <div class="flex flex-row items-start gap-3.5 lg:flex-col lg:items-stretch lg:gap-0">
-                <!-- Stage Icon Node -->
+                <!-- Step Number Badge -->
                 <div class="mt-1 lg:mt-0 lg:mb-3 shrink-0 flex items-center gap-2">
                   <span
                     class:list={[
-                      'inline-flex h-9 w-9 items-center justify-center rounded-[10px] shadow-sm transition-transform duration-200',
+                      'inline-flex h-9 w-9 items-center justify-center rounded-[10px] font-mono text-xs font-bold shadow-sm transition-transform duration-200',
                       stage.highlight
                         ? 'bg-[var(--v04-navy)] text-white ring-4 ring-white/80 v04-review-badge-sync'
                         : 'bg-white text-[var(--v04-navy)] border border-[var(--v04-border)]',
                     ]}
-                    aria-hidden="true"
                   >
-                    <span
-                      class:list={[
-                        'h-2.5 w-2.5 rounded-full',
-                        stage.highlight ? 'bg-[var(--v04-signal)]' : 'bg-[var(--v04-navy)]/75',
-                      ]}
-                    />
+                    {idx + 1}
                   </span>
                 </div>
 

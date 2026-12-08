@@ -1,0 +1,427 @@
+---
+import V04Section from '../primitives/V04Section.astro';
+import V04Container from '../primitives/V04Container.astro';
+import V04Heading from '../primitives/V04Heading.astro';
+import V04Button from '../primitives/V04Button.astro';
+import V04WorkflowExplorer from './V04WorkflowExplorer.astro';
+
+const deliveries = [
+  {
+    tag: 'Applied AI',
+    title: 'Agents and automation around documents and tasks',
+    body: 'Tendering workflows, email and task routing, document intelligence, and measurable AI evaluation.',
+    href: '/applied-ai/',
+    cta: 'Explore Applied AI',
+  },
+  {
+    tag: 'Engineering',
+    title: 'Connect and build dependable software',
+    body: 'Custom software, enterprise ERP/CRM integration, legacy modernization, and reliable data pipelines.',
+    href: '/engineering/',
+    cta: 'Explore Engineering',
+  },
+  {
+    tag: 'Compliance',
+    title: 'Identify readiness gaps with clarity',
+    body: 'Prepare technical controls and documentation alongside your security and legal teams (readiness scope pending approval).',
+    href: '/contact/',
+    cta: 'Discuss Readiness',
+  },
+  {
+    tag: 'Talent',
+    title: 'Extend your engineering capacity',
+    body: 'Add senior software, data, and integration engineers who work within your delivery standards.',
+    href: '/talent/',
+    cta: 'Explore Talent',
+  },
+  {
+    tag: 'Advisory',
+    title: 'Decide where to begin before building',
+    body: 'Scope one practical workflow, map integration dependencies, and establish evaluation criteria.',
+    href: '/advisory/',
+    cta: 'Explore Advisory',
+  },
+];
+
+const controlStages = [
+  { num: '01', name: 'Receive', desc: 'Capture inbound RFQs, emails, or operational events.' },
+  { num: '02', name: 'Understand', desc: 'Extract structured fields and classify intent.' },
+  { num: '03', name: 'Validate', desc: 'Check rules, tolerances, and system permissions.' },
+  { num: '04', name: 'Review', desc: 'Route exceptions for explicit human approval.', highlight: true },
+  { num: '05', name: 'Execute', desc: 'Commit approved updates to systems of record.' },
+  { num: '06', name: 'Record', desc: 'Preserve traceable logs for audit and oversight.' },
+];
+
+const industries = [
+  { name: 'Manufacturing', href: '/industries/manufacturing/', desc: 'Supplier RFQs, BOM validation, and plant coordination.' },
+  { name: 'Distribution', href: '/industries/distribution/', desc: 'Order intake, supplier quotes, and fulfillment communication.' },
+  { name: 'Construction', href: '/industries/construction/', desc: 'Complex tender packages, addenda, and BOQ decisions.' },
+  { name: 'Defense Suppliers', href: '/industries/defense-suppliers/', desc: 'Modernization aligned with security and readiness obligations.' },
+];
+
+const deliverySteps = [
+  { step: '01', title: 'Discover the process', desc: 'Map how work actually moves across inboxes, files, and people.' },
+  { step: '02', title: 'Design scope', desc: 'Define boundaries, integration touchpoints, and human review gates.' },
+  { step: '03', title: 'Validate scenarios', desc: 'Test behavior against representative documents and edge cases.' },
+  { step: '04', title: 'Deploy with controls', desc: 'Release with role access, monitoring, and rollback paths.' },
+  { step: '05', title: 'Evolve on evidence', desc: 'Refine thresholds and expand to adjacent workflows based on observed use.' },
+];
+
+const nextRoutes = [
+  { title: 'Automate a workflow', desc: 'Book an AI Opportunity Review around one high-friction process.', href: '/ai-opportunity-review/', cta: 'Book Review' },
+  { title: 'Prepare for compliance', desc: 'Understand readiness priorities across security and AI controls.', href: '/contact/', cta: 'Discuss Readiness' },
+  { title: 'Extend your team', desc: 'Tell us what engineering expertise your roadmap requires.', href: '/request-engineers/', cta: 'Request Engineers' },
+  { title: 'Build or integrate software', desc: 'Connect core systems or modernize critical applications.', href: '/contact/', cta: 'Start Conversation' },
+];
+---
+
+<!-- 1. The Promise (Transformance-inspired split showcase + live UI card) -->
+<V04Section surface="grid">
+  <V04Container>
+    <div class="v04-showcase-panel p-6 sm:p-10 lg:p-12">
+      <div class="grid gap-10 lg:grid-cols-12 items-center">
+        <div class="lg:col-span-6">
+          <V04Heading
+            level="h1"
+            eyebrow="04 · Intelligence at Work"
+            signalDot={true}
+            lead="We design AI agents, workflow automation and connected enterprise software around the work your business needs to get done. From complex documents to everyday operational decisions, move forward with clarity and control."
+          >
+            AI That Does Real Work. Engineering That Makes It Dependable.
+          </V04Heading>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <V04Button href="/ai-opportunity-review/" variant="primary">Book an AI Opportunity Review</V04Button>
+            <V04Button href="#intelligence-in-action" variant="secondary">Explore AI Workflows</V04Button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="v04-showcase-well p-5 sm:p-7">
+            <div class="v04-ui-card p-5 sm:p-6">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--v04-border)] pb-4">
+                <div class="flex items-center gap-2.5">
+                  <span class="inline-flex h-8 w-8 items-center justify-center rounded-[8px] bg-[#EFF4FA] text-xs font-bold text-[var(--v04-navy)]">
+                    RFQ
+                  </span>
+                  <span class="text-sm font-bold text-[var(--v04-navy)]">Tendering &amp; BOQ Review</span>
+                </div>
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[11px] font-semibold text-emerald-800">
+                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-600" aria-hidden="true"></span>
+                  Illustrative · Human-Gated
+                </span>
+              </div>
+
+              <div class="mt-4 rounded-[12px] border border-[var(--v04-border)] bg-[var(--v04-canvas)] p-4 flex items-center justify-between gap-4">
+                <div>
+                  <div class="text-sm font-bold text-[var(--v04-navy)]">Inbound Tender Package</div>
+                  <div class="text-xs text-[var(--v04-muted)]">Multi-sheet spec &amp; supplier quotation alignment</div>
+                </div>
+                <span class="font-mono text-xs font-bold text-[var(--v04-navy)] bg-white border border-[var(--v04-border)] rounded-md px-2.5 py-1">
+                  Draft BOQ
+                </span>
+              </div>
+
+              <div class="mt-4 divide-y divide-[var(--v04-border)] rounded-[12px] border border-[var(--v04-border)] bg-white px-4">
+                <div class="py-3 flex items-center justify-between gap-3 text-xs sm:text-sm">
+                  <span class="font-semibold text-[var(--v04-ink)]">01 · Line-Item Extraction</span>
+                  <span class="text-[var(--v04-muted)] font-mono text-xs">Structured</span>
+                </div>
+                <div class="py-3 flex items-center justify-between gap-3 text-xs sm:text-sm">
+                  <span class="font-semibold text-[var(--v04-ink)]">02 · Catalog &amp; Spec Check</span>
+                  <span class="text-[var(--v04-muted)] font-mono text-xs">Validated</span>
+                </div>
+                <div class="py-3 flex items-center justify-between gap-3 text-xs sm:text-sm">
+                  <span class="font-semibold text-[var(--v04-navy)]">03 · Estimator Sign-Off</span>
+                  <span class="rounded-full bg-red-50 border border-red-200 px-2.5 py-0.5 text-[11px] font-semibold text-[var(--v04-signal-aa)]">
+                    Human Gate
+                  </span>
+                </div>
+                <div class="py-3 flex items-center justify-between gap-3 text-xs sm:text-sm">
+                  <span class="font-semibold text-[var(--v04-ink)]">04 · ERP Quote Sync</span>
+                  <span class="text-[var(--v04-muted)] font-mono text-xs">Audit Logged</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </V04Container>
+</V04Section>
+
+<!-- 2. The Business Reality (Split showcase card) -->
+<V04Section surface="white">
+  <V04Container>
+    <div class="v04-showcase-panel p-6 sm:p-10 lg:p-12">
+      <div class="grid gap-10 lg:grid-cols-12 items-center">
+        <div class="lg:col-span-6">
+          <V04Heading
+            level="h2"
+            eyebrow="02 · The Business Reality"
+            lead="A request arrives in an inbox. A supplier sends a quotation. An approval waits in a message. Your people connect the dots. Explore ways to connect that work."
+          >
+            Your business runs on more than software. It runs on work.
+          </V04Heading>
+          <div class="mt-7">
+            <V04Button href="/applied-ai/" variant="primary">Discover What Can Be Automated</V04Button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="v04-showcase-well p-5 sm:p-7">
+            <div class="v04-ui-card p-5 space-y-3">
+              <div class="flex items-center justify-between border-b border-[var(--v04-border)] pb-3">
+                <span class="text-xs font-bold tracking-[0.08em] uppercase text-[var(--v04-navy)]">Operational Triage Queue</span>
+                <span class="text-[11px] font-mono text-[var(--v04-muted)]">Connected Inputs</span>
+              </div>
+              <div class="grid gap-2.5">
+                <div class="flex items-center justify-between rounded-[10px] border border-[var(--v04-border)] bg-[var(--v04-canvas)] px-4 py-3 text-xs sm:text-sm">
+                  <span class="font-semibold text-[var(--v04-navy)]">Shared Inbox Request</span>
+                  <span class="text-[var(--v04-muted)]">Classified → Task</span>
+                </div>
+                <div class="flex items-center justify-between rounded-[10px] border border-[var(--v04-border)] bg-[var(--v04-canvas)] px-4 py-3 text-xs sm:text-sm">
+                  <span class="font-semibold text-[var(--v04-navy)]">Supplier Quotation PDF</span>
+                  <span class="text-[var(--v04-muted)]">Parsed → Review</span>
+                </div>
+                <div class="flex items-center justify-between rounded-[10px] border border-[var(--v04-border)] bg-[var(--v04-canvas)] px-4 py-3 text-xs sm:text-sm">
+                  <span class="font-semibold text-[var(--v04-navy)]">Exception Approval</span>
+                  <span class="text-[var(--v04-signal-aa)] font-semibold">Owner Sign-Off</span>
+                </div>
+              </div>
+              <div class="rounded-[10px] bg-[var(--v04-navy)] px-4 py-3 text-center text-xs sm:text-sm font-semibold text-white">
+                Synced to Existing ERP / System of Record
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </V04Container>
+</V04Section>
+
+<!-- 3. Intelligence in Action -->
+<V04Section id="intelligence-in-action" surface="midnight">
+  <V04Container>
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <V04Heading
+        level="h2"
+        tone="dark"
+        eyebrow="03 · Intelligence in Action"
+        lead="Explore tendering, email/task, and messaging scenarios. Each illustrates the operational problem, workflow steps, human review gate, and intended benefit."
+      >
+        See what AI could do inside your business.
+      </V04Heading>
+      <V04Button href="/applied-ai/" variant="inverse" class="shrink-0">Explore All AI Agents</V04Button>
+    </div>
+
+    <V04WorkflowExplorer />
+  </V04Container>
+</V04Section>
+
+<!-- 4. What We Deliver -->
+<V04Section surface="canvas">
+  <V04Container>
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <V04Heading
+          level="h2"
+          eyebrow="04 · What We Deliver"
+          lead="Practical AI only works when software integration, data quality, security readiness, and engineering capacity work together."
+        >
+          More than AI. Everything needed to make it work.
+        </V04Heading>
+      </div>
+      <div class="lg:col-span-8 divide-y divide-[var(--v04-border)] border border-[var(--v04-border)] bg-white px-6 rounded-[20px] shadow-[0_12px_32px_rgba(0,30,95,0.04)]">
+        {deliveries.map((item) => (
+          <div class="py-6 grid gap-4 md:grid-cols-12 items-center">
+            <div class="md:col-span-3">
+              <span class="inline-block rounded-full bg-[var(--v04-surface-subtle)] px-3 py-1 text-xs font-bold text-[var(--v04-navy)]">
+                {item.tag}
+              </span>
+            </div>
+            <div class="md:col-span-6">
+              <h3 class="text-base font-bold text-[var(--v04-navy)]">{item.title}</h3>
+              <p class="mt-1 text-sm text-[var(--v04-muted)]">{item.body}</p>
+            </div>
+            <div class="md:col-span-3 md:text-right">
+              <a href={item.href} class="text-sm font-semibold text-[var(--v04-navy)] underline-offset-4 hover:underline">
+                {item.cta} →
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </V04Container>
+</V04Section>
+
+<!-- 5. Human Control (Transformance-inspired conduit showcase + animated signal track) -->
+<V04Section surface="white">
+  <V04Container>
+    <div class="v04-showcase-panel p-6 sm:p-10 lg:p-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <V04Heading
+          level="h2"
+          eyebrow="05 · Human Control"
+          signalDot={true}
+          lead="Define access, validation, approvals and monitoring around the workflow."
+        >
+          AI can do the work. Your people remain accountable.
+        </V04Heading>
+        <V04Button href="/how-we-work/" variant="secondary" class="shrink-0">
+          Explore Our AI Engineering Approach
+        </V04Button>
+      </div>
+
+      <div class="v04-conduit-well mt-9 p-5 sm:p-7 lg:p-8">
+        <div class="relative">
+          <!-- Animated Dotted Conduit Track (Desktop) -->
+          <div class="hidden lg:block absolute top-[18px] left-[18px] right-[14%] z-0 pointer-events-none" aria-hidden="true">
+            <div class="v04-conduit-track w-full">
+              <span class="v04-conduit-pulse"></span>
+            </div>
+          </div>
+
+          <!-- Animated Dotted Conduit Track (Mobile / Tablet) -->
+          <div class="lg:hidden absolute top-[22px] bottom-[76px] left-[17px] z-0 pointer-events-none" aria-hidden="true">
+            <div class="v04-conduit-track-vertical h-full">
+              <span class="v04-conduit-pulse-vertical"></span>
+            </div>
+          </div>
+
+          <div class="relative z-10 grid gap-4 grid-cols-1 lg:grid-cols-6">
+            {controlStages.map((stage, idx) => (
+              <div class="flex flex-row items-start gap-3.5 lg:flex-col lg:items-stretch lg:gap-0">
+                <!-- Step Number Badge -->
+                <div class="mt-1 lg:mt-0 lg:mb-3 shrink-0 flex items-center gap-2">
+                  <span
+                    class:list={[
+                      'inline-flex h-9 w-9 items-center justify-center rounded-[10px] font-mono text-xs font-bold shadow-sm transition-transform duration-200',
+                      stage.highlight
+                        ? 'bg-[var(--v04-navy)] text-white ring-4 ring-white/80 v04-review-badge-sync'
+                        : 'bg-white text-[var(--v04-navy)] border border-[var(--v04-border)]',
+                    ]}
+                  >
+                    {idx + 1}
+                  </span>
+                </div>
+
+                <!-- Stage Card -->
+                <div
+                  class:list={[
+                    'flex-1 w-full flex flex-col justify-between rounded-[16px] p-5 lg:px-3.5 lg:py-4 transition-all duration-200 hover:-translate-y-0.5',
+                    stage.highlight
+                      ? 'bg-white border-2 border-[var(--v04-navy)] shadow-[0_14px_30px_rgba(0,30,95,0.12)] v04-review-card-sync'
+                      : 'bg-white/95 border border-white/80 shadow-[0_8px_22px_rgba(0,30,95,0.05)]',
+                  ]}
+                >
+                  <div>
+                    <div class="flex items-center justify-between gap-2">
+                      <h3 class="text-base font-bold text-[var(--v04-navy)]">{stage.name}</h3>
+                      {stage.highlight && (
+                        <span class="h-2 w-2 rounded-full bg-[var(--v04-signal)] v04-review-dot-sync" aria-hidden="true" />
+                      )}
+                    </div>
+                    <p class="mt-2 text-xs leading-relaxed text-[var(--v04-muted)]">{stage.desc}</p>
+                  </div>
+
+                  {stage.highlight && (
+                    <div class="mt-4 inline-flex max-w-full w-fit items-center gap-1 rounded-full bg-[#EFF4FA] border border-[var(--v04-border)] px-2 py-1 text-[9.5px] font-semibold text-[var(--v04-navy)] leading-tight whitespace-nowrap v04-review-pill-sync">
+                      <span class="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--v04-navy)] text-[8px] font-bold text-white">
+                        PO
+                      </span>
+                      <span>Owner approves</span>
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </V04Container>
+</V04Section>
+
+<!-- 6. Industries -->
+<V04Section surface="grid">
+  <V04Container>
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <V04Heading
+        level="h2"
+        eyebrow="06 · Industries"
+        lead="Illustrative workflow applications designed for document-heavy, multi-system operations."
+      >
+        Built around the realities of your industry.
+      </V04Heading>
+      <V04Button href="/industries/" variant="secondary" class="shrink-0">Explore Industries</V04Button>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {industries.map((ind, idx) => (
+        <a
+          href={ind.href}
+          class="group block rounded-[18px] border border-[var(--v04-border)] bg-white p-6 shadow-[0_8px_24px_rgba(0,30,95,0.04)] hover:border-[var(--v04-navy)] transition-colors no-underline"
+        >
+          <div class="font-mono text-xs font-bold text-[var(--v04-signal-aa)]">0{idx + 1}</div>
+          <h3 class="mt-2 text-lg font-bold text-[var(--v04-navy)] group-hover:underline underline-offset-4">{ind.name}</h3>
+          <p class="mt-2 text-sm text-[var(--v04-muted)] leading-relaxed">{ind.desc}</p>
+        </a>
+      ))}
+    </div>
+  </V04Container>
+</V04Section>
+
+<!-- 7. Delivery -->
+<V04Section surface="white">
+  <V04Container>
+    <V04Heading
+      level="h2"
+      eyebrow="07 · Delivery"
+      lead="Discover the process, design scope, validate scenarios, deploy with agreed controls, and evolve based on evidence."
+    >
+      Start with one workflow. Build towards dependable operations.
+    </V04Heading>
+
+    <div class="mt-10 grid gap-5 md:grid-cols-5">
+      {deliverySteps.map((item) => (
+        <div class="border-t-2 border-[var(--v04-navy)] pt-4">
+          <div class="font-mono text-xs font-bold text-[var(--v04-muted)]">{item.step}</div>
+          <h3 class="mt-2 text-base font-bold text-[var(--v04-navy)]">{item.title}</h3>
+          <p class="mt-1.5 text-sm text-[var(--v04-muted)] leading-relaxed">{item.desc}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-8">
+      <V04Button href="/how-we-work/" variant="primary">Learn How We Work</V04Button>
+    </div>
+  </V04Container>
+</V04Section>
+
+<!-- 8. Choose Your Next Step -->
+<V04Section surface="canvas" class="v04-hairline">
+  <V04Container>
+    <V04Heading
+      level="h2"
+      eyebrow="08 · Choose Your Next Step"
+      lead="Start with the challenge you are trying to solve."
+    >
+      What would you like to move forward?
+    </V04Heading>
+
+    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {nextRoutes.map((route) => (
+        <div class="flex flex-col justify-between rounded-[18px] border border-[var(--v04-border)] bg-white p-6 shadow-[0_8px_24px_rgba(0,30,95,0.04)]">
+          <div>
+            <h3 class="text-lg font-bold text-[var(--v04-navy)]">{route.title}</h3>
+            <p class="mt-2 text-sm text-[var(--v04-muted)] leading-relaxed">{route.desc}</p>
+          </div>
+          <a href={route.href} class="mt-5 inline-flex items-center text-sm font-semibold text-[var(--v04-navy)] underline-offset-4 hover:underline">
+            {route.cta} →
+          </a>
+        </div>
+      ))}
+    </div>
+  </V04Container>
+</V04Section>

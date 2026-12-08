@@ -1,0 +1,162 @@
+---
+interface Scenario {
+  id: string;
+  label: string;
+  problem: string;
+  steps: string[];
+  reviewGate: string;
+  intendedBenefit: string;
+}
+
+const scenarios: Scenario[] = [
+  {
+    id: 'tendering',
+    label: '01 · Tendering & RFQ',
+    problem: 'Multi-page RFQs, drawings, and supplier quotes arrive in varied formats, requiring manual line-item extraction before estimators can price a bid.',
+    steps: [
+      'Receive inbound RFQ package and attachments',
+      'Extract line items, quantities, and technical specifications',
+      'Match items against historical pricing and catalog rules',
+      'Flag missing specs or margin exceptions for estimator review',
+      'Generate structured BOQ draft for final quote submission',
+    ],
+    reviewGate: 'Estimators review flagged exceptions, unit assumptions, and final totals before any quotation leaves the organization.',
+    intendedBenefit: 'Faster bid preparation with consistent line-item structure and full estimator accountability.',
+  },
+  {
+    id: 'email',
+    label: '02 · Email & Task Routing',
+    problem: 'Operational requests, order updates, and approvals arrive in shared inboxes and require manual triage across ERP, ticketing, and teams.',
+    steps: [
+      'Ingest incoming operational email and attachments',
+      'Classify intent, urgency, and customer or order context',
+      'Draft structured task payload or system update',
+      'Route exceptions or policy-sensitive items for human sign-off',
+      'Log approved action and confirmation in the system of record',
+    ],
+    reviewGate: 'Team leads approve policy-sensitive replies, credit/order changes, or low-confidence classifications before execution.',
+    intendedBenefit: 'Reduced inbox triage overhead and clearer ownership across operational queues.',
+  },
+  {
+    id: 'messaging',
+    label: '03 · Messaging Operations',
+    problem: 'Field updates, supplier confirmations, and internal status questions happen in chat threads disconnected from core operational systems.',
+    steps: [
+      'Capture authorized operational request in messaging channel',
+      'Identify referenced job, order, or ticket identifier',
+      'Validate requested action against role permissions',
+      'Present concise confirmation prompt for human approval',
+      'Sync confirmed update and audit record to core systems',
+    ],
+    reviewGate: 'Only authorized users can trigger system updates; sensitive actions require explicit confirmation before write-back.',
+    intendedBenefit: 'Less manual copy-paste between field/team conversations and core operational tools.',
+  },
+];
+---
+
+<div class="v04-workflow-explorer" data-v04-explorer>
+  <div role="tablist" aria-label="Illustrative AI Workflow Scenarios" class="flex flex-wrap gap-2.5 mb-8">
+    {scenarios.map((s, idx) => (
+      <button
+        type="button"
+        role="tab"
+        id={`v04-tab-${s.id}`}
+        aria-selected={idx === 0 ? 'true' : 'false'}
+        aria-controls={`v04-panel-${s.id}`}
+        tabindex={idx === 0 ? 0 : -1}
+        data-v04-tab={s.id}
+        class:list={[
+          'min-h-[44px] rounded-full px-5 py-2.5 text-sm font-semibold transition-colors cursor-pointer border',
+          idx === 0
+            ? 'bg-white text-[var(--v04-navy)] border-white'
+            : 'bg-white/5 text-slate-200 border-white/20 hover:bg-white/10',
+        ]}
+      >
+        {s.label}
+      </button>
+    ))}
+  </div>
+
+  {scenarios.map((s, idx) => (
+    <div
+      role="tabpanel"
+      id={`v04-panel-${s.id}`}
+      aria-labelledby={`v04-tab-${s.id}`}
+      data-v04-panel={s.id}
+      hidden={idx !== 0}
+      class="rounded-[10px] border border-white/15 bg-white/5 p-6 md:p-8"
+    >
+      <div class="grid gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-5 space-y-5">
+          <div>
+            <div class="text-xs font-bold tracking-[0.08em] uppercase text-sky-300">Operational Problem</div>
+            <p class="mt-2 text-sm md:text-base text-slate-200 leading-relaxed">{s.problem}</p>
+          </div>
+          <div class="rounded-[8px] border border-red-400/40 bg-red-950/30 p-4">
+            <div class="text-xs font-bold tracking-[0.08em] uppercase text-red-200">Risk-Based Human Review</div>
+            <p class="mt-1.5 text-sm text-slate-100 leading-relaxed">{s.reviewGate}</p>
+          </div>
+          <div>
+            <div class="text-xs font-bold tracking-[0.08em] uppercase text-sky-300">Intended Benefit</div>
+            <p class="mt-1.5 text-sm text-slate-200 leading-relaxed">{s.intendedBenefit}</p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="text-xs font-bold tracking-[0.08em] uppercase text-sky-300 mb-4">Five Ordered Workflow Steps</div>
+          <ol class="space-y-3 list-none p-0 m-0">
+            {s.steps.map((step, stepIdx) => (
+              <li class="flex items-start gap-3.5 rounded-[8px] border border-white/10 bg-[#001E5F]/50 px-4 py-3">
+                <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-xs font-bold text-[var(--v04-navy)]">
+                  {stepIdx + 1}
+                </span>
+                <span class="text-sm md:text-base text-white">{step}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </div>
+  ))}
+</div>
+
+<script>
+  (() => {
+    const root = document.querySelector('[data-v04-explorer]');
+    if (!root) return;
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-v04-tab]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-v04-panel]'));
+
+    function activate(id: string, focusTab = false) {
+      tabs.forEach((tab) => {
+        const isActive = tab.dataset.v04Tab === id;
+        tab.setAttribute('aria-selected', String(isActive));
+        tab.tabIndex = isActive ? 0 : -1;
+        tab.classList.toggle('bg-white', isActive);
+        tab.classList.toggle('text-[var(--v04-navy)]', isActive);
+        tab.classList.toggle('border-white', isActive);
+        tab.classList.toggle('bg-white/5', !isActive);
+        tab.classList.toggle('text-slate-200', !isActive);
+        tab.classList.toggle('border-white/20', !isActive);
+        if (isActive && focusTab) tab.focus();
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.v04Panel !== id;
+      });
+    }
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => {
+        if (tab.dataset.v04Tab) activate(tab.dataset.v04Tab);
+      });
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const dir = e.key === 'ArrowRight' ? 1 : -1;
+          const next = tabs[(idx + dir + tabs.length) % tabs.length];
+          if (next?.dataset.v04Tab) activate(next.dataset.v04Tab, true);
+        }
+      });
+    });
+  })();
+</script>

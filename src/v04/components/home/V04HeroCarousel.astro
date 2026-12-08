@@ -76,7 +76,7 @@ const trackPills = [0, 1, 2].flatMap((copy) =>
 ---
 
 <div
-  class="v04-hero-carousel relative pb-4"
+  class="v04-hero-carousel relative pb-2"
   data-v04-hero-carousel
   data-slide-count={String(pills.length)}
   role="region"
@@ -93,8 +93,8 @@ const trackPills = [0, 1, 2].flatMap((copy) =>
     </div>
 
     <!-- Top Stage Bar (No Numbers — Clean Eyebrow + Prev/Next Arrows) -->
-    <div class="relative z-20 flex items-center justify-between gap-3 px-5 pt-5 sm:px-8 sm:pt-6 lg:px-10">
-      <div class="inline-flex min-w-0 items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1 text-[10px] sm:text-[11px] font-bold tracking-[0.1em] uppercase text-sky-200 backdrop-blur-md">
+    <div class="v04-hc-topbar relative z-20 flex items-center justify-between gap-2 sm:gap-3 px-4 pt-3.5 sm:px-7 sm:pt-4 lg:px-9 lg:pt-5">
+      <div class="inline-flex min-w-0 items-center gap-1.5 sm:gap-2 rounded-full border border-white/15 bg-white/[0.06] px-2.5 sm:px-3.5 py-1 text-[9.5px] sm:text-[11px] font-bold tracking-[0.06em] sm:tracking-[0.1em] uppercase text-sky-200 backdrop-blur-md">
         <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--v04-signal)]" aria-hidden="true"></span>
         <span class="truncate" data-v04-hc-eyebrow>Intelligence at Work</span>
       </div>
@@ -124,7 +124,7 @@ const trackPills = [0, 1, 2].flatMap((copy) =>
     </div>
 
     <!-- Overlapping Crossfade Track (All Slides Share Grid Cell 1/1 for True Fade-Out -> Fade-In) -->
-    <div class="v04-hc-track relative z-10 grid px-5 pt-5 pb-14 sm:px-8 sm:pt-6 sm:pb-16 lg:px-10 lg:pb-18">
+    <div class="v04-hc-track relative z-10 grid px-4 pt-3 pb-10 sm:px-7 sm:pt-4 sm:pb-11 lg:px-9 lg:pt-3 lg:pb-12">
       <!-- SLIDE 0: Hero Overview -->
       <div
         class="v04-hc-slide is-active flex items-center"
@@ -134,14 +134,14 @@ const trackPills = [0, 1, 2].flatMap((copy) =>
         aria-label="Intelligence at Work Overview"
         aria-hidden="false"
       >
-        <div class="mx-auto max-w-3xl text-center py-3 sm:py-5 lg:py-6">
-          <h1 class="text-[clamp(1.85rem,4vw,3.35rem)] font-bold leading-[1.07] tracking-[-0.03em] text-white">
+        <div class="v04-hc-overview mx-auto max-w-3xl text-center py-2 sm:py-3 lg:py-4">
+          <h1 class="text-[clamp(1.7rem,3.3vw,2.85rem)] font-bold leading-[1.08] tracking-[-0.03em] text-white">
             AI That Does Real Work. Engineering That Makes It Dependable.
           </h1>
-          <p class="mx-auto mt-4 max-w-[60ch] text-sm sm:text-base lg:text-[17px] leading-[1.65] text-slate-200/90">
+          <p class="mx-auto mt-3 max-w-[58ch] text-sm sm:text-[15px] lg:text-base leading-[1.6] text-slate-200/90">
             We design AI agents, workflow automation and connected enterprise software around the work your business needs to get done. From complex documents to everyday operational decisions, move forward with clarity and control.
           </p>
-          <div class="mt-6 sm:mt-7 flex flex-wrap items-center justify-center gap-3">
+          <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
             <V04Button href={url('/ai-opportunity-review/')} variant="inverse">
               Book an AI Opportunity Review
             </V04Button>
@@ -165,16 +165,16 @@ const trackPills = [0, 1, 2].flatMap((copy) =>
           aria-label={item.tag}
           aria-hidden="true"
         >
-          <div class="w-full grid gap-5 lg:grid-cols-12 lg:gap-8 items-center py-1 sm:py-3">
+          <div class="w-full grid gap-4 lg:grid-cols-12 lg:gap-7 items-center py-1 sm:py-2">
             <!-- Left Side: What We Deliver Anchor + Book a Call CTA -->
             <div class="lg:col-span-6">
-              <h2 class="text-[clamp(1.65rem,3vw,2.6rem)] font-bold leading-[1.1] tracking-[-0.025em] text-white">
+              <h2 class="text-[clamp(1.5rem,2.6vw,2.35rem)] font-bold leading-[1.1] tracking-[-0.025em] text-white">
                 More than AI. Everything needed to make it work.
               </h2>
-              <p class="mt-3.5 text-sm sm:text-base leading-[1.65] text-slate-200/90 max-w-[48ch]">
+              <p class="mt-3 text-sm sm:text-[15px] leading-[1.6] text-slate-200/90 max-w-[46ch]">
                 Practical AI only works when software integration, data quality, security readiness, and engineering capacity work together.
               </p>
-              <div class="mt-5 flex flex-wrap gap-3">
+              <div class="mt-4 flex flex-wrap gap-3">
                 <V04Button href={url('/contact/')} variant="inverse">
                   Book a Call
                 </V04Button>
@@ -184,7 +184,7 @@ const trackPills = [0, 1, 2].flatMap((copy) =>
             <!-- Right Side: Interactive Bento Signal Card with Opaque Slide-Up Hover Curtain -->
             <div class="lg:col-span-6">
               <div
-                class="v04-bento-tile group relative overflow-hidden rounded-[18px] border border-white/20 bg-white/[0.07] p-5 sm:p-7 flex flex-col justify-between min-h-[210px] sm:min-h-[240px]"
+                class="v04-bento-tile group relative overflow-hidden rounded-[18px] border border-white/20 bg-white/[0.07] p-4 sm:p-6 flex flex-col justify-between min-h-[190px] sm:min-h-[215px]"
                 style={`--tile-accent: ${item.accent};`}
               >
                 <!-- Base Content (fades cleanly on desktop hover so zero bleed-through) -->
@@ -196,16 +196,16 @@ const trackPills = [0, 1, 2].flatMap((copy) =>
                     </span>
                   </div>
 
-                  <div class="mt-4">
-                    <h3 class="text-xl sm:text-2xl font-bold leading-snug tracking-[-0.015em] text-white">
+                  <div class="mt-3">
+                    <h3 class="text-lg sm:text-xl font-bold leading-snug tracking-[-0.015em] text-white">
                       {item.title}
                     </h3>
-                    <p class="mt-2.5 text-sm leading-relaxed text-slate-200/90">
+                    <p class="mt-2 text-sm leading-relaxed text-slate-200/90">
                       {item.body}
                     </p>
                   </div>
 
-                  <div class="mt-4 pt-3 border-t border-white/12">
+                  <div class="mt-3.5 pt-2.5 border-t border-white/12">
                     <a
                       href={item.href}
                       class="inline-flex items-center gap-1.5 text-sm font-semibold text-sky-300 hover:text-white transition-colors no-underline"
@@ -217,7 +217,7 @@ const trackPills = [0, 1, 2].flatMap((copy) =>
                 </div>
 
                 <!-- Opaque Slide-Up Hover Curtain (Desktop) -->
-                <div class="v04-bento-curtain hidden lg:flex absolute inset-0 z-20 flex-col justify-between p-7">
+                <div class="v04-bento-curtain hidden lg:flex absolute inset-0 z-20 flex-col justify-between p-6">
                   <div>
                     <div class="text-xs font-bold tracking-[0.08em] uppercase text-sky-200">
                       {item.tag}
@@ -248,8 +248,8 @@ const trackPills = [0, 1, 2].flatMap((copy) =>
   </div>
 
   <!-- Center-Mode Infinite Sliding Pill Capsule with Soft Edge Fade-Out -->
-  <div class="relative z-30 -mt-7 flex justify-center px-3 sm:px-6">
-    <div class="v04-hc-capsule-shell w-[340px] sm:w-[500px] md:w-[620px] lg:w-[700px] max-w-full rounded-full border border-white/18 bg-[#07163E]/92 p-1.5 shadow-[0_16px_38px_rgba(0,18,58,0.28)] backdrop-blur-xl">
+  <div class="relative z-30 -mt-6 flex justify-center px-3 sm:px-6">
+    <div class="v04-hc-capsule-shell w-[340px] sm:w-[500px] md:w-[620px] lg:w-[700px] max-w-full rounded-full border border-white/18 bg-[#07163E]/92 p-1 sm:p-1.5 shadow-[0_16px_38px_rgba(0,18,58,0.28)] backdrop-blur-xl">
       <div
         class="v04-hc-capsule-viewport relative overflow-hidden rounded-full"
         data-v04-hc-viewport
@@ -272,7 +272,7 @@ const trackPills = [0, 1, 2].flatMap((copy) =>
                 data-v04-hc-pill={String(domIdx)}
                 data-logical-idx={String(p.logicalIdx)}
                 class:list={[
-                  'v04-hc-pill relative shrink-0 overflow-hidden rounded-full px-4 sm:px-5 py-2 text-xs sm:text-[13px] font-semibold whitespace-nowrap cursor-pointer',
+                  'v04-hc-pill relative shrink-0 overflow-hidden rounded-full px-3.5 sm:px-5 py-1.5 sm:py-2 text-xs sm:text-[13px] font-semibold whitespace-nowrap cursor-pointer',
                   isInitialCenter ? 'is-active' : '',
                 ]}
                 style={`--pill-accent: ${p.accent};`}
@@ -447,6 +447,25 @@ const trackPills = [0, 1, 2].flatMap((copy) =>
     }
     to {
       transform: scaleX(1);
+    }
+  }
+
+  /* Height-Adaptive Above-the-Fold Guarantee for Compact Laptop Browser Viewports */
+  @media (min-width: 1024px) and (max-height: 760px) {
+    .v04-hc-topbar {
+      padding-top: 14px;
+    }
+    .v04-hc-track {
+      padding-top: 8px;
+      padding-bottom: 40px;
+    }
+    .v04-hc-overview {
+      padding-top: 4px;
+      padding-bottom: 4px;
+    }
+    .v04-bento-tile {
+      min-height: 196px;
+      padding: 20px;
     }
   }
 

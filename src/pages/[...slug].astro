@@ -1,0 +1,198 @@
+---
+import { v04ApprovedInnerPages, type V04InnerPageData } from '../v04/data/innerPages';
+import V04HubTemplate from '../v04/templates/V04HubTemplate.astro';
+import V04AgentDetailTemplate from '../v04/templates/V04AgentDetailTemplate.astro';
+import V04CapabilityTemplate from '../v04/templates/V04CapabilityTemplate.astro';
+import V04IndustryTemplate from '../v04/templates/V04IndustryTemplate.astro';
+import V04EngagementTemplate from '../v04/templates/V04EngagementTemplate.astro';
+import V04ConversionTemplate from '../v04/templates/V04ConversionTemplate.astro';
+import V04EditorialTemplate from '../v04/templates/V04EditorialTemplate.astro';
+import V04Section from '../v04/components/primitives/V04Section.astro';
+import V04Container from '../v04/components/primitives/V04Container.astro';
+import V04OpportunityFinder from '../v04/components/interactive/V04OpportunityFinder.astro';
+import V04ValueEstimator from '../v04/components/interactive/V04ValueEstimator.astro';
+
+export function getStaticPaths() {
+  return v04ApprovedInnerPages.map((page) => ({
+    params: { slug: page.slug },
+    props: { page },
+  }));
+}
+
+interface Props {
+  page: V04InnerPageData;
+}
+
+const { page } = Astro.props;
+
+const parts = page.slug.split('/');
+const breadcrumbs = [
+  { label: 'Intelligence at Work', href: '/' },
+  ...parts.map((part, idx) => ({
+    label: part.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
+    href: `/${parts.slice(0, idx + 1).join('/')}/`,
+  })),
+];
+
+const childCards =
+  page.template === 'hub'
+    ? v04ApprovedInnerPages
+        .filter((p) => p.slug.startsWith(`${page.slug}/`))
+        .map((p) => ({
+          title: p.title.replace(' | KalvenTech', ''),
+          description: p.lead,
+          href: p.previewPath,
+          tag: page.slug.replace('-', ' '),
+        }))
+    : [];
+
+const engagementStages = [
+  { step: '01 · DISCOVERY', title: 'Map Current Work', body: page.challenge },
+  { step: '02 · DESIGN', title: 'Scope & Interfaces', body: page.explore },
+  { step: '03 · VALIDATION', title: 'Scenario Testing', body: page.engagement },
+  { step: '04 · BOUNDARIES', title: 'Control & Ownership', body: page.control },
+  { step: '05 · FIT', title: 'Alignment Check', body: page.fit },
+  { step: '06 · OUTCOME', title: 'Intended Direction', body: page.outcome },
+];
+---
+
+{page.template === 'hub' && (
+  <V04HubTemplate
+    title={page.title}
+    description={page.description}
+    eyebrow={parts[0].replace(/-/g, ' ')}
+    headline={page.headline}
+    lead={page.lead}
+    breadcrumbs={breadcrumbs}
+    cards={childCards}
+    primaryCta={{ label: page.ctaLabel, href: page.ctaHref }}
+    secondaryCta={{ label: 'How We Work', href: '/how-we-work/' }}
+  />
+)}
+
+{page.template === 'agent' && (
+  <V04AgentDetailTemplate
+    title={page.title}
+    description={page.description}
+    eyebrow="Applied AI Workflow"
+    headline={page.headline}
+    lead={page.lead}
+    breadcrumbs={breadcrumbs}
+    problem={page.challenge}
+    capabilities={[page.explore, page.outcome]}
+    flowSteps={[
+      'Discovery: map current work, documents, and constraints',
+      'Design: agree bounded scope, interfaces, and review gates',
+      'Validation: test representative scenarios and exceptions',
+      'Delivery: establish acceptance, ownership, and support',
+    ]}
+    safeguards={[page.control]}
+    integrations={page.related.map((r) => `Connected path: ${r.label}`)}
+    fitCriteria={[page.fit]}
+    faqs={page.faqs}
+    primaryCta={{ label: page.ctaLabel, href: page.ctaHref }}
+  />
+)}
+
+{page.template === 'capability' && (
+  <V04CapabilityTemplate
+    title={page.title}
+    description={page.description}
+    eyebrow="Engineering Practice"
+    headline={page.headline}
+    lead={page.lead}
+    breadcrumbs={breadcrumbs}
+    pillars={[
+      { title: 'The Business Challenge', body: page.challenge },
+      { title: 'What We Can Explore', body: page.explore },
+      { title: 'How an Engagement Works', body: page.engagement },
+      { title: 'Control & Boundaries', body: page.control },
+    ]}
+    deliverables={[page.fit, page.outcome]}
+    faqs={page.faqs}
+    primaryCta={{ label: page.ctaLabel, href: page.ctaHref }}
+  />
+)}
+
+{page.template === 'industry' && (
+  <V04IndustryTemplate
+    title={page.title}
+    description={page.description}
+    eyebrow="Industry Focus"
+    headline={page.headline}
+    lead={page.lead}
+    breadcrumbs={breadcrumbs}
+    workflowExamples={[
+      { title: 'Operational Challenge', summary: page.challenge },
+      { title: 'Workflow Scope', summary: page.explore },
+      { title: 'Control & Accountability', summary: page.control },
+      { title: 'Intended Outcome', summary: page.outcome },
+    ]}
+    relatedServices={page.related}
+    primaryCta={{ label: page.ctaLabel, href: page.ctaHref }}
+  />
+)}
+
+{page.template === 'engagement' && (
+  <V04EngagementTemplate
+    title={page.title}
+    description={page.description}
+    eyebrow="Engagement & Delivery"
+    headline={page.headline}
+    lead={page.lead}
+    breadcrumbs={breadcrumbs}
+    stages={engagementStages}
+    primaryCta={{ label: page.ctaLabel, href: page.ctaHref }}
+  >
+    {page.slug === 'advisory' && (
+      <V04Section surface="canvas">
+        <V04Container class="space-y-8">
+          <V04OpportunityFinder />
+          <V04ValueEstimator />
+        </V04Container>
+      </V04Section>
+    )}
+  </V04EngagementTemplate>
+)}
+
+{page.template === 'conversion' && (
+  <V04ConversionTemplate
+    title={page.title}
+    description={page.description}
+    eyebrow="Start a Conversation"
+    headline={page.headline}
+    lead={page.lead}
+    breadcrumbs={breadcrumbs}
+    expectations={[page.challenge, page.explore, page.control]}
+    formId={`v04-form-${page.slug.replace(/[^a-z0-9]/g, '-')}`}
+    submitLabel={page.ctaLabel}
+    intentContext={page.title}
+  >
+    {page.slug === 'ai-opportunity-review' && (
+      <V04Section surface="white">
+        <V04Container class="space-y-8">
+          <V04OpportunityFinder />
+          <V04ValueEstimator />
+        </V04Container>
+      </V04Section>
+    )}
+  </V04ConversionTemplate>
+)}
+
+{page.template === 'editorial' && (
+  <V04EditorialTemplate
+    title={page.title}
+    description={page.description}
+    eyebrow="KalvenTech"
+    headline={page.headline}
+    lead={page.lead}
+    breadcrumbs={breadcrumbs}
+    sections={[
+      { id: 'challenge', heading: 'Context & Perspective', body: page.challenge },
+      { id: 'explore', heading: 'What We Focus On', body: page.explore },
+      { id: 'control', heading: 'Control & Boundaries', body: page.control },
+      { id: 'outcome', heading: 'Intended Outcome', body: page.outcome },
+    ]}
+    primaryCta={{ label: page.ctaLabel, href: page.ctaHref }}
+  />
+)}

@@ -87,7 +87,7 @@ const defaultIntent =
       <label for={`${formId}-intent`} class="block text-sm font-semibold text-[var(--v04-navy)]">
         Inquiry Intent <span class="text-[var(--v04-signal)]" aria-hidden="true">*</span>
       </label>
-      <select id={`${formId}-intent`} name="intent" data-v04-intent-select class="mt-1.5 w-full min-h-[44px] rounded-[6px] border border-[var(--v04-border-strong)] bg-white px-3 text-sm text-[var(--v04-ink)]">
+      <select id={`${formId}-intent`} name="intent" data-v04-intent-select class="mt-1.5 w-full h-[44px] appearance-none rounded-[6px] border border-[var(--v04-border-strong)] bg-white pl-3 pr-11 text-sm text-[var(--v04-ink)]">
         <option value="AI Opportunity Review" selected={defaultIntent === 'AI Opportunity Review'}>AI Opportunity Review</option>
         <option value="Compliance Readiness" selected={defaultIntent === 'Compliance Readiness'}>Compliance Readiness</option>
         <option value="Engineering Talent" selected={defaultIntent === 'Engineering Talent'}>Engineering Talent</option>

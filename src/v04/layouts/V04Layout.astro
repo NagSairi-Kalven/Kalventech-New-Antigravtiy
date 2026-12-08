@@ -13,6 +13,7 @@ interface Props {
   description?: string;
   noindex?: boolean;
   minimalChrome?: boolean;
+  showFooterCta?: boolean;
   pageType?: 'home' | 'service' | 'article' | 'general';
   breadcrumbs?: V04Link[];
   faqs?: { question: string; answer: string }[];
@@ -25,6 +26,7 @@ const {
   description = 'Explore practical AI agents, workflow automation, and dependable enterprise software engineering with KalvenTech.',
   noindex = isSubpathPreview,
   minimalChrome = false,
+  showFooterCta = true,
   pageType = 'general',
   breadcrumbs = [],
   faqs = [],
@@ -99,7 +101,7 @@ const canonicalUrl = canonicalFromPath(Astro.url.pathname, Astro.site?.toString(
       </div>
     </footer>
   ) : (
-    <V04Footer />
+    <V04Footer showCta={showFooterCta} />
   )}
   <V04CookieBanner />
 </body>

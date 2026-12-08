@@ -30,7 +30,7 @@ interface Props {
 const { title, description, eyebrow, headline, lead, breadcrumbs, cards, primaryCta, secondaryCta } = Astro.props;
 ---
 
-<V04Layout title={title} description={description} pageType="service" breadcrumbs={breadcrumbs}>
+<V04Layout title={title} description={description} pageType="service" breadcrumbs={breadcrumbs} showFooterCta={false}>
   <V04Section surface="grid">
     <V04Container>
       <V04Breadcrumb items={breadcrumbs} class="mb-6" />

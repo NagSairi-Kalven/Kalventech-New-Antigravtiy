@@ -24,7 +24,7 @@ interface Props {
 const { title, description, eyebrow, headline, lead, breadcrumbs, sections, disclosure, primaryCta } = Astro.props;
 ---
 
-<V04Layout title={title} description={description} pageType="article" breadcrumbs={breadcrumbs}>
+<V04Layout title={title} description={description} pageType="article" breadcrumbs={breadcrumbs} showFooterCta={false}>
   <V04Section surface="grid">
     <V04Container width="reading">
       <V04Breadcrumb items={breadcrumbs} class="mb-6" />

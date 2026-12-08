@@ -70,6 +70,8 @@
   .v04-hc-stage,
   .v04-ind-overlay,
   .v04-hub-overlay,
+  .v04-next-overlay,
+  .v04-cta-card,
   .v04-login-brand
 ) .bg-white {
   background-color: #FFFFFF !important;
@@ -82,6 +84,8 @@
   .v04-hc-stage,
   .v04-ind-overlay,
   .v04-hub-overlay,
+  .v04-next-overlay,
+  .v04-cta-card,
   .v04-login-brand
 ) .bg-white:hover {
   background-color: #F1F5F9 !important;
@@ -95,19 +99,30 @@
 }
 
 .v04-root select {
-  appearance: none;
-  -webkit-appearance: none;
-  -moz-appearance: none;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
   padding-right: 2.75rem !important;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23001645' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 14px center;
-  background-size: 16px 16px;
+  line-height: 1.35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23001645' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 14px center !important;
+  background-size: 16px 16px !important;
   cursor: pointer;
 }
 
+.v04-root select::picker-icon {
+  display: none !important;
+}
+
+.v04-root select::-ms-expand {
+  display: none;
+}
+
 .v04-root[data-v04-theme="dark"] select {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23CBD5E1' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23CBD5E1' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
 }
 
 .v04-root :is(a, button, summary, input, select, textarea):focus-visible {

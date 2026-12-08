@@ -36,22 +36,57 @@ const defaultIntent =
 
   <div class="grid gap-5 md:grid-cols-2">
     <div>
-      <label for={`${formId}-name`} class="block text-sm font-semibold text-[var(--v04-navy)]">Full Name *</label>
-      <input id={`${formId}-name`} name="name" type="text" required autocomplete="name" class="mt-1.5 w-full min-h-[44px] rounded-[6px] border border-[var(--v04-border-strong)] px-3.5 py-2 text-sm text-[var(--v04-ink)]" />
+      <label for={`${formId}-name`} class="block text-sm font-semibold text-[var(--v04-navy)]">
+        Full Name <span class="text-[var(--v04-signal)]" aria-hidden="true">*</span>
+      </label>
+      <input
+        id={`${formId}-name`}
+        name="name"
+        type="text"
+        required
+        autocomplete="name"
+        aria-describedby={`${formId}-name-error`}
+        class="mt-1.5 w-full min-h-[44px] rounded-[6px] border border-[var(--v04-border-strong)] px-3.5 py-2 text-sm text-[var(--v04-ink)] transition-colors"
+      />
+      <p id={`${formId}-name-error`} data-v04-error="name" class="mt-1.5 hidden text-xs font-medium text-[var(--v04-signal-aa)]" role="alert"></p>
     </div>
     <div>
-      <label for={`${formId}-email`} class="block text-sm font-semibold text-[var(--v04-navy)]">Work Email *</label>
-      <input id={`${formId}-email`} name="email" type="email" required autocomplete="email" class="mt-1.5 w-full min-h-[44px] rounded-[6px] border border-[var(--v04-border-strong)] px-3.5 py-2 text-sm text-[var(--v04-ink)]" />
+      <label for={`${formId}-email`} class="block text-sm font-semibold text-[var(--v04-navy)]">
+        Work Email <span class="text-[var(--v04-signal)]" aria-hidden="true">*</span>
+      </label>
+      <input
+        id={`${formId}-email`}
+        name="email"
+        type="email"
+        required
+        autocomplete="email"
+        aria-describedby={`${formId}-email-error`}
+        class="mt-1.5 w-full min-h-[44px] rounded-[6px] border border-[var(--v04-border-strong)] px-3.5 py-2 text-sm text-[var(--v04-ink)] transition-colors"
+      />
+      <p id={`${formId}-email-error`} data-v04-error="email" class="mt-1.5 hidden text-xs font-medium text-[var(--v04-signal-aa)]" role="alert"></p>
     </div>
   </div>
 
   <div class="grid gap-5 md:grid-cols-2">
     <div>
-      <label for={`${formId}-org`} class="block text-sm font-semibold text-[var(--v04-navy)]">Company / Organization *</label>
-      <input id={`${formId}-org`} name="organization" type="text" required autocomplete="organization" class="mt-1.5 w-full min-h-[44px] rounded-[6px] border border-[var(--v04-border-strong)] px-3.5 py-2 text-sm text-[var(--v04-ink)]" />
+      <label for={`${formId}-org`} class="block text-sm font-semibold text-[var(--v04-navy)]">
+        Company / Organization <span class="text-[var(--v04-signal)]" aria-hidden="true">*</span>
+      </label>
+      <input
+        id={`${formId}-org`}
+        name="organization"
+        type="text"
+        required
+        autocomplete="organization"
+        aria-describedby={`${formId}-org-error`}
+        class="mt-1.5 w-full min-h-[44px] rounded-[6px] border border-[var(--v04-border-strong)] px-3.5 py-2 text-sm text-[var(--v04-ink)] transition-colors"
+      />
+      <p id={`${formId}-org-error`} data-v04-error="organization" class="mt-1.5 hidden text-xs font-medium text-[var(--v04-signal-aa)]" role="alert"></p>
     </div>
     <div>
-      <label for={`${formId}-intent`} class="block text-sm font-semibold text-[var(--v04-navy)]">Inquiry Intent *</label>
+      <label for={`${formId}-intent`} class="block text-sm font-semibold text-[var(--v04-navy)]">
+        Inquiry Intent <span class="text-[var(--v04-signal)]" aria-hidden="true">*</span>
+      </label>
       <select id={`${formId}-intent`} name="intent" data-v04-intent-select class="mt-1.5 w-full min-h-[44px] rounded-[6px] border border-[var(--v04-border-strong)] bg-white px-3 text-sm text-[var(--v04-ink)]">
         <option value="AI Opportunity Review" selected={defaultIntent === 'AI Opportunity Review'}>AI Opportunity Review</option>
         <option value="Compliance Readiness" selected={defaultIntent === 'Compliance Readiness'}>Compliance Readiness</option>
@@ -84,15 +119,35 @@ const defaultIntent =
   </div>
 
   <div>
-    <label for={`${formId}-details`} class="block text-sm font-semibold text-[var(--v04-navy)]">Brief Non-Confidential Challenge *</label>
-    <textarea id={`${formId}-details`} name="details" rows="4" required class="mt-1.5 w-full rounded-[6px] border border-[var(--v04-border-strong)] p-3.5 text-sm text-[var(--v04-ink)]"></textarea>
+    <label for={`${formId}-details`} class="block text-sm font-semibold text-[var(--v04-navy)]">
+      Brief Non-Confidential Challenge <span class="text-[var(--v04-signal)]" aria-hidden="true">*</span>
+    </label>
+    <textarea
+      id={`${formId}-details`}
+      name="details"
+      rows="4"
+      required
+      aria-describedby={`${formId}-details-error`}
+      class="mt-1.5 w-full rounded-[6px] border border-[var(--v04-border-strong)] p-3.5 text-sm text-[var(--v04-ink)] transition-colors"
+    ></textarea>
+    <p id={`${formId}-details-error`} data-v04-error="details" class="mt-1.5 hidden text-xs font-medium text-[var(--v04-signal-aa)]" role="alert"></p>
   </div>
 
-  <div class="flex items-start gap-3">
-    <input id={`${formId}-consent`} name="consent" type="checkbox" required class="mt-1 h-4 w-4 rounded border-[var(--v04-border-strong)]" />
-    <label for={`${formId}-consent`} class="text-xs leading-relaxed text-[var(--v04-muted)]">
-      I agree to be contacted by KalvenTech regarding this request. Communications are scoped strictly to this inquiry.
-    </label>
+  <div>
+    <div class="flex items-start gap-3">
+      <input
+        id={`${formId}-consent`}
+        name="consent"
+        type="checkbox"
+        required
+        aria-describedby={`${formId}-consent-error`}
+        class="mt-1 h-4 w-4 rounded border-[var(--v04-border-strong)]"
+      />
+      <label for={`${formId}-consent`} class="text-xs leading-relaxed text-[var(--v04-muted)]">
+        I agree to be contacted by KalvenTech regarding this request. Communications are scoped strictly to this inquiry. <span class="text-[var(--v04-signal)] font-semibold" aria-hidden="true">*</span>
+      </label>
+    </div>
+    <p id={`${formId}-consent-error`} data-v04-error="consent" class="mt-1.5 hidden text-xs font-medium text-[var(--v04-signal-aa)]" role="alert"></p>
   </div>
 
   <div data-v04-form-status role="status" aria-live="polite" class="hidden rounded-[6px] p-3.5 text-xs font-semibold"></div>
@@ -107,6 +162,46 @@ const defaultIntent =
       const talentBox = form.querySelector<HTMLElement>('[data-v04-talent-fields]');
       const readinessBox = form.querySelector<HTMLElement>('[data-v04-readiness-fields]');
       const statusBox = form.querySelector<HTMLElement>('[data-v04-form-status]');
+
+      const nameInput = form.querySelector<HTMLInputElement>('input[name="name"]');
+      const emailInput = form.querySelector<HTMLInputElement>('input[name="email"]');
+      const orgInput = form.querySelector<HTMLInputElement>('input[name="organization"]');
+      const detailsInput = form.querySelector<HTMLTextAreaElement>('textarea[name="details"]');
+      const consentInput = form.querySelector<HTMLInputElement>('input[name="consent"]');
+
+      function setFieldError(fieldName: string, inputEl: HTMLElement | null, message: string) {
+        const errEl = form.querySelector<HTMLElement>(`[data-v04-error="${fieldName}"]`);
+        if (errEl) {
+          errEl.textContent = message;
+          errEl.classList.toggle('hidden', !message);
+        }
+        if (inputEl) {
+          if (message) {
+            inputEl.setAttribute('aria-invalid', 'true');
+            if (inputEl.getAttribute('type') !== 'checkbox') {
+              inputEl.classList.remove('border-[var(--v04-border-strong)]');
+              inputEl.classList.add('border-[var(--v04-signal)]', 'ring-2', 'ring-red-500/15');
+            } else {
+              inputEl.classList.add('ring-2', 'ring-red-500/40');
+            }
+          } else {
+            inputEl.removeAttribute('aria-invalid');
+            if (inputEl.getAttribute('type') !== 'checkbox') {
+              inputEl.classList.remove('border-[var(--v04-signal)]', 'ring-2', 'ring-red-500/15');
+              inputEl.classList.add('border-[var(--v04-border-strong)]');
+            } else {
+              inputEl.classList.remove('ring-2', 'ring-red-500/40');
+            }
+          }
+        }
+      }
+
+      // Clear each field's error as soon as the user edits it
+      nameInput?.addEventListener('input', () => setFieldError('name', nameInput, ''));
+      emailInput?.addEventListener('input', () => setFieldError('email', emailInput, ''));
+      orgInput?.addEventListener('input', () => setFieldError('organization', orgInput, ''));
+      detailsInput?.addEventListener('input', () => setFieldError('details', detailsInput, ''));
+      consentInput?.addEventListener('change', () => setFieldError('consent', consentInput, ''));
 
       function syncIntent() {
         if (!select) return;
@@ -128,13 +223,54 @@ const defaultIntent =
         const org = String(data.get('organization') || '').trim();
         const intent = String(data.get('intent') || 'General Engineering / Contact').trim();
         const details = String(data.get('details') || '').trim();
-        const consent = form.querySelector<HTMLInputElement>('input[name="consent"]')?.checked;
+        const consent = Boolean(consentInput?.checked);
         const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
-        statusBox.classList.remove('hidden', 'bg-red-50', 'text-[var(--v04-signal-aa)]', 'border', 'border-red-200', 'bg-sky-50', 'text-[var(--v04-navy)]', 'border-sky-200');
-        if (!name || !emailOk || !org || !details || !consent) {
-          statusBox.textContent = 'Please complete all required fields with a valid work email and consent checkbox.';
-          statusBox.classList.add('bg-red-50', 'text-[var(--v04-signal-aa)]', 'border', 'border-red-200');
+        statusBox.classList.add('hidden');
+        statusBox.classList.remove('bg-red-50', 'text-[var(--v04-signal-aa)]', 'border', 'border-red-200', 'bg-sky-50', 'text-[var(--v04-navy)]', 'border-sky-200');
+
+        let firstInvalid: HTMLElement | null = null;
+
+        if (!name) {
+          setFieldError('name', nameInput, 'Please enter your full name.');
+          firstInvalid = firstInvalid || nameInput;
+        } else {
+          setFieldError('name', nameInput, '');
+        }
+
+        if (!email) {
+          setFieldError('email', emailInput, 'Please enter your work email.');
+          firstInvalid = firstInvalid || emailInput;
+        } else if (!emailOk) {
+          setFieldError('email', emailInput, 'Please enter a valid work email address.');
+          firstInvalid = firstInvalid || emailInput;
+        } else {
+          setFieldError('email', emailInput, '');
+        }
+
+        if (!org) {
+          setFieldError('organization', orgInput, 'Please enter your company or organization.');
+          firstInvalid = firstInvalid || orgInput;
+        } else {
+          setFieldError('organization', orgInput, '');
+        }
+
+        if (!details) {
+          setFieldError('details', detailsInput, 'Please briefly describe your challenge or goal.');
+          firstInvalid = firstInvalid || detailsInput;
+        } else {
+          setFieldError('details', detailsInput, '');
+        }
+
+        if (!consent) {
+          setFieldError('consent', consentInput, 'Please confirm that we may contact you regarding this request.');
+          firstInvalid = firstInvalid || consentInput;
+        } else {
+          setFieldError('consent', consentInput, '');
+        }
+
+        if (firstInvalid) {
+          firstInvalid.focus();
           return;
         }
 
@@ -178,6 +314,7 @@ const defaultIntent =
             submitBtn.textContent = originalBtnText;
           }
           statusBox.textContent = 'Unable to send right now. Please try again or email info@kalventech.com.';
+          statusBox.classList.remove('hidden');
           statusBox.classList.add('bg-red-50', 'text-[var(--v04-signal-aa)]', 'border', 'border-red-200');
         }
       });

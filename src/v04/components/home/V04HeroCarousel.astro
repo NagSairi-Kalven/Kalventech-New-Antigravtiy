@@ -217,21 +217,21 @@ const trackPills = [0, 1, 2].flatMap((copy) =>
                 </div>
 
                 <!-- Opaque Slide-Up Hover Curtain (Desktop) -->
-                <div class="v04-bento-curtain hidden lg:flex absolute inset-0 z-20 flex-col justify-between p-6">
+                <div class="v04-bento-curtain hidden lg:flex absolute inset-0 z-20 flex-col justify-between gap-4 p-5 lg:p-6">
                   <div>
-                    <div class="text-xs font-bold tracking-[0.08em] uppercase text-sky-200">
+                    <div class="text-[11px] font-bold tracking-[0.08em] uppercase text-sky-200">
                       {item.tag}
                     </div>
-                    <h3 class="mt-2.5 text-xl font-bold leading-snug text-white">
+                    <h3 class="mt-1.5 text-lg lg:text-[19px] font-bold leading-snug tracking-[-0.015em] text-white">
                       {item.title}
                     </h3>
-                    <p class="mt-2 text-sm leading-relaxed text-slate-100">
+                    <p class="mt-1.5 text-[13.5px] leading-[1.55] text-slate-100/95">
                       {item.body}
                     </p>
                   </div>
                   <a
                     href={item.href}
-                    class="inline-flex w-fit min-h-[42px] items-center gap-2 rounded-full bg-white px-5 py-2 text-sm font-bold text-[#001645] shadow-md hover:bg-slate-100 transition-colors no-underline"
+                    class="inline-flex w-fit min-h-[36px] shrink-0 items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-[13px] font-bold text-[#001645] shadow-md hover:bg-slate-100 transition-colors no-underline"
                   >
                     <span>{item.cta}</span>
                     <span aria-hidden="true">→</span>
@@ -359,6 +359,24 @@ const trackPills = [0, 1, 2].flatMap((copy) =>
       visibility 0s linear 0s;
   }
 
+  /* Right Bento Box: Slide Up from Bottom on Every Slide Change */
+  .v04-hc-slide .v04-bento-tile {
+    opacity: 0;
+    transform: translate3d(0, 52px, 0) scale(0.97);
+    transition:
+      opacity 380ms ease,
+      transform 420ms cubic-bezier(0.4, 0, 1, 1);
+    will-change: transform, opacity;
+  }
+
+  .v04-hc-slide.is-active .v04-bento-tile {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    transition:
+      opacity 580ms cubic-bezier(0.16, 1, 0.3, 1) 110ms,
+      transform 680ms cubic-bezier(0.16, 1, 0.3, 1) 110ms;
+  }
+
   /* Bento Card Slide-Up Hover Curtain */
   .v04-bento-bar {
     background: linear-gradient(90deg, var(--tile-accent), rgba(255, 255, 255, 0.45));
@@ -475,11 +493,16 @@ const trackPills = [0, 1, 2].flatMap((copy) =>
   @media (prefers-reduced-motion: reduce) {
     .v04-hc-orb,
     .v04-hc-slide,
+    .v04-bento-tile,
+    .v04-bento-curtain,
     .v04-hc-pill-track,
     .v04-hc-pill,
     .v04-hc-progress {
       animation: none !important;
       transition: none !important;
+    }
+    .v04-hc-slide .v04-bento-tile {
+      transform: none;
     }
     .v04-hc-pill.is-active .v04-hc-progress {
       transform: scaleX(1);

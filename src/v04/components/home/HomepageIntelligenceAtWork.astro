@@ -24,11 +24,72 @@ const industries = [
 ];
 
 const deliverySteps = [
-  { title: 'Discover the process', desc: 'Map how work actually moves across inboxes, files, and people.' },
-  { title: 'Design scope', desc: 'Define boundaries, integration touchpoints, and human review gates.' },
-  { title: 'Validate scenarios', desc: 'Test behavior against representative documents and edge cases.' },
-  { title: 'Deploy with controls', desc: 'Release with role access, monitoring, and rollback paths.' },
-  { title: 'Evolve on evidence', desc: 'Refine thresholds and expand to adjacent workflows based on observed use.' },
+  {
+    num: '01',
+    title: 'Discover the process',
+    desc: 'Map how work actually moves across inboxes, files, and people.',
+    summary: 'Before writing code or selecting models, we observe how requests, documents, and decisions actually travel across your team today.',
+    focus: [
+      'Shadow real inbound queues: shared inboxes, PDFs, spreadsheets, and ERP touchpoints.',
+      'Identify where manual handoffs, re-keying, and bottlenecks slow teams down.',
+      'Separate routine repeatable steps from decisions that require human judgment.',
+    ],
+    outputs: ['Current-State Workflow Map', 'Exception & Risk Inventory', 'Target Scope Recommendation'],
+    controlNote: 'Your operational leads validate every mapped step so automation reflects real work—not assumptions.',
+  },
+  {
+    num: '02',
+    title: 'Design scope',
+    desc: 'Define boundaries, integration touchpoints, and human review gates.',
+    summary: 'We lock in a bounded, practical architecture for one high-value workflow—defining exactly what AI drafts and what your people approve.',
+    focus: [
+      'Specify exact system interfaces (ERP, CRM, email, document storage) and permissions.',
+      'Design explicit human review checkpoints for exceptions, thresholds, and sign-offs.',
+      'Define measurable acceptance criteria before build work begins.',
+    ],
+    outputs: ['Bounded Workflow Architecture', 'Human Review Gate Spec', 'Integration & Security Plan'],
+    controlNote: 'Nothing commits to a system of record without agreed validation rules and owner approval gates.',
+  },
+  {
+    num: '03',
+    title: 'Validate scenarios',
+    desc: 'Test behavior against representative documents and edge cases.',
+    summary: 'We evaluate the workflow against your real historical documents, messy formatting, and exception paths before live rollout.',
+    focus: [
+      'Run representative RFQs, quotes, or intake files alongside edge cases and partial data.',
+      'Verify extraction accuracy, routing logic, and graceful fallback when confidence is low.',
+      'Review side-by-side outputs with your subject-matter owners to tune thresholds.',
+    ],
+    outputs: ['Scenario Evaluation Log', 'Edge-Case Handling Matrix', 'Owner Sign-Off Checklist'],
+    controlNote: 'Deployment only proceeds after your team reviews actual test outputs and signs off on behavior.',
+  },
+  {
+    num: '04',
+    title: 'Deploy with controls',
+    desc: 'Release with role access, monitoring, and rollback paths.',
+    summary: 'We roll out into production with enterprise discipline—scoped permissions, audit trails, live observability, and safe fallback.',
+    focus: [
+      'Enforce least-privilege role access and isolated system credentials.',
+      'Enable full activity logging so every AI action and human approval is traceable.',
+      'Provide clear operational runbooks and clean rollback paths from day one.',
+    ],
+    outputs: ['Production Release Package', 'Audit & Monitoring Dashboard', 'Rollback & Support Runbook'],
+    controlNote: 'Your IT and security teams retain full visibility, permission control, and an instant off-switch.',
+  },
+  {
+    num: '05',
+    title: 'Evolve on evidence',
+    desc: 'Refine thresholds and expand to adjacent workflows based on observed use.',
+    milestone: true,
+    summary: 'Once the first workflow runs dependably, we use real operational evidence to sharpen performance and expand methodically.',
+    focus: [
+      'Review real exception rates, approval times, and user feedback from daily operations.',
+      'Tighten rules and prompts where patterns emerge—reducing noise for reviewers.',
+      'Apply proven patterns and connectors to the next highest-value adjacent workflow.',
+    ],
+    outputs: ['Observed Performance Review', 'Threshold Refinement Updates', 'Next-Workflow Roadmap'],
+    controlNote: 'Expansion is driven by observed operational value rather than speculative roadmap promises.',
+  },
 ];
 
 const nextRoutes = [
@@ -258,31 +319,210 @@ const nextRoutes = [
   </V04Container>
 </V04Section>
 
-<!-- Delivery -->
+<!-- Delivery (Premium Editorial Split + Interactive Step Stack) -->
 <V04Section surface="white">
   <V04Container>
-    <V04Heading
-      level="h2"
-      eyebrow="Delivery"
-      lead="Discover the process, design scope, validate scenarios, deploy with agreed controls, and evolve based on evidence."
-    >
-      Start with one workflow. Build towards dependable operations.
-    </V04Heading>
+    <div class="v04-delivery-stage relative overflow-hidden rounded-[28px] p-6 sm:p-10 lg:p-12" data-v04-delivery>
+      <div class="v04-delivery-glow pointer-events-none absolute inset-0" aria-hidden="true"></div>
 
-    <div class="mt-10 grid gap-5 md:grid-cols-5">
-      {deliverySteps.map((item) => (
-        <div class="border-t-2 border-[var(--v04-navy)] pt-4">
-          <h3 class="text-base font-bold text-[var(--v04-navy)]">{item.title}</h3>
-          <p class="mt-2 text-sm text-[var(--v04-muted)] leading-relaxed">{item.desc}</p>
+      <div class="relative z-10 grid gap-8 lg:grid-cols-12 lg:gap-12 items-start">
+        <!-- Left Top-Aligned Editorial Anchor -->
+        <div class="lg:col-span-5 self-start">
+          <div class="mb-4 inline-flex max-w-full items-center gap-2 rounded-full border border-[var(--v04-navy)]/15 bg-[var(--v04-navy)]/[0.05] px-3.5 py-1 text-[10px] sm:text-[11px] font-bold tracking-[0.1em] uppercase text-[var(--v04-navy)]">
+            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--v04-signal)]" aria-hidden="true"></span>
+            <span class="truncate">Delivery</span>
+          </div>
+
+          <h2 class="text-[clamp(1.85rem,3.1vw,2.75rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[var(--v04-navy)]">
+            Start with one workflow.
+            <span class="v04-delivery-accent block mt-1">
+              Build towards dependable operations.
+            </span>
+          </h2>
+
+          <p class="mt-4 text-[15px] sm:text-base leading-[1.68] text-[var(--v04-muted)] max-w-[44ch]">
+            Discover the process, design scope, validate scenarios, deploy with agreed controls, and evolve based on evidence.
+          </p>
+
+          <!-- Interactive Progress Readout -->
+          <div class="v04-delivery-meter mt-6 rounded-[14px] px-4 py-3">
+            <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.08em]">
+              <span class="text-[var(--v04-muted)]">Active Stage</span>
+              <span class="v04-delivery-meter-label font-mono text-[var(--v04-navy)]" data-v04-delivery-label>
+                01 / 05 · Discover the process
+              </span>
+            </div>
+            <div class="v04-delivery-meter-track mt-2 h-1.5 w-full overflow-hidden rounded-full">
+              <div class="v04-delivery-meter-fill h-full rounded-full" data-v04-delivery-fill style="width: 20%;"></div>
+            </div>
+          </div>
+
+          <div class="mt-7">
+            <V04Button href="/how-we-work/" variant="primary" class="group">
+              <span>Learn How We Work</span>
+              <span class="inline-block transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
+            </V04Button>
+          </div>
         </div>
-      ))}
-    </div>
 
-    <div class="mt-8">
-      <V04Button href="/how-we-work/" variant="primary">Learn How We Work</V04Button>
+        <!-- Right Interactive Stacked Step Cards -->
+        <div class="lg:col-span-7 relative">
+          <div class="v04-delivery-spine hidden sm:block pointer-events-none absolute left-[38px] top-8 bottom-8 w-px" aria-hidden="true"></div>
+
+          <ol class="relative z-10 space-y-3.5" role="list">
+            {deliverySteps.map((item, idx) => (
+              <li
+                class:list={[
+                  'v04-delivery-card group relative flex items-start gap-4 sm:gap-5 rounded-[18px] p-4 sm:p-5 cursor-pointer',
+                  idx === 0 ? 'is-active' : '',
+                  item.milestone ? 'is-milestone' : '',
+                ]}
+                data-v04-delivery-step={String(idx)}
+                data-step-num={item.num}
+                data-step-title={item.title}
+                role="button"
+                aria-haspopup="dialog"
+                tabindex="0"
+                style={`--step-delay: ${idx * 75}ms;`}
+              >
+                <span
+                  class:list={[
+                    'v04-delivery-badge relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] font-mono text-[13px] font-bold tracking-[0.04em]',
+                    item.milestone ? 'is-milestone-badge' : '',
+                  ]}
+                  aria-hidden="true"
+                >
+                  {item.num}
+                </span>
+
+                <div class="min-w-0 flex-1 pt-0.5">
+                  <div class="flex items-center justify-between gap-3">
+                    <h3 class="text-[15.5px] sm:text-base font-bold leading-snug tracking-[-0.015em] text-[var(--v04-navy)]">
+                      {item.title}
+                    </h3>
+                    {item.milestone ? (
+                      <span class="v04-delivery-tag shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.07em]">
+                        Continuous
+                      </span>
+                    ) : (
+                      <span class="v04-delivery-arrow shrink-0 text-sm font-semibold" aria-hidden="true">→</span>
+                    )}
+                  </div>
+                  <p class="mt-1.5 text-[13.5px] sm:text-sm leading-[1.6] text-[var(--v04-muted)]">
+                    {item.desc}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
     </div>
   </V04Container>
 </V04Section>
+
+<!-- Delivery Step Slide-Over Modal Drawer (From Right) -->
+<div
+  class="v04-drawer-backdrop fixed inset-0 z-[100] hidden"
+  data-v04-delivery-drawer
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="v04-drawer-title"
+>
+  <div class="v04-drawer-scrim absolute inset-0" data-v04-drawer-close></div>
+
+  <aside class="v04-drawer-panel relative ml-auto flex h-full w-full max-w-[520px] flex-col overflow-hidden shadow-2xl">
+    <!-- Top Accent Bar -->
+    <div class="h-1 w-full bg-gradient-to-r from-[#001645] via-[#2563EB] to-[#38BDF8]" aria-hidden="true"></div>
+
+    <!-- Drawer Header -->
+    <div class="v04-drawer-header flex items-center justify-between gap-4 px-6 py-5 border-b">
+      <div class="flex items-center gap-3 min-w-0">
+        <span
+          class="v04-drawer-badge flex h-10 w-10 shrink-0 items-center justify-center rounded-[11px] font-mono text-[13px] font-bold"
+          data-v04-drawer-num
+        >
+          01
+        </span>
+        <div class="min-w-0">
+          <div class="text-[10.5px] font-bold uppercase tracking-[0.1em] text-[var(--v04-muted)]" data-v04-drawer-meta>
+            Delivery Stage 01 of 05
+          </div>
+          <h3 id="v04-drawer-title" class="text-lg sm:text-xl font-bold leading-tight text-[var(--v04-navy)] truncate" data-v04-drawer-title>
+            Discover the process
+          </h3>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        data-v04-drawer-close
+        aria-label="Close delivery stage details"
+        class="v04-drawer-close-btn inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors cursor-pointer"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Drawer Scrollable Body -->
+    <div class="flex-1 overflow-y-auto px-6 py-6 space-y-6">
+      <p class="text-[15px] leading-[1.68] text-[var(--v04-ink)]" data-v04-drawer-summary></p>
+
+      <div>
+        <div class="text-[11px] font-bold uppercase tracking-[0.09em] text-[var(--v04-muted)] mb-3">
+          What We Focus On
+        </div>
+        <ul class="space-y-2.5" data-v04-drawer-focus></ul>
+      </div>
+
+      <div>
+        <div class="text-[11px] font-bold uppercase tracking-[0.09em] text-[var(--v04-muted)] mb-3">
+          Key Outputs
+        </div>
+        <div class="flex flex-wrap gap-2" data-v04-drawer-outputs></div>
+      </div>
+
+      <div class="v04-drawer-callout rounded-[14px] p-4">
+        <div class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--v04-navy)] mb-1.5">
+          <span class="h-1.5 w-1.5 rounded-full bg-[var(--v04-signal)]" aria-hidden="true"></span>
+          <span>Accountability & Control</span>
+        </div>
+        <p class="text-[13.5px] leading-[1.6] text-[var(--v04-muted)]" data-v04-drawer-control></p>
+      </div>
+    </div>
+
+    <!-- Drawer Footer Navigation + CTA -->
+    <div class="v04-drawer-footer flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-t">
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          data-v04-drawer-prev
+          class="v04-drawer-nav-btn inline-flex min-h-[38px] items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Prev</span>
+        </button>
+        <button
+          type="button"
+          data-v04-drawer-next
+          class="v04-drawer-nav-btn inline-flex min-h-[38px] items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer"
+        >
+          <span>Next</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <V04Button href="/how-we-work/" variant="primary" class="min-h-[38px] px-4 py-1.5 text-[13px]">
+        Explore How We Work →
+      </V04Button>
+    </div>
+  </aside>
+</div>
+
+<script type="application/json" id="v04-delivery-steps-data" set:html={JSON.stringify(deliverySteps)}></script>
 
 <!-- Choose Your Next Step -->
 <V04Section surface="canvas" class="v04-hairline">
@@ -348,8 +588,473 @@ const nextRoutes = [
 
   @media (prefers-reduced-motion: reduce) {
     .v04-ind-overlay,
-    .v04-ind-base {
+    .v04-ind-base,
+    .v04-delivery-card,
+    .v04-delivery-badge,
+    .v04-delivery-meter-fill {
       transition: none !important;
+      animation: none !important;
+    }
+    .v04-delivery-card {
+      opacity: 1 !important;
+      transform: none !important;
     }
   }
+
+  /* =====================================================================
+     DELIVERY SECTION — Premium Editorial Split + Interactive Step Stack
+     ===================================================================== */
+  .v04-delivery-stage {
+    background: linear-gradient(135deg, #F3F7FD 0%, #EBF2FC 52%, #F7FAFF 100%);
+    border: 1px solid rgba(0, 22, 69, 0.08);
+    box-shadow: 0 22px 54px -24px rgba(0, 22, 69, 0.14);
+  }
+
+  :global(.v04-root[data-v04-theme="dark"]) .v04-delivery-stage {
+    background: linear-gradient(135deg, #08142F 0%, #0D1E46 52%, #071128 100%);
+    border-color: rgba(148, 163, 184, 0.18);
+    box-shadow: 0 24px 60px -22px rgba(2, 6, 23, 0.72);
+  }
+
+  .v04-delivery-glow {
+    background:
+      radial-gradient(60% 55% at 100% 0%, rgba(37, 99, 235, 0.12) 0%, transparent 65%),
+      radial-gradient(50% 55% at 0% 100%, rgba(14, 165, 233, 0.1) 0%, transparent 65%);
+  }
+
+  :global(.v04-root[data-v04-theme="dark"]) .v04-delivery-glow {
+    background:
+      radial-gradient(60% 55% at 100% 0%, rgba(56, 189, 248, 0.14) 0%, transparent 65%),
+      radial-gradient(50% 55% at 0% 100%, rgba(99, 102, 241, 0.16) 0%, transparent 65%);
+  }
+
+  .v04-delivery-accent {
+    background: linear-gradient(95deg, #1D4ED8 0%, #2563EB 55%, #0284C7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  :global(.v04-root[data-v04-theme="dark"]) .v04-delivery-accent {
+    background: linear-gradient(95deg, #60A5FA 0%, #38BDF8 55%, #818CF8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .v04-delivery-meter {
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(0, 22, 69, 0.08);
+    backdrop-filter: blur(8px);
+  }
+
+  :global(.v04-root[data-v04-theme="dark"]) .v04-delivery-meter {
+    background: rgba(15, 28, 63, 0.72);
+    border-color: rgba(148, 163, 184, 0.18);
+  }
+
+  .v04-delivery-meter-track {
+    background: rgba(0, 22, 69, 0.1);
+  }
+
+  :global(.v04-root[data-v04-theme="dark"]) .v04-delivery-meter-track {
+    background: rgba(148, 163, 184, 0.2);
+  }
+
+  .v04-delivery-meter-fill {
+    background: linear-gradient(90deg, #1D4ED8 0%, #2563EB 55%, #38BDF8 100%);
+    transition: width 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .v04-delivery-spine {
+    background-image: linear-gradient(to bottom, rgba(0, 22, 69, 0.18) 50%, transparent 50%);
+    background-size: 1px 8px;
+  }
+
+  :global(.v04-root[data-v04-theme="dark"]) .v04-delivery-spine {
+    background-image: linear-gradient(to bottom, rgba(148, 163, 184, 0.3) 50%, transparent 50%);
+  }
+
+  .v04-delivery-card {
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(0, 22, 69, 0.08);
+    box-shadow: 0 4px 16px -6px rgba(0, 22, 69, 0.06);
+    transition:
+      transform 340ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 260ms ease,
+      border-color 260ms ease,
+      box-shadow 300ms ease,
+      opacity 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  :global(.v04-root[data-v04-theme="dark"]) .v04-delivery-card {
+    background: rgba(13, 27, 62, 0.78);
+    border-color: rgba(148, 163, 184, 0.16);
+    box-shadow: 0 6px 20px -8px rgba(2, 6, 23, 0.55);
+  }
+
+  .v04-delivery-card:hover,
+  .v04-delivery-card:focus-visible,
+  .v04-delivery-card.is-active {
+    background: #FFFFFF;
+    border-color: rgba(37, 99, 235, 0.35);
+    transform: translateX(6px);
+    box-shadow:
+      0 14px 32px -12px rgba(0, 22, 69, 0.14),
+      0 0 0 1px rgba(37, 99, 235, 0.12);
+    outline: none;
+  }
+
+  :global(.v04-root[data-v04-theme="dark"]) .v04-delivery-card:hover,
+  :global(.v04-root[data-v04-theme="dark"]) .v04-delivery-card:focus-visible,
+  :global(.v04-root[data-v04-theme="dark"]) .v04-delivery-card.is-active {
+    background: rgba(20, 40, 88, 0.94);
+    border-color: rgba(96, 165, 250, 0.45);
+    box-shadow:
+      0 16px 34px -12px rgba(2, 6, 23, 0.75),
+      0 0 0 1px rgba(96, 165, 250, 0.2);
+  }
+
+  .v04-delivery-badge {
+    background: #001645;
+    color: #FFFFFF;
+    box-shadow: 0 6px 14px -4px rgba(0, 22, 69, 0.35);
+    transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), background 260ms ease, box-shadow 260ms ease;
+  }
+
+  :global(.v04-root[data-v04-theme="dark"]) .v04-delivery-badge {
+    background: #16306B;
+    color: #F8FAFC;
+    border: 1px solid rgba(96, 165, 250, 0.25);
+  }
+
+  .v04-delivery-card.is-active .v04-delivery-badge,
+  .v04-delivery-card:hover .v04-delivery-badge {
+    background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 100%);
+    color: #FFFFFF;
+    transform: scale(1.06);
+    box-shadow: 0 8px 18px -4px rgba(37, 99, 235, 0.5);
+  }
+
+  .v04-delivery-badge.is-milestone-badge {
+    background: linear-gradient(135deg, #E11D48 0%, #D92D20 55%, #F97316 100%);
+    color: #FFFFFF;
+    border: none;
+    box-shadow: 0 8px 20px -4px rgba(217, 45, 32, 0.48);
+  }
+
+  .v04-delivery-card.is-milestone.is-active .v04-delivery-badge.is-milestone-badge,
+  .v04-delivery-card.is-milestone:hover .v04-delivery-badge.is-milestone-badge {
+    background: linear-gradient(135deg, #E11D48 0%, #D92D20 50%, #FB923C 100%);
+    box-shadow: 0 10px 24px -4px rgba(217, 45, 32, 0.62);
+  }
+
+  .v04-delivery-tag {
+    background: rgba(217, 45, 32, 0.1);
+    color: #B42318;
+    border: 1px solid rgba(217, 45, 32, 0.2);
+  }
+
+  :global(.v04-root[data-v04-theme="dark"]) .v04-delivery-tag {
+    background: rgba(248, 113, 113, 0.16);
+    color: #FCA5A5;
+    border-color: rgba(248, 113, 113, 0.3);
+  }
+
+  .v04-delivery-arrow {
+    color: #2563EB;
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity 220ms ease, transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  :global(.v04-root[data-v04-theme="dark"]) .v04-delivery-arrow {
+    color: #60A5FA;
+  }
+
+  .v04-delivery-card:hover .v04-delivery-arrow,
+  .v04-delivery-card:focus-visible .v04-delivery-arrow,
+  .v04-delivery-card.is-active .v04-delivery-arrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* =====================================================================
+     DELIVERY RIGHT SLIDE-OVER MODAL DRAWER
+     ===================================================================== */
+  .v04-drawer-backdrop.is-open {
+    display: flex;
+  }
+
+  .v04-drawer-scrim {
+    background: rgba(0, 18, 58, 0.48);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    transition: opacity 300ms ease;
+  }
+
+  .v04-drawer-backdrop.is-visible .v04-drawer-scrim {
+    opacity: 1;
+  }
+
+  .v04-drawer-panel {
+    background: #FFFFFF;
+    color: var(--v04-ink);
+    border-left: 1px solid rgba(0, 22, 69, 0.1);
+    transform: translateX(100%);
+    transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  :global(.v04-root[data-v04-theme="dark"]) .v04-drawer-panel {
+    background: #081533;
+    border-left-color: rgba(148, 163, 184, 0.22);
+  }
+
+  .v04-drawer-backdrop.is-visible .v04-drawer-panel {
+    transform: translateX(0);
+  }
+
+  .v04-drawer-header,
+  .v04-drawer-footer {
+    border-color: rgba(0, 22, 69, 0.09);
+  }
+
+  :global(.v04-root[data-v04-theme="dark"]) .v04-drawer-header,
+  :global(.v04-root[data-v04-theme="dark"]) .v04-drawer-footer {
+    border-color: rgba(148, 163, 184, 0.18);
+  }
+
+  .v04-drawer-footer {
+    background: #F8FAFD;
+  }
+
+  :global(.v04-root[data-v04-theme="dark"]) .v04-drawer-footer {
+    background: #061028;
+  }
+
+  .v04-drawer-badge {
+    background: #001645;
+    color: #FFFFFF;
+  }
+
+  .v04-drawer-badge.is-milestone-badge {
+    background: linear-gradient(135deg, #E11D48 0%, #D92D20 55%, #F97316 100%);
+    color: #FFFFFF;
+  }
+
+  .v04-drawer-close-btn,
+  .v04-drawer-nav-btn {
+    border-color: rgba(0, 22, 69, 0.16);
+    background: #FFFFFF;
+    color: #001645;
+  }
+
+  .v04-drawer-close-btn:hover,
+  .v04-drawer-nav-btn:hover {
+    background: #EFF4FA;
+    border-color: rgba(0, 22, 69, 0.3);
+  }
+
+  :global(.v04-root[data-v04-theme="dark"]) .v04-drawer-close-btn,
+  :global(.v04-root[data-v04-theme="dark"]) .v04-drawer-nav-btn {
+    border-color: rgba(148, 163, 184, 0.28);
+    background: #0F214C;
+    color: #F1F5F9;
+  }
+
+  :global(.v04-root[data-v04-theme="dark"]) .v04-drawer-close-btn:hover,
+  :global(.v04-root[data-v04-theme="dark"]) .v04-drawer-nav-btn:hover {
+    background: #17306B;
+  }
+
+  .v04-drawer-callout {
+    background: #F3F7FD;
+    border: 1px solid rgba(0, 22, 69, 0.08);
+  }
+
+  :global(.v04-root[data-v04-theme="dark"]) .v04-drawer-callout {
+    background: rgba(15, 33, 76, 0.65);
+    border-color: rgba(148, 163, 184, 0.2);
+  }
+
+  :global(.v04-drawer-chip) {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 9999px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    background: #EFF4FA;
+    color: #001645;
+    border: 1px solid rgba(0, 22, 69, 0.1);
+  }
+
+  :global(.v04-root[data-v04-theme="dark"] .v04-drawer-chip) {
+    background: #132859;
+    color: #E2E8F0;
+    border-color: rgba(96, 165, 250, 0.25);
+  }
 </style>
+
+<script>
+  (() => {
+    const stage = document.querySelector<HTMLElement>('[data-v04-delivery]');
+    const drawer = document.querySelector<HTMLElement>('[data-v04-delivery-drawer]');
+    const dataEl = document.getElementById('v04-delivery-steps-data');
+    if (!stage || !drawer || !dataEl) return;
+
+    interface DeliveryStepDetail {
+      num: string;
+      title: string;
+      desc: string;
+      summary: string;
+      focus: string[];
+      outputs: string[];
+      controlNote: string;
+      milestone?: boolean;
+    }
+
+    let stepsData: DeliveryStepDetail[] = [];
+    try {
+      stepsData = JSON.parse(dataEl.textContent || '[]');
+    } catch {
+      return;
+    }
+
+    const cards = Array.from(stage.querySelectorAll<HTMLElement>('[data-v04-delivery-step]'));
+    const labelEl = stage.querySelector<HTMLElement>('[data-v04-delivery-label]');
+    const fillEl = stage.querySelector<HTMLElement>('[data-v04-delivery-fill]');
+
+    const numEl = drawer.querySelector<HTMLElement>('[data-v04-drawer-num]');
+    const metaEl = drawer.querySelector<HTMLElement>('[data-v04-drawer-meta]');
+    const titleEl = drawer.querySelector<HTMLElement>('[data-v04-drawer-title]');
+    const summaryEl = drawer.querySelector<HTMLElement>('[data-v04-drawer-summary]');
+    const focusEl = drawer.querySelector<HTMLElement>('[data-v04-drawer-focus]');
+    const outputsEl = drawer.querySelector<HTMLElement>('[data-v04-drawer-outputs]');
+    const controlEl = drawer.querySelector<HTMLElement>('[data-v04-drawer-control]');
+    const prevBtn = drawer.querySelector<HTMLButtonElement>('[data-v04-drawer-prev]');
+    const nextBtn = drawer.querySelector<HTMLButtonElement>('[data-v04-drawer-next]');
+    const closeBtns = Array.from(drawer.querySelectorAll<HTMLElement>('[data-v04-drawer-close]'));
+
+    if (cards.length === 0 || stepsData.length === 0) return;
+
+    let activeIdx = 0;
+    let closeTimer: number | null = null;
+    let lastTrigger: HTMLElement | null = null;
+
+    const setActive = (idx: number) => {
+      activeIdx = idx;
+      cards.forEach((card, i) => {
+        card.classList.toggle('is-active', i === idx);
+      });
+      const step = stepsData[idx];
+      if (!step) return;
+      if (labelEl) {
+        labelEl.textContent = `${step.num} / 0${stepsData.length} · ${step.title}`;
+      }
+      if (fillEl) {
+        const pct = ((idx + 1) / stepsData.length) * 100;
+        fillEl.style.width = `${pct}%`;
+      }
+    };
+
+    const populateDrawer = (idx: number) => {
+      const step = stepsData[idx];
+      if (!step) return;
+      setActive(idx);
+
+      if (numEl) {
+        numEl.textContent = step.num;
+        numEl.classList.toggle('is-milestone-badge', Boolean(step.milestone));
+      }
+      if (metaEl) metaEl.textContent = `Delivery Stage ${step.num} of 0${stepsData.length}`;
+      if (titleEl) titleEl.textContent = step.title;
+      if (summaryEl) summaryEl.textContent = step.summary;
+      if (controlEl) controlEl.textContent = step.controlNote;
+
+      if (focusEl) {
+        focusEl.innerHTML = '';
+        step.focus.forEach((point) => {
+          const li = document.createElement('li');
+          li.className = 'flex items-start gap-2.5 text-sm leading-relaxed text-[var(--v04-muted)]';
+          const dot = document.createElement('span');
+          dot.className = 'mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2563EB]';
+          dot.setAttribute('aria-hidden', 'true');
+          const txt = document.createElement('span');
+          txt.textContent = point;
+          li.append(dot, txt);
+          focusEl.appendChild(li);
+        });
+      }
+
+      if (outputsEl) {
+        outputsEl.innerHTML = '';
+        step.outputs.forEach((out) => {
+          const chip = document.createElement('span');
+          chip.className = 'v04-drawer-chip';
+          chip.textContent = out;
+          outputsEl.appendChild(chip);
+        });
+      }
+    };
+
+    const openDrawer = (idx: number, trigger?: HTMLElement) => {
+      if (closeTimer) {
+        window.clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+      if (trigger) lastTrigger = trigger;
+      populateDrawer(idx);
+      drawer.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+      requestAnimationFrame(() => {
+        drawer.classList.add('is-visible');
+      });
+    };
+
+    const closeDrawer = () => {
+      drawer.classList.remove('is-visible');
+      document.body.style.overflow = '';
+      closeTimer = window.setTimeout(() => {
+        drawer.classList.remove('is-open');
+        closeTimer = null;
+        lastTrigger?.focus();
+      }, 360);
+    };
+
+    cards.forEach((card, idx) => {
+      card.addEventListener('mouseenter', () => setActive(idx));
+      card.addEventListener('focus', () => setActive(idx));
+      card.addEventListener('click', () => openDrawer(idx, card));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openDrawer(idx, card);
+        }
+      });
+    });
+
+    closeBtns.forEach((btn) => btn.addEventListener('click', closeDrawer));
+
+    prevBtn?.addEventListener('click', () => {
+      const next = (activeIdx - 1 + stepsData.length) % stepsData.length;
+      populateDrawer(next);
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      const next = (activeIdx + 1) % stepsData.length;
+      populateDrawer(next);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!drawer.classList.contains('is-open')) return;
+      if (e.key === 'Escape') {
+        closeDrawer();
+      } else if (e.key === 'ArrowRight') {
+        populateDrawer((activeIdx + 1) % stepsData.length);
+      } else if (e.key === 'ArrowLeft') {
+        populateDrawer((activeIdx - 1 + stepsData.length) % stepsData.length);
+      }
+    });
+  })();
+</script>

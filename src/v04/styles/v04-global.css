@@ -69,6 +69,7 @@
   footer,
   .v04-hc-stage,
   .v04-ind-overlay,
+  .v04-hub-overlay,
   .v04-login-brand
 ) .bg-white {
   background-color: #FFFFFF !important;
@@ -80,6 +81,7 @@
   footer,
   .v04-hc-stage,
   .v04-ind-overlay,
+  .v04-hub-overlay,
   .v04-login-brand
 ) .bg-white:hover {
   background-color: #F1F5F9 !important;

@@ -1,0 +1,474 @@
+---
+import V04Layout from '../v04/layouts/V04Layout.astro';
+import V04Container from '../v04/components/primitives/V04Container.astro';
+import { url, assetUrl } from '../v04/lib/url';
+---
+
+<V04Layout
+  title="Client Portal Login | KalvenTech"
+  description="Sign in to your KalvenTech workspace to access AI workflows, delivery dashboards, and operational controls."
+  noindex={true}
+>
+  <section
+    data-v04-surface="grid"
+    class="v04-blueprint-grid py-6 sm:py-10 lg:py-8 lg:min-h-[min(calc(100svh-116px),780px)] lg:flex lg:items-center"
+  >
+    <V04Container class="w-full">
+      <div class="mx-auto max-w-[1040px] overflow-hidden rounded-[24px] sm:rounded-[28px] border border-[var(--v04-border)] bg-white shadow-[0_24px_64px_rgba(0,18,58,0.12)] grid lg:grid-cols-12">
+        <!-- Left Brand & Security Showcase Panel -->
+        <div class="v04-login-brand relative overflow-hidden bg-[#00123A] text-white p-6 sm:p-8 lg:p-10 lg:col-span-5 flex flex-col justify-between gap-7">
+          <!-- Ambient Cinematic Background -->
+          <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+            <div class="v04-login-grid absolute inset-0"></div>
+            <div class="v04-login-orb v04-login-orb-a"></div>
+            <div class="v04-login-orb v04-login-orb-b"></div>
+          </div>
+
+          <div class="relative z-10">
+            <div class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-[10.5px] font-bold tracking-[0.1em] uppercase text-sky-200 backdrop-blur-md">
+              <span class="h-1.5 w-1.5 rounded-full bg-[var(--v04-signal)]" aria-hidden="true"></span>
+              <span>Client &amp; Partner Portal</span>
+            </div>
+
+            <div class="mt-6">
+              <img
+                src={assetUrl('/v04/kalven-logo-light.svg')}
+                alt="KalvenTech"
+                width="132"
+                height="55"
+                class="h-8 w-auto"
+              />
+            </div>
+
+            <h1 class="mt-5 text-2xl sm:text-[28px] font-bold leading-[1.15] tracking-[-0.025em] text-white">
+              Intelligence at Work.<br />Built for Control.
+            </h1>
+            <p class="mt-3 text-sm leading-relaxed text-slate-200/85">
+              Access your connected AI workflows, delivery milestones, and human-gated approval queues from one secure workspace.
+            </p>
+          </div>
+
+          <!-- Trust Highlights (hidden on extra-small mobile to keep form immediately above the fold) -->
+          <div class="relative z-10 hidden sm:grid gap-3">
+            <div class="flex items-start gap-3 rounded-[14px] border border-white/12 bg-white/[0.05] p-3.5 backdrop-blur-md">
+              <span class="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-sky-400/15 text-sky-300">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </span>
+              <div>
+                <div class="text-xs font-bold text-white">Scoped Workspace Isolation</div>
+                <p class="mt-0.5 text-xs leading-relaxed text-slate-300/85">Role-based access aligned to your enterprise security controls.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 rounded-[14px] border border-white/12 bg-white/[0.05] p-3.5 backdrop-blur-md">
+              <span class="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-emerald-400/15 text-emerald-300">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                </svg>
+              </span>
+              <div>
+                <div class="text-xs font-bold text-white">Traceable Audit Logs</div>
+                <p class="mt-0.5 text-xs leading-relaxed text-slate-300/85">Every automated action and human approval recorded end to end.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative z-10 hidden lg:flex items-center justify-between gap-2 border-t border-white/12 pt-4 text-xs text-slate-300/80">
+            <span class="inline-flex items-center gap-2">
+              <span class="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.75)]" aria-hidden="true"></span>
+              <span>Portal services operational</span>
+            </span>
+            <span class="font-mono text-[11px] text-slate-400">25+ YRS TRUST</span>
+          </div>
+        </div>
+
+        <!-- Right Sign-In Card -->
+        <div class="v04-login-form-pane bg-white p-6 sm:p-10 lg:p-12 lg:col-span-7 flex flex-col justify-center">
+          <div class="mx-auto w-full max-w-[420px]">
+            <div class="mb-7">
+              <div class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.08em] uppercase text-[var(--v04-muted)]">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+                <span>Secure Sign-In</span>
+              </div>
+              <h2 class="mt-2 text-2xl sm:text-[28px] font-bold tracking-[-0.025em] text-[var(--v04-navy)]">
+                Welcome back
+              </h2>
+              <p class="mt-1.5 text-sm text-[var(--v04-muted)]">
+                Enter your work credentials to continue to your KalvenTech workspace.
+              </p>
+            </div>
+
+            <!-- Form-Level Alert Banner (Error or Info) -->
+            <div
+              id="v04-login-alert"
+              role="alert"
+              aria-live="polite"
+              hidden
+              class="mb-5 rounded-[12px] border px-4 py-3.5 text-xs sm:text-[13px] leading-relaxed"
+            >
+              <div class="flex items-start gap-2.5">
+                <span id="v04-login-alert-icon" class="mt-0.5 shrink-0" aria-hidden="true"></span>
+                <div class="min-w-0 flex-1">
+                  <div id="v04-login-alert-title" class="font-bold"></div>
+                  <p id="v04-login-alert-body" class="mt-0.5"></p>
+                </div>
+              </div>
+            </div>
+
+            <form id="v04-login-form" class="space-y-5" novalidate>
+              <!-- Work Email -->
+              <div>
+                <label for="v04-login-email" class="block text-xs font-semibold text-[var(--v04-navy)] mb-1.5">
+                  Work Email <span class="text-[#DC2626]" aria-hidden="true">*</span>
+                </label>
+                <div class="relative">
+                  <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-[var(--v04-muted)]" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <rect width="20" height="16" x="2" y="4" rx="2" />
+                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                    </svg>
+                  </span>
+                  <input
+                    id="v04-login-email"
+                    name="email"
+                    type="email"
+                    required
+                    autocomplete="email"
+                    placeholder="name@company.com"
+                    aria-describedby="v04-login-email-error"
+                    class="v04-login-input w-full min-h-[46px] rounded-[10px] border border-[var(--v04-border-strong)] bg-white pl-10 pr-3.5 py-2.5 text-sm text-[var(--v04-ink)] placeholder:text-[var(--v04-muted)]/70 focus:border-[var(--v04-navy)] focus:outline-none focus:ring-2 focus:ring-[var(--v04-navy)]/15 transition-colors"
+                  />
+                </div>
+                <p id="v04-login-email-error" class="mt-1.5 text-xs font-medium text-[#DC2626]" role="alert" hidden></p>
+              </div>
+
+              <!-- Password -->
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <label for="v04-login-password" class="block text-xs font-semibold text-[var(--v04-navy)]">
+                    Password <span class="text-[#DC2626]" aria-hidden="true">*</span>
+                  </label>
+                  <button
+                    type="button"
+                    id="v04-login-forgot"
+                    class="text-xs font-semibold text-[var(--v04-navy)] hover:underline underline-offset-4 cursor-pointer bg-transparent border-0 p-0"
+                  >
+                    Forgot password?
+                  </button>
+                </div>
+                <div class="relative">
+                  <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-[var(--v04-muted)]" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
+                  </span>
+                  <input
+                    id="v04-login-password"
+                    name="password"
+                    type="password"
+                    required
+                    minlength="8"
+                    autocomplete="current-password"
+                    placeholder="Enter your password"
+                    aria-describedby="v04-login-password-error"
+                    class="v04-login-input w-full min-h-[46px] rounded-[10px] border border-[var(--v04-border-strong)] bg-white pl-10 pr-11 py-2.5 text-sm text-[var(--v04-ink)] placeholder:text-[var(--v04-muted)]/70 focus:border-[var(--v04-navy)] focus:outline-none focus:ring-2 focus:ring-[var(--v04-navy)]/15 transition-colors"
+                  />
+                  <button
+                    type="button"
+                    id="v04-login-toggle-pw"
+                    aria-label="Show password"
+                    aria-pressed="false"
+                    class="absolute inset-y-0 right-0 flex items-center px-3.5 text-[var(--v04-muted)] hover:text-[var(--v04-navy)] transition-colors cursor-pointer bg-transparent border-0"
+                  >
+                    <svg id="v04-eye-show" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    <svg id="v04-eye-hide" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                      <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+                      <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+                      <line x1="2" x2="22" y1="2" y2="22" />
+                    </svg>
+                  </button>
+                </div>
+                <p id="v04-login-password-error" class="mt-1.5 text-xs font-medium text-[#DC2626]" role="alert" hidden></p>
+              </div>
+
+              <!-- Remember Me -->
+              <div class="flex items-center justify-between">
+                <label class="inline-flex items-center gap-2.5 text-xs font-medium text-[var(--v04-muted)] cursor-pointer select-none">
+                  <input
+                    id="v04-login-remember"
+                    name="remember"
+                    type="checkbox"
+                    class="h-4 w-4 rounded border-[var(--v04-border-strong)] accent-[var(--v04-navy)] cursor-pointer"
+                  />
+                  <span>Keep me signed in on this device</span>
+                </label>
+              </div>
+
+              <!-- Submit Button -->
+              <button
+                id="v04-login-submit"
+                type="submit"
+                class="inline-flex w-full min-h-[46px] items-center justify-center gap-2 rounded-[10px] bg-[var(--v04-navy)] px-5 py-3 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(0,22,69,0.2)] hover:bg-[var(--v04-midnight)] transition-colors cursor-pointer disabled:opacity-65 disabled:cursor-not-allowed"
+              >
+                <span id="v04-login-btn-text">Sign In</span>
+                <svg id="v04-login-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+                <svg id="v04-login-spinner" class="hidden animate-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-opacity="0.25" stroke-width="3" />
+                  <path d="M22 12a10 10 0 0 1-10 10" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+                </svg>
+              </button>
+            </form>
+
+            <!-- Footer Help -->
+            <div class="mt-7 border-t border-[var(--v04-border)] pt-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-[var(--v04-muted)]">
+              <span>Need workspace access?</span>
+              <a
+                href={url('/contact/')}
+                class="font-semibold text-[var(--v04-navy)] hover:underline underline-offset-4 no-underline"
+              >
+                Request Portal Access →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </V04Container>
+  </section>
+</V04Layout>
+
+<style>
+  .v04-login-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: radial-gradient(ellipse at 30% 30%, black 35%, transparent 85%);
+  }
+
+  .v04-login-orb {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(68px);
+    opacity: 0.36;
+  }
+
+  .v04-login-orb-a {
+    top: -100px;
+    left: -80px;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.6) 0%, transparent 70%);
+  }
+
+  .v04-login-orb-b {
+    right: -90px;
+    bottom: -110px;
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, rgba(52, 211, 153, 0.42) 0%, transparent 72%);
+  }
+
+  .v04-login-input.is-invalid {
+    border-color: #DC2626 !important;
+    box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.14);
+  }
+
+  /* Alert states */
+  .v04-alert-error {
+    border-color: rgba(220, 38, 38, 0.28);
+    background-color: #FEF2F2;
+    color: #991B1B;
+  }
+
+  .v04-alert-info {
+    border-color: rgba(0, 22, 69, 0.18);
+    background-color: #EFF6FF;
+    color: #1E3A8A;
+  }
+
+  :global(.v04-root[data-v04-theme="dark"]) .v04-login-form-pane {
+    background-color: #0B1730;
+  }
+
+  :global(.v04-root[data-v04-theme="dark"]) .v04-login-input {
+    background-color: #071022;
+    color: #F8FAFC;
+  }
+
+  :global(.v04-root[data-v04-theme="dark"]) .v04-alert-error {
+    background-color: rgba(220, 38, 38, 0.14);
+    border-color: rgba(248, 113, 113, 0.35);
+    color: #FECACA;
+  }
+
+  :global(.v04-root[data-v04-theme="dark"]) .v04-alert-info {
+    background-color: rgba(56, 189, 248, 0.12);
+    border-color: rgba(56, 189, 248, 0.3);
+    color: #BAE6FD;
+  }
+</style>
+
+<script>
+  (() => {
+    const form = document.getElementById('v04-login-form') as HTMLFormElement | null;
+    if (!form) return;
+
+    const emailInput = document.getElementById('v04-login-email') as HTMLInputElement;
+    const pwInput = document.getElementById('v04-login-password') as HTMLInputElement;
+    const emailErr = document.getElementById('v04-login-email-error') as HTMLElement;
+    const pwErr = document.getElementById('v04-login-password-error') as HTMLElement;
+    const togglePwBtn = document.getElementById('v04-login-toggle-pw') as HTMLButtonElement;
+    const eyeShow = document.getElementById('v04-eye-show') as Element;
+    const eyeHide = document.getElementById('v04-eye-hide') as Element;
+    const forgotBtn = document.getElementById('v04-login-forgot') as HTMLButtonElement;
+    const submitBtn = document.getElementById('v04-login-submit') as HTMLButtonElement;
+    const btnText = document.getElementById('v04-login-btn-text') as HTMLElement;
+    const arrowIcon = document.getElementById('v04-login-arrow') as Element;
+    const spinnerIcon = document.getElementById('v04-login-spinner') as Element;
+
+    const alertBox = document.getElementById('v04-login-alert') as HTMLElement;
+    const alertIcon = document.getElementById('v04-login-alert-icon') as HTMLElement;
+    const alertTitle = document.getElementById('v04-login-alert-title') as HTMLElement;
+    const alertBody = document.getElementById('v04-login-alert-body') as HTMLElement;
+
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    function setFieldError(input: HTMLInputElement, errEl: HTMLElement, msg: string) {
+      if (msg) {
+        input.classList.add('is-invalid');
+        input.setAttribute('aria-invalid', 'true');
+        errEl.textContent = msg;
+        errEl.hidden = false;
+      } else {
+        input.classList.remove('is-invalid');
+        input.removeAttribute('aria-invalid');
+        errEl.textContent = '';
+        errEl.hidden = true;
+      }
+    }
+
+    function showAlert(kind: 'error' | 'info', title: string, htmlBody: string) {
+      alertBox.classList.remove('v04-alert-error', 'v04-alert-info');
+      alertBox.classList.add(kind === 'error' ? 'v04-alert-error' : 'v04-alert-info');
+      alertIcon.innerHTML =
+        kind === 'error'
+          ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>'
+          : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>';
+      alertTitle.textContent = title;
+      alertBody.innerHTML = htmlBody;
+      alertBox.hidden = false;
+    }
+
+    function hideAlert() {
+      alertBox.hidden = true;
+    }
+
+    function validateEmail(): boolean {
+      const val = emailInput.value.trim();
+      if (!val) {
+        setFieldError(emailInput, emailErr, 'Please enter your work email address.');
+        return false;
+      }
+      if (!EMAIL_RE.test(val)) {
+        setFieldError(emailInput, emailErr, 'Please enter a valid email address (e.g. name@company.com).');
+        return false;
+      }
+      setFieldError(emailInput, emailErr, '');
+      return true;
+    }
+
+    function validatePassword(): boolean {
+      const val = pwInput.value;
+      if (!val) {
+        setFieldError(pwInput, pwErr, 'Please enter your password.');
+        return false;
+      }
+      if (val.length < 8) {
+        setFieldError(pwInput, pwErr, 'Password must be at least 8 characters.');
+        return false;
+      }
+      setFieldError(pwInput, pwErr, '');
+      return true;
+    }
+
+    // Live clear-on-input
+    emailInput.addEventListener('input', () => {
+      if (emailInput.classList.contains('is-invalid')) validateEmail();
+      hideAlert();
+    });
+    pwInput.addEventListener('input', () => {
+      if (pwInput.classList.contains('is-invalid')) validatePassword();
+      hideAlert();
+    });
+
+    // Show / Hide password toggle
+    togglePwBtn.addEventListener('click', () => {
+      const showing = pwInput.type === 'text';
+      pwInput.type = showing ? 'password' : 'text';
+      togglePwBtn.setAttribute('aria-pressed', String(!showing));
+      togglePwBtn.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+      eyeShow.classList.toggle('hidden', !showing);
+      eyeHide.classList.toggle('hidden', showing);
+    });
+
+    // Forgot password inline notice
+    forgotBtn.addEventListener('click', () => {
+      showAlert(
+        'info',
+        'Password reset assistance',
+        'Workspace password resets are handled by your KalvenTech administrator. <a href="/contact/" class="font-semibold underline underline-offset-2">Contact our team</a> to reset access.'
+      );
+    });
+
+    // Submit with client-side validation & static authentication error feedback
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      hideAlert();
+
+      const okEmail = validateEmail();
+      const okPw = validatePassword();
+
+      if (!okEmail) {
+        emailInput.focus();
+        return;
+      }
+      if (!okPw) {
+        pwInput.focus();
+        return;
+      }
+
+      // Brief realistic verification state
+      submitBtn.disabled = true;
+      btnText.textContent = 'Verifying...';
+      arrowIcon.classList.add('hidden');
+      spinnerIcon.classList.remove('hidden');
+
+      window.setTimeout(() => {
+        submitBtn.disabled = false;
+        btnText.textContent = 'Sign In';
+        arrowIcon.classList.remove('hidden');
+        spinnerIcon.classList.add('hidden');
+
+        showAlert(
+          'error',
+          'Unable to sign in',
+          'We could not verify those credentials against an active workspace. If you need portal access provisioned, <a href="/contact/" class="font-semibold underline underline-offset-2">request access here</a>.'
+        );
+      }, 500);
+    });
+  })();
+</script>

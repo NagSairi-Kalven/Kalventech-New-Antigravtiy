@@ -57,10 +57,20 @@ const visibleNav = v04MainNav.filter((s) =>
       );
     })}
 
-    <div class="pt-4">
+    <div class="pt-4 grid grid-cols-2 gap-3">
+      <a
+        href={url('/login/')}
+        class="flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-[6px] border border-[var(--v04-border-strong)] bg-white px-4 py-3 text-sm font-semibold text-[var(--v04-navy)] no-underline"
+      >
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+        </svg>
+        <span>Login</span>
+      </a>
       <a
         href={url('/contact/')}
-        class="flex min-h-[44px] w-full items-center justify-center rounded-[6px] bg-[var(--v04-navy)] px-5 py-3 text-sm font-semibold text-white no-underline"
+        class="flex min-h-[44px] w-full items-center justify-center rounded-[6px] bg-[var(--v04-navy)] px-4 py-3 text-sm font-semibold text-white no-underline"
       >
         Book a Call
       </a>

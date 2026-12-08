@@ -41,8 +41,11 @@ jobs:
             exit 1
           fi
 
-      - name: Install lftp
-        run: sudo apt-get update && sudo apt-get install -y lftp
+      - name: Install lftp & librsvg2-bin
+        run: sudo apt-get update && sudo apt-get install -y lftp librsvg2-bin
+
+      - name: Generate retina PNG logo for email clients
+        run: rsvg-convert -w 440 public/v04/kalven-logo-light.svg -o dist/v04/kalven-logo-light.png
 
       - name: Backup current Turbify public_html (excluding nag-bk/)
         env:

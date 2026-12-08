@@ -133,8 +133,8 @@ $htmlBody = <<<HTML
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
                 <tr>
                   <td style="vertical-align:middle;">
-                    <span style="display:inline-block;font-size:20px;font-weight:700;letter-spacing:-0.02em;color:#FFFFFF;">KalvenTech<span style="color:#FE0113;">.</span></span>
-                    <div style="margin-top:4px;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#93C5FD;font-weight:600;">New Website Inquiry</div>
+                    <img src="https://kalventech.com/v04/kalven-logo-light.png" alt="KalvenTech" width="132" height="55" style="display:block;border:0;outline:none;text-decoration:none;height:42px;width:auto;color:#FFFFFF;font-size:20px;font-weight:700;" />
+                    <div style="margin-top:8px;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#93C5FD;font-weight:600;">New Website Inquiry</div>
                   </td>
                   <td align="right" style="vertical-align:middle;">
                     <span style="display:inline-block;background-color:rgba(56,189,248,0.16);border:1px solid rgba(56,189,248,0.38);color:#E0F2FE;font-size:11px;font-weight:600;padding:6px 12px;border-radius:999px;white-space:nowrap;">{$hArea}</span>

@@ -4,13 +4,15 @@ import V04Header from '../components/navigation/V04Header.astro';
 import V04Footer from '../components/navigation/V04Footer.astro';
 import V04CookieBanner from '../components/navigation/V04CookieBanner.astro';
 import V04StructuredData from '../components/seo/V04StructuredData.astro';
-import { canonicalFromPath, assetUrl } from '../lib/url';
+import { canonicalFromPath, assetUrl, url } from '../lib/url';
+import { v04LegalLinks } from '../data/navigation';
 import type { V04Link } from '../types';
 
 interface Props {
   title: string;
   description?: string;
   noindex?: boolean;
+  minimalChrome?: boolean;
   pageType?: 'home' | 'service' | 'article' | 'general';
   breadcrumbs?: V04Link[];
   faqs?: { question: string; answer: string }[];
@@ -22,6 +24,7 @@ const {
   title,
   description = 'Explore practical AI agents, workflow automation, and dependable enterprise software engineering with KalvenTech.',
   noindex = isSubpathPreview,
+  minimalChrome = false,
   pageType = 'general',
   breadcrumbs = [],
   faqs = [],
@@ -61,11 +64,43 @@ const canonicalUrl = canonicalFromPath(Astro.url.pathname, Astro.site?.toString(
   >
     Skip to content
   </a>
-  <V04Header />
-  <main id="v04-main-content" class="flex-1">
+  {minimalChrome ? (
+    <header class="border-b border-[var(--v04-border)] bg-white/95 backdrop-blur-md">
+      <div class="mx-auto flex max-w-[1240px] items-center justify-between gap-4 px-5 md:px-6 h-16">
+        <a href={url('/')} class="inline-flex items-center shrink-0" aria-label="KalvenTech — Home">
+          <img src={assetUrl('/v04/kalven-logo-dark.svg')} alt="KalvenTech" width="132" height="55" class="h-8 w-auto" />
+        </a>
+        <a
+          href={url('/')}
+          class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[var(--v04-navy)] hover:underline underline-offset-4 no-underline"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Back to Home</span>
+        </a>
+      </div>
+    </header>
+  ) : (
+    <V04Header />
+  )}
+  <main id="v04-main-content" class="flex-1 flex flex-col">
     <slot />
   </main>
-  <V04Footer />
+  {minimalChrome ? (
+    <footer class="border-t border-[var(--v04-border)] bg-white py-5">
+      <div class="mx-auto flex max-w-[1240px] flex-col items-center justify-between gap-3 px-5 md:px-6 text-xs text-[var(--v04-muted)] md:flex-row">
+        <span>© {new Date().getFullYear()} Kalven Technologies, Inc.</span>
+        <nav aria-label="Legal and Policy Links" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+          {v04LegalLinks.map((item) => (
+            <a href={item.href} class="text-[var(--v04-muted)] hover:text-[var(--v04-navy)] transition-colors no-underline whitespace-nowrap">
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </footer>
+  ) : (
+    <V04Footer />
+  )}
   <V04CookieBanner />
 </body>
 </html>

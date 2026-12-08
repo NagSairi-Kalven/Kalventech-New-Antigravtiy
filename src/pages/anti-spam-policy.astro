@@ -1,0 +1,71 @@
+---
+import V04Layout from '../v04/layouts/V04Layout.astro';
+import V04Section from '../v04/components/primitives/V04Section.astro';
+import V04Container from '../v04/components/primitives/V04Container.astro';
+import V04Heading from '../v04/components/primitives/V04Heading.astro';
+import { url } from '../v04/lib/url';
+---
+
+<V04Layout
+  title="Anti-Spam Policy | KalvenTech"
+  description="Kalven Technologies, Inc. commitment to permission-based business communications and zero tolerance for unsolicited bulk email."
+>
+  <V04Section surface="grid" spacing="compact">
+    <V04Container>
+      <div class="max-w-3xl">
+        <V04Heading
+          level="h1"
+          eyebrow="Legal · Anti-Spam Policy"
+          lead="Kalven Technologies, Inc. maintains a strict zero-tolerance policy against unsolicited bulk email and abusive messaging."
+        >
+          Anti-Spam Policy
+        </V04Heading>
+        <p class="mt-4 text-xs font-mono uppercase tracking-[0.08em] text-[var(--v04-muted)]">
+          Effective Date: December 2026 · Kalven Technologies, Inc.
+        </p>
+      </div>
+    </V04Container>
+  </V04Section>
+
+  <V04Section surface="white" spacing="compact">
+    <V04Container>
+      <article class="mx-auto max-w-3xl space-y-8 text-sm sm:text-[15px] leading-[1.75] text-[var(--v04-ink)]">
+        <section>
+          <h2 class="text-lg sm:text-xl font-bold text-[var(--v04-navy)]">1. Permission-Based Communications</h2>
+          <p class="mt-2.5 text-[var(--v04-muted)]">
+            Kalven Technologies, Inc. sends email communications only in direct response to inquiries you submit, in the course of active client or partner engagements, or where explicit permission has been granted. All outreach complies with applicable anti-spam legislation, including the U.S. CAN-SPAM Act.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-lg sm:text-xl font-bold text-[var(--v04-navy)]">2. Clear Identification &amp; Opt-Out</h2>
+          <ul class="mt-2.5 space-y-2 text-[var(--v04-muted)] list-disc pl-5">
+            <li>Every message clearly identifies Kalven Technologies, Inc. and our physical mailing address (1701 E. Woodfield Rd, Suite 300, Schaumburg, IL 60173).</li>
+            <li>We never use misleading headers, spoofed domains, or deceptive subject lines.</li>
+            <li>You may opt out of non-transactional communications at any time by replying to the email or contacting{' '}
+              <a href="mailto:info@kalventech.com" class="font-semibold text-[var(--v04-navy)] underline underline-offset-4">info@kalventech.com</a>.
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-lg sm:text-xl font-bold text-[var(--v04-navy)]">3. Reporting Suspected Abuse</h2>
+          <p class="mt-2.5 text-[var(--v04-muted)]">
+            If you believe you received an unsolicited or suspicious email claiming to originate from <strong>kalventech.com</strong>, please notify us immediately via{' '}
+            <a href={url('/report-an-issue/')} class="font-semibold text-[var(--v04-navy)] underline underline-offset-4">Report an Issue</a>{' '}
+            or email{' '}
+            <a href="mailto:info@kalventech.com" class="font-semibold text-[var(--v04-navy)] underline underline-offset-4">info@kalventech.com</a>{' '}
+            so our team can investigate promptly.
+          </p>
+        </section>
+
+        <div class="border-t border-[var(--v04-border)] pt-6 flex flex-wrap gap-5 text-xs font-semibold text-[var(--v04-navy)]">
+          <a href={url('/report-an-issue/')} class="hover:underline underline-offset-4">Report an Issue →</a>
+          <a href={url('/terms/')} class="hover:underline underline-offset-4">Terms of Service →</a>
+          <a href={url('/privacy/')} class="hover:underline underline-offset-4">Privacy Policy →</a>
+          <a href={url('/cookie-policy/')} class="hover:underline underline-offset-4">Cookie Policy →</a>
+        </div>
+      </article>
+    </V04Container>
+  </V04Section>
+</V04Layout>

@@ -246,6 +246,9 @@ export const v04FooterColumns = [
 ];
 
 export const v04LegalLinks: V04NavLink[] = [
-  { label: 'Privacy Policy', href: url('/privacy/'), gated: true },
-  { label: 'Terms of Use', href: url('/terms/'), gated: true },
+  { label: 'Report an Issue', href: url('/report-an-issue/') },
+  { label: 'Terms of Service', href: url('/terms/') },
+  { label: 'Privacy Policy', href: url('/privacy/') },
+  { label: 'Cookie Policy', href: url('/cookie-policy/') },
+  { label: 'Anti-Spam Policy', href: url('/anti-spam-policy/') },
 ];

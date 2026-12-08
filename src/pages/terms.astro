@@ -1,0 +1,86 @@
+---
+import V04Layout from '../v04/layouts/V04Layout.astro';
+import V04Section from '../v04/components/primitives/V04Section.astro';
+import V04Container from '../v04/components/primitives/V04Container.astro';
+import V04Heading from '../v04/components/primitives/V04Heading.astro';
+import { url } from '../v04/lib/url';
+---
+
+<V04Layout
+  title="Terms of Service | KalvenTech"
+  description="Terms of Service governing access to and use of the Kalven Technologies, Inc. website and online resources."
+>
+  <V04Section surface="grid" spacing="compact">
+    <V04Container>
+      <div class="max-w-3xl">
+        <V04Heading
+          level="h1"
+          eyebrow="Legal · Terms of Service"
+          lead="These Terms of Service govern your access to and use of kalventech.com and related online resources operated by Kalven Technologies, Inc."
+        >
+          Terms of Service
+        </V04Heading>
+        <p class="mt-4 text-xs font-mono uppercase tracking-[0.08em] text-[var(--v04-muted)]">
+          Effective Date: December 2026 · Kalven Technologies, Inc.
+        </p>
+      </div>
+    </V04Container>
+  </V04Section>
+
+  <V04Section surface="white" spacing="compact">
+    <V04Container>
+      <article class="mx-auto max-w-3xl space-y-8 text-sm sm:text-[15px] leading-[1.75] text-[var(--v04-ink)]">
+        <section>
+          <h2 class="text-lg sm:text-xl font-bold text-[var(--v04-navy)]">1. Acceptance of Terms</h2>
+          <p class="mt-2.5 text-[var(--v04-muted)]">
+            By accessing or using this website (<strong>kalventech.com</strong>), you agree to be bound by these Terms of Service and all applicable laws and regulations. If you do not agree with any of these terms, please refrain from using the website.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-lg sm:text-xl font-bold text-[var(--v04-navy)]">2. Scope of Website Information</h2>
+          <p class="mt-2.5 text-[var(--v04-muted)]">
+            Content published on this website — including workflow illustrations, architectural overviews, and service descriptions — is provided for general informational purposes only. Professional services, software engineering engagements, AI implementations, and compliance readiness work are governed exclusively by separate written agreements executed between you and Kalven Technologies, Inc.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-lg sm:text-xl font-bold text-[var(--v04-navy)]">3. Acceptable Use</h2>
+          <p class="mt-2.5 text-[var(--v04-muted)]">
+            You agree not to misuse this website, attempt unauthorized access to any portal, server, or network connected to Kalven Technologies, Inc., transmit automated spam through our contact forms, or interfere with the security or availability of the site.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-lg sm:text-xl font-bold text-[var(--v04-navy)]">4. Intellectual Property</h2>
+          <p class="mt-2.5 text-[var(--v04-muted)]">
+            All trademarks, logos, visual designs, text, graphics, and code on this website are the property of Kalven Technologies, Inc. or its licensors and are protected by applicable intellectual property laws. You may view and print pages for internal business evaluation, provided you do not modify or redistribute them without prior written consent.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-lg sm:text-xl font-bold text-[var(--v04-navy)]">5. Disclaimer &amp; Limitation of Liability</h2>
+          <p class="mt-2.5 text-[var(--v04-muted)]">
+            This website is provided on an &ldquo;as is&rdquo; and &ldquo;as available&rdquo; basis without warranties of any kind, either express or implied. To the fullest extent permitted by law, Kalven Technologies, Inc. shall not be liable for any indirect, incidental, special, or consequential damages arising out of your use of or inability to use this website.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-lg sm:text-xl font-bold text-[var(--v04-navy)]">6. Governing Law &amp; Contact</h2>
+          <p class="mt-2.5 text-[var(--v04-muted)]">
+            These Terms of Service are governed by the laws of the State of Illinois, United States, without regard to conflict-of-law principles. Questions regarding these terms may be directed to{' '}
+            <a href="mailto:info@kalventech.com" class="font-semibold text-[var(--v04-navy)] underline underline-offset-4">info@kalventech.com</a>{' '}
+            or by mail to Kalven Technologies, Inc., 1701 E. Woodfield Rd, Suite 300, Schaumburg, IL 60173.
+          </p>
+        </section>
+
+        <div class="border-t border-[var(--v04-border)] pt-6 flex flex-wrap gap-5 text-xs font-semibold text-[var(--v04-navy)]">
+          <a href={url('/privacy/')} class="hover:underline underline-offset-4">Privacy Policy →</a>
+          <a href={url('/cookie-policy/')} class="hover:underline underline-offset-4">Cookie Policy →</a>
+          <a href={url('/anti-spam-policy/')} class="hover:underline underline-offset-4">Anti-Spam Policy →</a>
+          <a href={url('/report-an-issue/')} class="hover:underline underline-offset-4">Report an Issue →</a>
+        </div>
+      </article>
+    </V04Container>
+  </V04Section>
+</V04Layout>

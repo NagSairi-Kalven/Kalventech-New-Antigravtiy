@@ -12,44 +12,78 @@ const visibleGroups = section.groups
     items: g.items.filter((item) => V04_INCLUDE_GATED || !item.gated),
   }))
   .filter((g) => g.items.length > 0);
+
+const isMultiCol = visibleGroups.length > 1;
 ---
 
 <div
   id={`v04-mega-${section.id}`}
   data-v04-mega-panel={section.id}
+  data-mega-cols={isMultiCol ? '2' : '1'}
   role="region"
   aria-label={`${section.label} submenu`}
   hidden
   class="absolute left-0 right-0 top-full z-50 border-b border-[var(--v04-border)] bg-white shadow-xl"
 >
-  <div class="mx-auto max-w-[1240px] px-6 py-8">
-    <div class="grid gap-8 lg:grid-cols-12">
-      <div class:list={['grid gap-8', visibleGroups.length > 1 ? 'lg:col-span-8 md:grid-cols-2' : 'lg:col-span-8']}>
+  <div class="relative mx-auto max-w-[1240px] px-6 py-8" data-v04-mega-inner>
+    <div class="grid gap-8 lg:grid-cols-12 items-start">
+      <div class:list={['grid gap-8', isMultiCol ? 'lg:col-span-8 md:grid-cols-2' : 'lg:col-span-8']}>
         {visibleGroups.map((group) => (
           <div>
             <div class="mb-3 border-b border-[var(--v04-border)] pb-2 text-xs font-bold tracking-[0.08em] uppercase text-[var(--v04-muted)]">
               {group.heading}
             </div>
             <ul class="grid gap-1.5 list-none p-0 m-0">
-              {group.items.map((item) => (
-                <li>
-                  <a
-                    href={item.href}
-                    class="block rounded-[6px] p-2.5 transition-colors hover:bg-[var(--v04-surface-subtle)] no-underline"
-                  >
-                    <div class="text-sm font-semibold text-[var(--v04-navy)]">{item.label}</div>
-                    {item.description && (
-                      <div class="mt-0.5 text-xs text-[var(--v04-muted)] leading-snug">{item.description}</div>
-                    )}
-                  </a>
-                </li>
-              ))}
+              {group.items.map((item) => {
+                const payload = item.preview
+                  ? JSON.stringify(item.preview)
+                  : JSON.stringify({
+                      eyebrow: group.heading,
+                      title: item.label,
+                      synopsis: item.description || '',
+                      highlights: [],
+                      bestFor: '',
+                      ctaLabel: `Explore ${item.label}`,
+                      accent: 'blue',
+                    });
+                return (
+                  <li>
+                    <a
+                      href={item.href}
+                      data-v04-mega-item
+                      data-preview={payload}
+                      class:list={[
+                        'v04-mega-item group relative flex items-center justify-between gap-3 rounded-[8px] border border-transparent p-2.5 pl-3 transition-all hover:bg-[var(--v04-surface-subtle)] hover:border-[var(--v04-border)] no-underline',
+                        !isMultiCol && 'lg:max-w-[360px]',
+                      ]}
+                    >
+                      <div class="min-w-0">
+                        <div class="v04-mega-item-title text-sm font-semibold text-[var(--v04-navy)] transition-colors">
+                          {item.label}
+                        </div>
+                        {item.description && (
+                          <div class="mt-0.5 text-xs text-[var(--v04-muted)] leading-snug">
+                            {item.description}
+                          </div>
+                        )}
+                      </div>
+                      <span
+                        aria-hidden="true"
+                        class="v04-mega-item-arrow shrink-0 text-xs font-semibold text-[var(--v04-navy)] opacity-0 -translate-x-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0"
+                      >
+                        →
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         ))}
       </div>
 
-      <div class="lg:col-span-4 rounded-[8px] border border-[var(--v04-border)] bg-[var(--v04-canvas)] p-6 flex flex-col justify-between">
+      <!-- Permanent Section Featured Card -->
+      <div class="lg:col-span-4 rounded-[10px] border border-[var(--v04-border)] bg-[var(--v04-canvas)] p-6 flex flex-col justify-between">
         <div>
           <div class="text-[11px] font-bold tracking-[0.08em] uppercase text-[var(--v04-navy)]">
             {section.featured.eyebrow}
@@ -59,11 +93,198 @@ const visibleGroups = section.groups
         </div>
         <a
           href={section.featured.href}
-          class="mt-5 inline-flex min-h-[44px] items-center justify-center rounded-[6px] bg-[var(--v04-navy)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--v04-midnight)] no-underline"
+          class="v04-btn-primary mt-5 w-full"
         >
-          {section.featured.ctaLabel}
+          <span class="v04-roll-window">
+            <span class="v04-roll-track">
+              <span class="v04-roll-row">
+                <span>{section.featured.ctaLabel}</span>
+                <svg class="v04-cta-arrow-svg" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.25 8H12.75M12.75 8L8.75 4M12.75 8L8.75 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="v04-roll-row" aria-hidden="true">
+                <span>{section.featured.ctaLabel}</span>
+                <svg class="v04-cta-arrow-svg" viewBox="0 0 16 16" fill="none"><path d="M3.25 8H12.75M12.75 8L8.75 4M12.75 8L8.75 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </span>
+          </span>
         </a>
+      </div>
+    </div>
+
+    <!-- Option 2: Magnetic Gliding Midnight Navy Glass Bubble (Desktop Only) -->
+    <div
+      data-v04-mega-bubble
+      data-v04-surface="midnight"
+      data-accent="blue"
+      data-side="right"
+      aria-hidden="true"
+      class="v04-mega-bubble hidden lg:block"
+    >
+      <div class="v04-mega-bubble-beak" aria-hidden="true"></div>
+      <div class="v04-mega-bubble-inner">
+        <div class="v04-mega-bubble-glow" aria-hidden="true"></div>
+        <div class="relative z-10 v04-mega-bubble-body" data-v04-bubble-body>
+          <div class="flex items-center justify-between gap-2">
+            <div class="inline-flex items-center gap-2 text-[10.5px] font-bold tracking-[0.09em] uppercase text-sky-200/95">
+              <span class="v04-mega-dossier-dot h-2 w-2 rounded-full shrink-0"></span>
+              <span data-v04-bubble-eyebrow></span>
+            </div>
+            <span class="shrink-0 whitespace-nowrap rounded-full border border-white/15 bg-white/8 px-2 py-0.5 text-[9px] font-semibold tracking-[0.1em] uppercase text-slate-300">
+              Synopsis
+            </span>
+          </div>
+
+          <p data-v04-bubble-synopsis class="mt-2.5 text-[12.5px] text-slate-100/95 leading-relaxed"></p>
+
+          <div data-v04-bubble-highlights class="mt-3 flex flex-wrap gap-1.5"></div>
+
+          <div data-v04-bubble-bestfor-wrap class="mt-3 pt-2.5 border-t border-white/10 hidden">
+            <span class="text-[10.5px] font-semibold text-sky-300">Best for: </span>
+            <span data-v04-bubble-bestfor class="text-[11px] text-slate-300 leading-snug"></span>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </div>
+
+<script>
+  (() => {
+    const win = window as unknown as { __v04MegaBubbleBound?: boolean };
+    if (win.__v04MegaBubbleBound) return;
+    win.__v04MegaBubbleBound = true;
+
+    interface BubbleData {
+      eyebrow: string;
+      title: string;
+      synopsis: string;
+      highlights?: string[];
+      bestFor?: string;
+      accent?: string;
+    }
+
+    const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-v04-mega-panel]'));
+
+    panels.forEach((panel) => {
+      const inner = panel.querySelector<HTMLElement>('[data-v04-mega-inner]');
+      const bubble = panel.querySelector<HTMLElement>('[data-v04-mega-bubble]');
+      const body = panel.querySelector<HTMLElement>('[data-v04-bubble-body]');
+      const eyebrowEl = panel.querySelector<HTMLElement>('[data-v04-bubble-eyebrow]');
+      const synopsisEl = panel.querySelector<HTMLElement>('[data-v04-bubble-synopsis]');
+      const highlightsEl = panel.querySelector<HTMLElement>('[data-v04-bubble-highlights]');
+      const bestForWrap = panel.querySelector<HTMLElement>('[data-v04-bubble-bestfor-wrap]');
+      const bestForEl = panel.querySelector<HTMLElement>('[data-v04-bubble-bestfor]');
+      const items = Array.from(panel.querySelectorAll<HTMLAnchorElement>('[data-v04-mega-item]'));
+
+      if (!inner || !bubble || !body || !eyebrowEl || !synopsisEl || !highlightsEl) return;
+
+      let activeItem: HTMLAnchorElement | null = null;
+      let hideTimer: number | null = null;
+
+      const cancelHide = () => {
+        if (hideTimer !== null) {
+          window.clearTimeout(hideTimer);
+          hideTimer = null;
+        }
+      };
+
+      const hideBubble = () => {
+        activeItem?.classList.remove('is-active-preview');
+        activeItem = null;
+        bubble.classList.remove('is-visible');
+      };
+
+      const scheduleHide = () => {
+        cancelHide();
+        hideTimer = window.setTimeout(hideBubble, 90);
+      };
+
+      const positionBubble = (item: HTMLAnchorElement) => {
+        const innerRect = inner.getBoundingClientRect();
+        const itemRect = item.getBoundingClientRect();
+        const bubbleW = bubble.offsetWidth || 324;
+        const bubbleH = bubble.offsetHeight || 176;
+        const gap = 16;
+
+        // Place cleanly to the right of the hovered item; flip left if it would overflow the inner container
+        let side: 'right' | 'left' = 'right';
+        let x = itemRect.right - innerRect.left + gap;
+        if (x + bubbleW > innerRect.width - 16) {
+          side = 'left';
+          x = Math.max(16, itemRect.left - innerRect.left - bubbleW - gap);
+        }
+
+        // Vertically align bubble center to item center, clamped gracefully inside container bounds
+        const itemCenterY = itemRect.top - innerRect.top + itemRect.height / 2;
+        const minY = 12;
+        const maxY = Math.max(minY, innerRect.height - bubbleH - 12);
+        const y = Math.min(Math.max(itemCenterY - bubbleH / 2, minY), maxY);
+
+        // Compute exact beak offset so pointer always aims dead-center at the hovered row
+        const beakTop = Math.min(Math.max(itemCenterY - y - 6, 18), bubbleH - 28);
+
+        bubble.dataset.side = side;
+        bubble.style.setProperty('--v04-beak-top', `${beakTop.toFixed(1)}px`);
+        bubble.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      };
+
+      const showForItem = (item: HTMLAnchorElement) => {
+        if (window.innerWidth < 1024) return;
+        cancelHide();
+
+        if (activeItem !== item) {
+          activeItem?.classList.remove('is-active-preview');
+          activeItem = item;
+          item.classList.add('is-active-preview');
+
+          try {
+            const data = JSON.parse(item.dataset.preview || 'null') as BubbleData | null;
+            if (!data) return;
+
+            bubble.dataset.accent = data.accent || 'blue';
+            eyebrowEl.textContent = data.eyebrow || '';
+            synopsisEl.textContent = data.synopsis || '';
+
+            highlightsEl.innerHTML = '';
+            const chips = Array.isArray(data.highlights) ? data.highlights : [];
+            chips.forEach((chip) => {
+              const span = document.createElement('span');
+              span.className = 'v04-mega-dossier-chip';
+              span.textContent = chip;
+              highlightsEl.appendChild(span);
+            });
+            highlightsEl.classList.toggle('hidden', chips.length === 0);
+
+            if (bestForWrap && bestForEl) {
+              if (data.bestFor) {
+                bestForEl.textContent = data.bestFor;
+                bestForWrap.classList.remove('hidden');
+              } else {
+                bestForWrap.classList.add('hidden');
+              }
+            }
+
+            body.classList.remove('is-swapping');
+            void body.offsetWidth;
+            body.classList.add('is-swapping');
+          } catch {
+            return;
+          }
+        }
+
+        // Measure after content update and glide smoothly into place
+        positionBubble(item);
+        bubble.classList.add('is-visible');
+      };
+
+      items.forEach((item) => {
+        item.addEventListener('mouseenter', () => showForItem(item));
+        item.addEventListener('focus', () => showForItem(item));
+        item.addEventListener('mouseleave', scheduleHide);
+        item.addEventListener('blur', scheduleHide);
+      });
+
+      panel.addEventListener('mouseleave', hideBubble);
+    });
+  })();
+</script>

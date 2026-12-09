@@ -70,20 +70,30 @@ const trustSignals = ['Bounded Scope', 'Human-in-the-Loop', 'Existing Systems'];
             <div class="flex flex-col gap-3">
               <a
                 href={url(primaryHref)}
-                class="group inline-flex min-h-[48px] w-full items-center justify-between gap-3 rounded-full bg-white px-6 py-3 text-sm sm:text-[15px] font-bold text-[#001645] shadow-[0_12px_28px_rgba(0,10,36,0.32)] hover:bg-slate-100 transition-all no-underline"
+                class="v04-btn-primary-inverse min-h-[48px] w-full text-sm sm:text-[15px] font-bold"
               >
-                <span>{primaryLabel}</span>
-                <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#001645] text-white text-xs transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">
-                  →
+                <span class="v04-roll-window">
+                  <span class="v04-roll-track">
+                    <span class="v04-roll-row">
+                      <span>{primaryLabel}</span>
+                      <svg class="v04-cta-arrow-svg" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.25 8H12.75M12.75 8L8.75 4M12.75 8L8.75 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                    <span class="v04-roll-row" aria-hidden="true">
+                      <span>{primaryLabel}</span>
+                      <svg class="v04-cta-arrow-svg" viewBox="0 0 16 16" fill="none"><path d="M3.25 8H12.75M12.75 8L8.75 4M12.75 8L8.75 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                  </span>
                 </span>
               </a>
 
               {secondaryLabel && secondaryHref && (
                 <a
                   href={url(secondaryHref)}
-                  class="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-white/25 bg-white/[0.05] px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/15 transition-colors no-underline"
+                  data-v04-spotlight
+                  class="v04-btn-secondary-inverse w-full"
                 >
                   <span>{secondaryLabel}</span>
+                  <svg class="v04-cta-arrow-svg" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.25 8H12.75M12.75 8L8.75 4M12.75 8L8.75 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>
               )}
             </div>

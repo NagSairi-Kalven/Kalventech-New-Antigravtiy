@@ -28,7 +28,7 @@ const visibleNav = v04MainNav.filter((s) =>
       </div>
 
       <div class="justify-self-end flex items-center gap-4">
-        <nav aria-label="Utility Navigation" class="hidden lg:flex items-center gap-5">
+        <nav aria-label="Utility Navigation" class="hidden min-[1025px]:flex items-center gap-5">
           {visibleUtility.map((link) => (
             <a
               href={link.href}
@@ -60,47 +60,81 @@ const visibleNav = v04MainNav.filter((s) =>
       <img src={assetUrl('/v04/kalven-logo-dark.svg')} alt="KalvenTech" width="144" height="60" class="h-8 md:h-9 w-auto" />
     </a>
 
-    <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1">
+    <nav aria-label="Primary Navigation" class="hidden min-[1025px]:flex items-center gap-1" data-v04-primary-nav>
       {visibleNav.map((section) => (
         <button
           type="button"
           data-v04-mega-trigger={section.id}
           aria-expanded="false"
           aria-controls={`v04-mega-${section.id}`}
-          class="inline-flex min-h-[44px] items-center gap-1.5 rounded-[6px] px-3 py-2 text-sm font-medium text-[var(--v04-ink)] hover:bg-[var(--v04-surface-subtle)] hover:text-[var(--v04-navy)] cursor-pointer"
+          class="v04-nav-trigger group relative inline-flex min-h-[44px] items-center gap-1.5 rounded-[8px] px-3.5 py-2 text-sm font-medium text-[var(--v04-ink)] transition-all duration-200 cursor-pointer"
         >
           <span>{section.label}</span>
-          <span aria-hidden="true" class="text-[10px] text-[var(--v04-muted)]">▾</span>
+          <svg
+            aria-hidden="true"
+            width="13"
+            height="13"
+            viewBox="0 0 16 16"
+            fill="none"
+            class="v04-nav-chevron shrink-0 transition-transform duration-200 ease-out"
+          >
+            <path
+              d="M3.75 6.25L8 10.5L12.25 6.25"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
         </button>
       ))}
     </nav>
 
     <div class="flex items-center gap-2.5 sm:gap-3">
-      <a
-        href={url('/login/')}
-        class="hidden sm:inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[6px] border border-[var(--v04-border-strong)] bg-white px-4 py-2 text-sm font-semibold text-[var(--v04-navy)] hover:border-[var(--v04-navy)] hover:bg-[var(--v04-surface-subtle)] transition-colors no-underline"
-      >
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
-          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-        </svg>
-        <span>Login</span>
-      </a>
-      <a
-        href={url('/contact/')}
-        class="hidden sm:inline-flex min-h-[44px] items-center justify-center rounded-[6px] bg-[var(--v04-navy)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--v04-midnight)] transition-colors no-underline"
-      >
-        Book a Call
-      </a>
+      <div class="hidden min-[960px]:flex items-center gap-2.5 sm:gap-3">
+        <a
+          href={url('/login/')}
+          class="v04-btn-login"
+        >
+          <span class="v04-btn-login-chip" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+          </span>
+          <span>Login</span>
+        </a>
+        <a
+          href={url('/contact/')}
+          class="v04-btn-primary"
+        >
+          <span class="v04-roll-window">
+            <span class="v04-roll-track">
+              <span class="v04-roll-row">
+                <span>Book a Call</span>
+                <svg class="v04-cta-arrow-svg" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.25 8H12.75M12.75 8L8.75 4M12.75 8L8.75 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="v04-roll-row" aria-hidden="true">
+                <span>Book a Call</span>
+                <svg class="v04-cta-arrow-svg" viewBox="0 0 16 16" fill="none"><path d="M3.25 8H12.75M12.75 8L8.75 4M12.75 8L8.75 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </span>
+          </span>
+        </a>
+      </div>
       <button
-        id="v04-mobile-open"
+        id="v04-mobile-toggle"
         type="button"
         aria-label="Open navigation menu"
         aria-expanded="false"
         aria-controls="v04-mobile-drawer"
-        class="inline-flex lg:hidden min-h-[44px] min-w-[44px] items-center justify-center rounded-[6px] border border-[var(--v04-border-strong)] px-3 text-sm font-semibold text-[var(--v04-navy)]"
+        class="v04-mob-toggle inline-flex min-[1025px]:hidden h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full border border-[var(--v04-border-strong)] bg-white text-[var(--v04-navy)] cursor-pointer"
       >
-        Menu ☰
+        <span class="v04-mob-burger" aria-hidden="true">
+          <span class="v04-mob-line v04-mob-line-top"></span>
+          <span class="v04-mob-line v04-mob-line-mid"></span>
+          <span class="v04-mob-line v04-mob-line-bot"></span>
+        </span>
       </button>
     </div>
 
@@ -117,32 +151,102 @@ const visibleNav = v04MainNav.filter((s) =>
     const triggers = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-v04-mega-trigger]'));
     const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-v04-mega-panel]'));
     let activeId: string | null = null;
+    let openTimer: number | null = null;
+    let closeTimer: number | null = null;
+
+    const clearTimers = () => {
+      if (openTimer !== null) {
+        window.clearTimeout(openTimer);
+        openTimer = null;
+      }
+      if (closeTimer !== null) {
+        window.clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+    };
 
     function closeAll(restoreFocus = false) {
+      clearTimers();
       const prevTrigger = activeId
         ? triggers.find((t) => t.dataset.v04MegaTrigger === activeId)
         : null;
       triggers.forEach((t) => t.setAttribute('aria-expanded', 'false'));
-      panels.forEach((p) => { p.hidden = true; });
+      panels.forEach((p) => {
+        p.hidden = true;
+        p.classList.remove('is-open');
+      });
       activeId = null;
       if (restoreFocus && prevTrigger) prevTrigger.focus();
     }
 
+    function openMenu(id: string) {
+      clearTimers();
+      if (activeId === id) return;
+      triggers.forEach((t) => {
+        t.setAttribute('aria-expanded', String(t.dataset.v04MegaTrigger === id));
+      });
+      panels.forEach((p) => {
+        const match = p.dataset.v04MegaPanel === id;
+        p.hidden = !match;
+        if (match) {
+          p.classList.remove('is-open');
+          void p.offsetWidth;
+          p.classList.add('is-open');
+        } else {
+          p.classList.remove('is-open');
+        }
+      });
+      activeId = id;
+    }
+
+    function scheduleClose() {
+      if (openTimer !== null) {
+        window.clearTimeout(openTimer);
+        openTimer = null;
+      }
+      if (closeTimer !== null) window.clearTimeout(closeTimer);
+      closeTimer = window.setTimeout(() => closeAll(false), 180);
+    }
+
     triggers.forEach((trigger) => {
+      const id = trigger.dataset.v04MegaTrigger || null;
+      if (!id) return;
+
+      // Desktop hover-to-open (80ms intent from closed; instant 0ms switch when already open)
+      trigger.addEventListener('mouseenter', () => {
+        if (window.innerWidth <= 1024) return;
+        clearTimers();
+        if (activeId) {
+          openMenu(id);
+        } else {
+          openTimer = window.setTimeout(() => openMenu(id), 80);
+        }
+      });
+
+      trigger.addEventListener('mouseleave', () => {
+        if (window.innerWidth <= 1024) return;
+        scheduleClose();
+      });
+
+      // Click toggle preserved for touchscreens & explicit clicks
       trigger.addEventListener('click', (e) => {
         e.stopPropagation();
-        const id = trigger.dataset.v04MegaTrigger || null;
-        if (!id) return;
-        const willOpen = activeId !== id;
-        closeAll(false);
-        if (willOpen) {
-          const panel = document.getElementById(`v04-mega-${id}`);
-          if (panel) {
-            panel.hidden = false;
-            trigger.setAttribute('aria-expanded', 'true');
-            activeId = id;
-          }
+        if (activeId === id) {
+          closeAll(false);
+        } else {
+          openMenu(id);
         }
+      });
+    });
+
+    panels.forEach((panel) => {
+      panel.addEventListener('mouseenter', () => {
+        if (window.innerWidth < 1024) return;
+        clearTimers();
+      });
+      panel.addEventListener('mouseleave', () => {
+        if (window.innerWidth < 1024) return;
+        scheduleClose();
       });
     });
 
@@ -159,28 +263,84 @@ const visibleNav = v04MainNav.filter((s) =>
       }
     });
 
-    // Mobile Drawer with scroll lock + Escape focus restore
-    const openBtn = document.getElementById('v04-mobile-open');
-    const closeBtn = document.getElementById('v04-mobile-close');
-    const drawer = document.getElementById('v04-mobile-drawer');
+    // Mobile & Tablet Drawer (<=1024px) — Morphing Toggle, Focus Trap, Scroll Lock & Smooth Exit
+    const toggleBtn = document.getElementById('v04-mobile-toggle') as HTMLButtonElement | null;
+    const drawer = document.getElementById('v04-mobile-drawer') as HTMLElement | null;
+    const backdrop = drawer?.querySelector<HTMLElement>('[data-v04-mob-backdrop]') || null;
+    const panel = drawer?.querySelector<HTMLElement>('[data-v04-mob-panel]') || null;
+    let isMobileOpen = false;
 
-    function setDrawer(open: boolean) {
-      if (!drawer || !openBtn) return;
-      drawer.hidden = !open;
-      openBtn.setAttribute('aria-expanded', String(open));
-      document.body.style.overflow = open ? 'hidden' : '';
+    const getFocusable = (): HTMLElement[] => {
+      if (!drawer) return [];
+      const selector = 'a[href], button:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
+      const inside = Array.from(drawer.querySelectorAll<HTMLElement>(selector)).filter(
+        (el) => el.offsetParent !== null
+      );
+      return toggleBtn ? [toggleBtn, ...inside] : inside;
+    };
+
+    function setDrawer(open: boolean, returnFocus = true) {
+      if (!drawer || !toggleBtn || isMobileOpen === open) return;
+      isMobileOpen = open;
+
+      toggleBtn.setAttribute('aria-expanded', String(open));
+      toggleBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+      toggleBtn.classList.toggle('is-open', open);
+
+      drawer.setAttribute('aria-hidden', String(!open));
+      drawer.classList.toggle('is-open', open);
       if (open) {
-        closeBtn?.focus();
+        drawer.removeAttribute('inert');
+        document.body.style.overflow = 'hidden';
+        // Move focus softly into panel header/first item for keyboard/screen reader users
+        window.setTimeout(() => {
+          const first = panel?.querySelector<HTMLElement>('summary, a[href], button');
+          first?.focus({ preventScroll: true });
+        }, 60);
       } else {
-        openBtn.focus();
+        drawer.setAttribute('inert', '');
+        document.body.style.overflow = '';
+        if (returnFocus) {
+          toggleBtn.focus({ preventScroll: true });
+        }
       }
     }
 
-    openBtn?.addEventListener('click', () => setDrawer(true));
-    closeBtn?.addEventListener('click', () => setDrawer(false));
+    toggleBtn?.addEventListener('click', () => setDrawer(!isMobileOpen, true));
+    backdrop?.addEventListener('click', () => setDrawer(false, true));
+
+    // Close drawer smoothly whenever any link inside it is tapped
+    drawer?.querySelectorAll<HTMLAnchorElement>('a[href]').forEach((link) => {
+      link.addEventListener('click', () => setDrawer(false, false));
+    });
+
+    // Keyboard: Escape to close + Tab focus trap while open
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && drawer && !drawer.hidden) {
-        setDrawer(false);
+      if (!isMobileOpen) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setDrawer(false, true);
+        return;
+      }
+      if (e.key === 'Tab') {
+        const focusable = getFocusable();
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    // Release scroll lock & close cleanly if viewport expands to desktop (>1024px)
+    window.addEventListener('resize', () => {
+      if (isMobileOpen && window.innerWidth > 1024) {
+        setDrawer(false, false);
       }
     });
 

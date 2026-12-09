@@ -5,6 +5,7 @@ interface Props {
   type?: 'button' | 'submit';
   class?: string;
   ariaLabel?: string;
+  showArrow?: boolean;
 }
 
 const {
@@ -13,25 +14,67 @@ const {
   type = 'button',
   class: className = '',
   ariaLabel,
+  showArrow = true,
 } = Astro.props;
 
-const baseClass =
-  'inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-full text-sm md:text-[15px] font-semibold transition-all duration-150 cursor-pointer no-underline';
+const slotHtml = await Astro.slots.render('default');
+const isPrimaryRoll = variant === 'primary' || variant === 'inverse';
+const isSecondarySpot = variant === 'secondary';
 
 const variantClass = {
-  primary: 'bg-[var(--v04-navy)] text-white hover:bg-[#001645] shadow-sm',
-  secondary: 'bg-white text-[var(--v04-navy)] border border-[var(--v04-border-strong)] hover:bg-slate-50',
-  inverse: 'bg-white text-[var(--v04-navy)] hover:bg-slate-100 shadow-sm',
-  ghost: 'bg-transparent text-[var(--v04-navy)] hover:bg-[var(--v04-surface-subtle)]',
+  primary: 'v04-btn-primary',
+  inverse: 'v04-btn-primary-inverse',
+  secondary: 'v04-btn-secondary',
+  ghost: 'inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full text-sm font-semibold bg-transparent text-[var(--v04-navy)] hover:bg-[var(--v04-surface-subtle)] transition-colors cursor-pointer no-underline',
 }[variant];
+
+const arrowSvg = `<svg class="v04-cta-arrow-svg" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.25 8H12.75M12.75 8L8.75 4M12.75 8L8.75 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 ---
 
 {href ? (
-  <a href={href} aria-label={ariaLabel} class:list={[baseClass, variantClass, className]}>
-    <slot />
+  <a
+    href={href}
+    aria-label={ariaLabel}
+    data-v04-spotlight={isSecondarySpot ? '' : undefined}
+    class:list={[variantClass, className]}
+  >
+    {isPrimaryRoll ? (
+      <span class="v04-roll-window">
+        <span class="v04-roll-track">
+          <span class="v04-roll-row" set:html={`${slotHtml}${showArrow ? arrowSvg : ''}`} />
+          <span class="v04-roll-row" aria-hidden="true" set:html={`${slotHtml}${showArrow ? arrowSvg : ''}`} />
+        </span>
+      </span>
+    ) : isSecondarySpot ? (
+      <>
+        <span set:html={slotHtml} />
+        {showArrow && <Fragment set:html={arrowSvg} />}
+      </>
+    ) : (
+      <Fragment set:html={slotHtml} />
+    )}
   </a>
 ) : (
-  <button type={type} aria-label={ariaLabel} class:list={[baseClass, variantClass, className]}>
-    <slot />
+  <button
+    type={type}
+    aria-label={ariaLabel}
+    data-v04-spotlight={isSecondarySpot ? '' : undefined}
+    class:list={[variantClass, className]}
+  >
+    {isPrimaryRoll ? (
+      <span class="v04-roll-window">
+        <span class="v04-roll-track">
+          <span class="v04-roll-row" set:html={`${slotHtml}${showArrow ? arrowSvg : ''}`} />
+          <span class="v04-roll-row" aria-hidden="true" set:html={`${slotHtml}${showArrow ? arrowSvg : ''}`} />
+        </span>
+      </span>
+    ) : isSecondarySpot ? (
+      <>
+        <span set:html={slotHtml} />
+        {showArrow && <Fragment set:html={arrowSvg} />}
+      </>
+    ) : (
+      <Fragment set:html={slotHtml} />
+    )}
   </button>
 )}

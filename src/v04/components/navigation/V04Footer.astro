@@ -35,9 +35,20 @@ const gridColsClass = visibleColumns.length === 5 ? 'lg:grid-cols-5' : 'lg:grid-
         </div>
         <a
           href={url('/ai-opportunity-review/')}
-          class="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-[var(--v04-navy)] hover:bg-slate-100 no-underline"
+          class="v04-btn-primary-inverse shrink-0"
         >
-          Book an AI Opportunity Review
+          <span class="v04-roll-window">
+            <span class="v04-roll-track">
+              <span class="v04-roll-row">
+                <span>Book an AI Opportunity Review</span>
+                <svg class="v04-cta-arrow-svg" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.25 8H12.75M12.75 8L8.75 4M12.75 8L8.75 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="v04-roll-row" aria-hidden="true">
+                <span>Book an AI Opportunity Review</span>
+                <svg class="v04-cta-arrow-svg" viewBox="0 0 16 16" fill="none"><path d="M3.25 8H12.75M12.75 8L8.75 4M12.75 8L8.75 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </span>
+          </span>
         </a>
       </div>
     )}

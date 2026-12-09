@@ -1,0 +1,40 @@
+# Kalven Technologies, Inc. (KalvenTech)
+
+> Kalven Technologies, Inc. (KalvenTech) is a U.S.-based enterprise software engineering, applied AI, and technical resourcing company headquartered in Schaumburg, Illinois, with 25+ years of engineering heritage. KalvenTech helps organizations modernize core systems, automate document-heavy workflows with human-governed AI agents, and extend engineering capacity.
+
+## Core Positioning
+- **Brand:** Kalven Technologies, Inc. (KalvenTech)
+- **Website:** https://kalventech.com/
+- **Headquarters:** 1701 E. Woodfield Rd, Suite 300, Schaumburg, IL 60173, United States
+- **Phone:** +1 (847) 364-0455 / 0486
+- **Business Inquiries:** info@kalventech.com
+- **Recruiting / Careers:** careers@kalventech.com
+
+## Primary Practice Areas
+- [Applied AI Hub](https://kalventech.com/applied-ai/): Practical AI agents, document intelligence, workflow automation, AI integration, and AI evaluation with explicit human-in-the-loop approval gates.
+  - [Tendering Agent](https://kalventech.com/applied-ai/tendering-agent/): RFQ parsing, BOQ extraction, and estimator-verified bid preparation.
+  - [Email & Task Agents](https://kalventech.com/applied-ai/email-task-agents/): Operational inbox triage, attachment extraction, and ERP/CRM routing.
+  - [Custom Agents](https://kalventech.com/applied-ai/custom-agents/): Purpose-built workflow agents tailored to domain rules and audit controls.
+  - [Document Intelligence](https://kalventech.com/applied-ai/document-intelligence/): Multi-format OCR, schema validation, and confidence checks.
+  - [Workflow Automation](https://kalventech.com/applied-ai/workflow-automation/): Cross-system orchestration with exception queues.
+  - [AI Integration](https://kalventech.com/applied-ai/ai-integration/): Embedding AI into existing ERP, CRM, and enterprise portals.
+  - [AI Evaluation](https://kalventech.com/applied-ai/ai-evaluation/): Golden datasets, accuracy rubrics, and drift monitoring before deployment.
+- [Enterprise Engineering Hub](https://kalventech.com/engineering/):
+  - [Custom Software](https://kalventech.com/engineering/custom-software/): Mission-critical enterprise web platforms and operational portals.
+  - [Enterprise Integration](https://kalventech.com/engineering/enterprise-integration/): Resilient APIs and bidirectional ERP/CRM/WMS syncs.
+  - [Modernization](https://kalventech.com/engineering/modernization/): Phased legacy system modernization without operational disruption.
+  - [Data Engineering](https://kalventech.com/engineering/data-engineering/): Governed ETL/ELT pipelines and AI-ready data platforms.
+
+## Target Industries
+- [Manufacturing](https://kalventech.com/industries/manufacturing/)
+- [Distribution](https://kalventech.com/industries/distribution/)
+- [Construction](https://kalventech.com/industries/construction/)
+- [Defense Suppliers](https://kalventech.com/industries/defense-suppliers/)
+- [Healthcare](https://kalventech.com/industries/healthcare/)
+
+## Delivery, Talent & Company
+- [How We Work](https://kalventech.com/how-we-work/): Structured 5-stage delivery methodology (Discover, Design, Validate, Deploy, Evolve) with explicit human controls.
+- [Technology Advisory](https://kalventech.com/advisory/): Architecture reviews, build-vs-buy clarity, and phased AI roadmaps.
+- [Engineering Talent](https://kalventech.com/talent/) & [Request Engineers](https://kalventech.com/request-engineers/): Embedded senior software, data, and AI engineers.
+- [Careers & Open Positions](https://kalventech.com/careers/): Public job board, full role qualifications, EEO statement, and application workflow.
+- [About KalvenTech](https://kalventech.com/about/) | [Insights](https://kalventech.com/insights/) | [Contact](https://kalventech.com/contact/)

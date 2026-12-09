@@ -8,6 +8,7 @@ interface Props {
   breadcrumbs?: V04Link[];
   faqs?: { question: string; answer: string }[];
   canonicalUrl?: string;
+  extraSchemas?: Record<string, unknown>[];
 }
 
 const {
@@ -17,16 +18,24 @@ const {
   breadcrumbs = [],
   faqs = [],
   canonicalUrl = 'https://kalventech.com/',
+  extraSchemas = [],
 } = Astro.props;
 
 const siteOrigin = 'https://kalventech.com';
+const orgId = `${siteOrigin}/#organization`;
+const websiteId = `${siteOrigin}/#website`;
 
 const orgSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
+  '@id': orgId,
   name: 'Kalven Technologies, Inc.',
   alternateName: 'KalvenTech',
   url: siteOrigin,
+  logo: `${siteOrigin}/v04/kalven-logo-dark.svg`,
+  image: `${siteOrigin}/v04/og-kalventech.png`,
+  email: 'info@kalventech.com',
+  telephone: '+1-847-364-0455',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '1701 E. Woodfield Rd, Suite 300',
@@ -35,6 +44,48 @@ const orgSchema = {
     postalCode: '60173',
     addressCountry: 'US',
   },
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      contactType: 'sales',
+      telephone: '+1-847-364-0455',
+      email: 'info@kalventech.com',
+      areaServed: 'US',
+      availableLanguage: ['English'],
+    },
+    {
+      '@type': 'ContactPoint',
+      contactType: 'recruiting',
+      telephone: '+1-847-364-0455',
+      email: 'careers@kalventech.com',
+      areaServed: 'US',
+      availableLanguage: ['English'],
+    },
+  ],
+};
+
+const websiteSchema =
+  pageType === 'home'
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        '@id': websiteId,
+        name: 'KalvenTech',
+        alternateName: 'Kalven Technologies, Inc.',
+        url: siteOrigin,
+        publisher: { '@id': orgId },
+      }
+    : null;
+
+const webPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${canonicalUrl}#webpage`,
+  url: canonicalUrl,
+  name: title,
+  description,
+  isPartOf: { '@id': websiteId },
+  about: { '@id': orgId },
 };
 
 const breadcrumbSchema =
@@ -59,11 +110,8 @@ const serviceSchema =
         name: title.replace(' | KalvenTech', ''),
         description,
         url: canonicalUrl,
-        provider: {
-          '@type': 'Organization',
-          name: 'Kalven Technologies, Inc.',
-          url: siteOrigin,
-        },
+        provider: { '@id': orgId },
+        areaServed: 'US',
       }
     : null;
 
@@ -75,11 +123,9 @@ const articleSchema =
         headline: title.replace(' | KalvenTech', ''),
         description,
         url: canonicalUrl,
-        publisher: {
-          '@type': 'Organization',
-          name: 'Kalven Technologies, Inc.',
-          url: siteOrigin,
-        },
+        image: `${siteOrigin}/v04/og-kalventech.png`,
+        author: { '@id': orgId },
+        publisher: { '@id': orgId },
       }
     : null;
 
@@ -99,7 +145,16 @@ const faqSchema =
       }
     : null;
 
-const schemas = [orgSchema, breadcrumbSchema, serviceSchema, articleSchema, faqSchema].filter(Boolean);
+const schemas = [
+  orgSchema,
+  websiteSchema,
+  webPageSchema,
+  breadcrumbSchema,
+  serviceSchema,
+  articleSchema,
+  faqSchema,
+  ...extraSchemas,
+].filter(Boolean);
 ---
 
 {schemas.map((schema) => (

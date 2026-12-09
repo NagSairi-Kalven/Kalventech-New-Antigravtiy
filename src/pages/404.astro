@@ -1,0 +1,61 @@
+---
+import V04Layout from '../v04/layouts/V04Layout.astro';
+import V04Section from '../v04/components/primitives/V04Section.astro';
+import V04Container from '../v04/components/primitives/V04Container.astro';
+import { url } from '../v04/lib/url';
+---
+
+<V04Layout
+  title="Page Not Found (404) | KalvenTech"
+  description="The requested page could not be found on KalvenTech. Explore our Applied AI, Enterprise Engineering, Industries, and Careers pages."
+  noindex={true}
+  showFooterCta={false}
+>
+  <V04Section surface="grid" spacing="default" class="py-20 md:py-28">
+    <V04Container>
+      <div class="mx-auto max-w-2xl text-center">
+        <div class="inline-flex items-center gap-2 rounded-full border border-[var(--v04-border)] bg-white px-3.5 py-1 text-[11px] font-bold tracking-[0.1em] uppercase text-[var(--v04-navy)]">
+          <span class="h-1.5 w-1.5 rounded-full bg-[var(--v04-signal)]" aria-hidden="true"></span>
+          <span>Error 404 · Route Not Found</span>
+        </div>
+
+        <h1 class="mt-5 text-3xl sm:text-5xl font-bold tracking-[-0.025em] text-[var(--v04-navy)]">
+          We couldn&rsquo;t find that page.
+        </h1>
+
+        <p class="mt-4 text-base text-[var(--v04-muted)] leading-relaxed">
+          The page you requested may have moved or the URL may contain a typo. Choose one of our primary destinations below to continue.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <a href={url('/')} class="v04-btn-primary">
+            <span class="v04-roll-window">
+              <span class="v04-roll-track">
+                <span class="v04-roll-row">
+                  <span>Return to Homepage</span>
+                  <svg class="v04-cta-arrow-svg" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.25 8H12.75M12.75 8L8.75 4M12.75 8L8.75 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="v04-roll-row" aria-hidden="true">
+                  <span>Return to Homepage</span>
+                  <svg class="v04-cta-arrow-svg" viewBox="0 0 16 16" fill="none"><path d="M3.25 8H12.75M12.75 8L8.75 4M12.75 8L8.75 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </span>
+            </span>
+          </a>
+          <a href={url('/contact/')} data-v04-spotlight class="v04-btn-secondary">
+            <span>Contact KalvenTech</span>
+            <svg class="v04-cta-arrow-svg" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.25 8H12.75M12.75 8L8.75 4M12.75 8L8.75 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+
+        <nav aria-label="Popular Pages" class="mt-10 pt-8 border-t border-[var(--v04-border)] flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-semibold">
+          <a href={url('/applied-ai/')} class="text-[var(--v04-navy)] hover:underline underline-offset-4 no-underline">Applied AI</a>
+          <a href={url('/engineering/')} class="text-[var(--v04-navy)] hover:underline underline-offset-4 no-underline">Engineering</a>
+          <a href={url('/industries/')} class="text-[var(--v04-navy)] hover:underline underline-offset-4 no-underline">Industries</a>
+          <a href={url('/careers/')} class="text-[var(--v04-navy)] hover:underline underline-offset-4 no-underline">Careers</a>
+          <a href={url('/about/')} class="text-[var(--v04-navy)] hover:underline underline-offset-4 no-underline">About Kalven</a>
+        </nav>
+      </div>
+    </V04Container>
+  </V04Section>
+</V04Layout>

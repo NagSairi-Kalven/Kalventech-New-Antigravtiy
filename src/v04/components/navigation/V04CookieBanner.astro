@@ -62,21 +62,21 @@
   <!-- Expandable Customize Preferences -->
   <div id="v04-cookie-prefs" hidden class="mt-5 border-t border-[var(--v04-border)] pt-4">
     <div class="grid gap-3 sm:grid-cols-3 text-xs">
-      <label class="flex items-start gap-2.5 rounded-[10px] border border-[var(--v04-border)] bg-[var(--v04-canvas)] p-3">
-        <input type="checkbox" checked disabled class="mt-0.5 h-4 w-4" />
+      <label for="v04-pref-essential" class="flex items-start gap-2.5 rounded-[10px] border border-[var(--v04-border)] bg-[var(--v04-canvas)] p-3">
+        <input id="v04-pref-essential" type="checkbox" checked disabled class="mt-0.5 h-4 w-4" />
         <span>
           <strong class="block text-[var(--v04-navy)]">Essential (Always On)</strong>
-          <span class="text-[var(--v04-muted)]">Required for navigation, accessibility, and preview state.</span>
+          <span class="text-[var(--v04-muted)]">Required for core navigation, accessibility, and theme preferences.</span>
         </span>
       </label>
-      <label class="flex items-start gap-2.5 rounded-[10px] border border-[var(--v04-border)] bg-[var(--v04-canvas)] p-3 cursor-pointer">
+      <label for="v04-pref-analytics" class="flex items-start gap-2.5 rounded-[10px] border border-[var(--v04-border)] bg-[var(--v04-canvas)] p-3 cursor-pointer">
         <input id="v04-pref-analytics" type="checkbox" class="mt-0.5 h-4 w-4" />
         <span>
           <strong class="block text-[var(--v04-navy)]">Analytics</strong>
           <span class="text-[var(--v04-muted)]">Helps measure page usefulness without personal profiling.</span>
         </span>
       </label>
-      <label class="flex items-start gap-2.5 rounded-[10px] border border-[var(--v04-border)] bg-[var(--v04-canvas)] p-3 cursor-pointer">
+      <label for="v04-pref-functional" class="flex items-start gap-2.5 rounded-[10px] border border-[var(--v04-border)] bg-[var(--v04-canvas)] p-3 cursor-pointer">
         <input id="v04-pref-functional" type="checkbox" class="mt-0.5 h-4 w-4" />
         <span>
           <strong class="block text-[var(--v04-navy)]">Functional</strong>

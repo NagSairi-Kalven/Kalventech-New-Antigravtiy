@@ -13,12 +13,44 @@ const breadcrumbs = [
 ];
 
 const departments = ['All Roles', ...Array.from(new Set(v04JobOpenings.map((j) => j.department)))];
+
+const jobPostingSchemas = v04JobOpenings.map((job) => ({
+  '@context': 'https://schema.org',
+  '@type': 'JobPosting',
+  title: job.title,
+  description: `${job.summary} Responsibilities: ${job.responsibilities.join(' ')} Minimum Requirements: ${job.minimumRequirements.join(' ')}`,
+  identifier: {
+    '@type': 'PropertyValue',
+    name: 'Kalven Technologies, Inc.',
+    value: job.reqId,
+  },
+  datePosted: job.postedDate,
+  employmentType: 'FULL_TIME',
+  hiringOrganization: {
+    '@type': 'Organization',
+    name: 'Kalven Technologies, Inc.',
+    sameAs: 'https://kalventech.com',
+    logo: 'https://kalventech.com/v04/kalven-logo-dark.svg',
+  },
+  jobLocation: {
+    '@type': 'Place',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: '1701 E. Woodfield Rd, Suite 300',
+      addressLocality: 'Schaumburg',
+      addressRegion: 'IL',
+      postalCode: '60173',
+      addressCountry: 'US',
+    },
+  },
+}));
 ---
 
 <V04Layout
   title="Careers & Open Positions | Kalven Technologies, Inc."
-  description="Explore open software engineering, applied AI, enterprise integration, and cloud roles at Kalven Technologies, Inc. View job descriptions, EEO statement, and application options."
+  description="Explore open software engineering, applied AI, enterprise integration, and cloud roles at Kalven Technologies, Inc. in Schaumburg, IL and U.S. client sites."
   breadcrumbs={breadcrumbs}
+  extraSchemas={jobPostingSchemas}
   showFooterCta={false}
 >
   <!-- 01. Careers Editorial Hero -->

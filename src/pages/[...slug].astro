@@ -29,7 +29,10 @@ const parts = page.slug.split('/');
 const breadcrumbs = [
   { label: 'Intelligence at Work', href: '/' },
   ...parts.map((part, idx) => ({
-    label: part.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
+    label: part
+      .replace(/-/g, ' ')
+      .replace(/\b\w/g, (c) => c.toUpperCase())
+      .replace(/\bAi\b/g, 'AI'),
     href: `/${parts.slice(0, idx + 1).join('/')}/`,
   })),
 ];

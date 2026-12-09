@@ -65,12 +65,7 @@ const scenarios: Scenario[] = [
         aria-controls={`v04-panel-${s.id}`}
         tabindex={idx === 0 ? 0 : -1}
         data-v04-tab={s.id}
-        class:list={[
-          'min-h-[44px] rounded-full px-5 py-2.5 text-sm font-semibold transition-colors cursor-pointer border',
-          idx === 0
-            ? 'bg-white text-[var(--v04-navy)] border-white'
-            : 'bg-white/5 text-slate-200 border-white/20 hover:bg-white/10',
-        ]}
+        class="v04-workflow-tab min-h-[44px] rounded-full px-5 py-2.5 text-sm font-semibold transition-colors cursor-pointer border"
       >
         {s.label}
       </button>
@@ -132,12 +127,6 @@ const scenarios: Scenario[] = [
         const isActive = tab.dataset.v04Tab === id;
         tab.setAttribute('aria-selected', String(isActive));
         tab.tabIndex = isActive ? 0 : -1;
-        tab.classList.toggle('bg-white', isActive);
-        tab.classList.toggle('text-[var(--v04-navy)]', isActive);
-        tab.classList.toggle('border-white', isActive);
-        tab.classList.toggle('bg-white/5', !isActive);
-        tab.classList.toggle('text-slate-200', !isActive);
-        tab.classList.toggle('border-white/20', !isActive);
         if (isActive && focusTab) tab.focus();
       });
       panels.forEach((panel) => {

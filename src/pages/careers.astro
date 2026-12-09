@@ -1,0 +1,556 @@
+---
+import V04Layout from '../v04/layouts/V04Layout.astro';
+import V04Section from '../v04/components/primitives/V04Section.astro';
+import V04Container from '../v04/components/primitives/V04Container.astro';
+import V04Breadcrumb from '../v04/components/primitives/V04Breadcrumb.astro';
+import V04Heading from '../v04/components/primitives/V04Heading.astro';
+import { CAREERS_CONTACT, v04JobOpenings, v04LcaNotices } from '../v04/data/careers';
+import { url } from '../v04/lib/url';
+
+const breadcrumbs = [
+  { label: 'Home', href: url('/') },
+  { label: 'Careers', href: url('/careers/') },
+];
+
+const departments = ['All Roles', ...Array.from(new Set(v04JobOpenings.map((j) => j.department)))];
+---
+
+<V04Layout
+  title="Careers & Open Positions | Kalven Technologies, Inc."
+  description="Explore open software engineering, applied AI, enterprise integration, and cloud roles at Kalven Technologies, Inc. View job descriptions, EEO statement, and application options."
+  breadcrumbs={breadcrumbs}
+  showFooterCta={false}
+>
+  <!-- 01. Careers Editorial Hero -->
+  <V04Section surface="grid" spacing="compact" class="pt-10 pb-12 md:pt-14 md:pb-16">
+    <V04Container>
+      <V04Breadcrumb items={breadcrumbs} class="mb-6" />
+
+      <div class="grid gap-8 lg:grid-cols-12 items-end">
+        <div class="lg:col-span-7">
+          <V04Heading
+            level="h1"
+            eyebrow="Careers at KalvenTech"
+            signalDot={true}
+            lead="Join a 25+ year engineering and technology resourcing organization building dependable enterprise software, integrations, and practical AI systems across the United States."
+          >
+            Build Dependable Systems. Advance Applied Intelligence.
+          </V04Heading>
+
+          <div class="mt-6 flex flex-wrap gap-2.5">
+            <span class="inline-flex items-center gap-2 rounded-full border border-[var(--v04-border)] bg-white px-3.5 py-1.5 text-xs font-semibold text-[var(--v04-navy)]">
+              <span class="h-1.5 w-1.5 rounded-full bg-[#34D399]" aria-hidden="true"></span>
+              Schaumburg, IL &amp; U.S. Client Sites
+            </span>
+            <span class="inline-flex items-center gap-2 rounded-full border border-[var(--v04-border)] bg-white px-3.5 py-1.5 text-xs font-semibold text-[var(--v04-navy)]">
+              <span class="h-1.5 w-1.5 rounded-full bg-[#2468D6]" aria-hidden="true"></span>
+              {v04JobOpenings.length} Open Positions
+            </span>
+            <span class="inline-flex items-center gap-2 rounded-full border border-[var(--v04-border)] bg-white px-3.5 py-1.5 text-xs font-semibold text-[var(--v04-navy)]">
+              <span class="h-1.5 w-1.5 rounded-full bg-[#C8102E]" aria-hidden="true"></span>
+              Equal Opportunity Employer
+            </span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-wrap items-center lg:justify-end gap-3">
+          <a href="#openings" class="v04-btn-primary">
+            <span class="v04-roll-window">
+              <span class="v04-roll-track">
+                <span class="v04-roll-row">
+                  <span>View Open Positions</span>
+                  <svg class="v04-cta-arrow-svg" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.25 8H12.75M12.75 8L8.75 4M12.75 8L8.75 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="v04-roll-row" aria-hidden="true">
+                  <span>View Open Positions</span>
+                  <svg class="v04-cta-arrow-svg" viewBox="0 0 16 16" fill="none"><path d="M3.25 8H12.75M12.75 8L8.75 4M12.75 8L8.75 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </span>
+            </span>
+          </a>
+          <a href="#compliance" data-v04-spotlight class="v04-btn-secondary">
+            <span>EEO &amp; Visa Info</span>
+            <svg class="v04-cta-arrow-svg" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.25 8H12.75M12.75 8L8.75 4M12.75 8L8.75 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </V04Container>
+  </V04Section>
+
+  <!-- 02. Public Job Listings Board -->
+  <V04Section id="openings" surface="white" spacing="default" class="v04-hairline">
+    <V04Container>
+      <div class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between mb-8">
+        <div>
+          <div class="inline-flex items-center gap-2 rounded-full border border-[var(--v04-border)] bg-[var(--v04-canvas)] px-3 py-1 text-[11px] font-bold tracking-[0.08em] uppercase text-[var(--v04-navy)]">
+            <span class="h-1.5 w-1.5 rounded-full bg-[var(--v04-signal)]" aria-hidden="true"></span>
+            <span>Public Job Board</span>
+          </div>
+          <h2 class="mt-3 text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[var(--v04-navy)]">
+            Current Openings
+          </h2>
+          <p class="mt-1.5 text-sm text-[var(--v04-muted)] max-w-[60ch]">
+            All positions are publicly advertised and open to qualified U.S. workers. Expand any role to inspect full duties, minimum qualifications, and apply directly.
+          </p>
+        </div>
+
+        <!-- Department Filter Pills -->
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter jobs by department">
+          {departments.map((dept, i) => (
+            <button
+              type="button"
+              data-careers-filter={dept}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+              class="v04-careers-filter rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer"
+            >
+              {dept}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="space-y-4" data-careers-list>
+        {v04JobOpenings.map((job) => (
+          <article
+            data-careers-card
+            data-department={job.department}
+            class="rounded-[16px] border border-[var(--v04-border)] bg-[var(--v04-canvas)] p-6 sm:p-7 transition-all hover:border-[var(--v04-navy)]/35"
+          >
+            <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+              <div class="space-y-2 max-w-[74ch]">
+                <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold tracking-[0.06em] uppercase">
+                  <span class="rounded-full bg-[var(--v04-navy)]/8 px-2.5 py-0.5 text-[var(--v04-navy)] font-mono">
+                    {job.reqId}
+                  </span>
+                  <span class="rounded-full border border-[var(--v04-border)] bg-white px-2.5 py-0.5 text-[var(--v04-muted)]">
+                    {job.department}
+                  </span>
+                  <span class="text-[var(--v04-muted)] font-medium normal-case">
+                    Posted: <time datetime={job.postedDate}>{job.postedDate}</time>
+                  </span>
+                </div>
+
+                <h3 class="text-xl sm:text-[22px] font-bold tracking-[-0.015em] text-[var(--v04-navy)]">
+                  {job.title}
+                </h3>
+
+                <p class="text-sm text-[var(--v04-muted)] leading-relaxed">
+                  {job.summary}
+                </p>
+
+                <div class="pt-1 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[var(--v04-muted)]">
+                  <span class="inline-flex items-center gap-1.5 font-medium text-[var(--v04-ink)]">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                    {job.location}
+                  </span>
+                  <span><strong>Type:</strong> {job.employmentType} ({job.workMode})</span>
+                  {job.compensationRange && (
+                    <span><strong>Base Range:</strong> {job.compensationRange}</span>
+                  )}
+                </div>
+              </div>
+
+              <div class="flex shrink-0 flex-wrap items-center gap-2.5 pt-1">
+                <a
+                  href="#apply"
+                  data-apply-role={`${job.reqId} — ${job.title}`}
+                  class="v04-btn-primary"
+                >
+                  <span class="v04-roll-window">
+                    <span class="v04-roll-track">
+                      <span class="v04-roll-row">
+                        <span>Apply for Role</span>
+                        <svg class="v04-cta-arrow-svg" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.25 8H12.75M12.75 8L8.75 4M12.75 8L8.75 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </span>
+                      <span class="v04-roll-row" aria-hidden="true">
+                        <span>Apply for Role</span>
+                        <svg class="v04-cta-arrow-svg" viewBox="0 0 16 16" fill="none"><path d="M3.25 8H12.75M12.75 8L8.75 4M12.75 8L8.75 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </span>
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Expandable Full Job Description -->
+            <details class="mt-5 border-t border-[var(--v04-border)] pt-4 group">
+              <summary class="inline-flex cursor-pointer list-none items-center gap-2 text-xs font-bold tracking-[0.06em] uppercase text-[var(--v04-navy)] hover:text-[#2468D6] transition-colors marker:content-none">
+                <span>View Full Job Description &amp; Qualifications</span>
+                <svg width="14" height="14" class="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-open:rotate-180" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.75 6.25L8 10.5L12.25 6.25" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </summary>
+
+              <div class="mt-5 grid gap-6 md:grid-cols-2 text-sm text-[var(--v04-muted)]">
+                <div>
+                  <h4 class="text-xs font-bold tracking-[0.08em] uppercase text-[var(--v04-navy)] mb-2.5">
+                    Key Responsibilities
+                  </h4>
+                  <ul class="space-y-2 list-disc pl-5 leading-relaxed">
+                    {job.responsibilities.map((r) => <li>{r}</li>)}
+                  </ul>
+                </div>
+
+                <div>
+                  <h4 class="text-xs font-bold tracking-[0.08em] uppercase text-[var(--v04-navy)] mb-2.5">
+                    Minimum Requirements
+                  </h4>
+                  <ul class="space-y-2 list-disc pl-5 leading-relaxed">
+                    {job.minimumRequirements.map((req) => <li>{req}</li>)}
+                  </ul>
+
+                  <div class="mt-4 pt-3 border-t border-[var(--v04-border)]">
+                    <div class="text-[11px] font-bold tracking-[0.08em] uppercase text-[var(--v04-navy)] mb-2">
+                      Core Technologies &amp; Skills
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                      {job.preferredSkills.map((skill) => (
+                        <span class="rounded-full border border-[var(--v04-border)] bg-white px-2.5 py-0.5 text-[11.5px] font-medium text-[var(--v04-navy)]">
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <p class="mt-4 rounded-[10px] border border-[var(--v04-border)] bg-white px-4 py-2.5 text-xs text-[var(--v04-muted)]">
+                <strong class="text-[var(--v04-navy)]">Work Authorization &amp; Sponsorship:</strong> {job.sponsorshipNote}
+              </p>
+            </details>
+          </article>
+        ))}
+      </div>
+    </V04Container>
+  </V04Section>
+
+  <!-- 03. Direct Application Workflow (Online + Email + Postal Mail) -->
+  <V04Section id="apply" surface="grid" spacing="default" class="v04-hairline">
+    <V04Container>
+      <div data-scroll-target data-scroll-gap="24" class="grid gap-10 lg:grid-cols-12 items-start">
+        <!-- Left: Midnight Navy Recruiting & Mail-In Application Dossier -->
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <div class="inline-flex items-center gap-2 rounded-full border border-[var(--v04-border)] bg-white px-3 py-1 text-[11px] font-bold tracking-[0.08em] uppercase text-[var(--v04-navy)]">
+              <span class="h-1.5 w-1.5 rounded-full bg-[var(--v04-signal)]" aria-hidden="true"></span>
+              <span>How to Apply</span>
+            </div>
+            <h2 class="mt-3 text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[var(--v04-navy)]">
+              Submit Your Application
+            </h2>
+            <p class="mt-2 text-sm text-[var(--v04-muted)] leading-relaxed">
+              Apply directly online using the form, or submit your resume and the relevant Requisition ID by email or postal mail to our Schaumburg headquarters.
+            </p>
+          </div>
+
+          <div
+            data-v04-surface="midnight"
+            class="rounded-[18px] border border-white/12 bg-[var(--v04-midnight)] p-6 text-white shadow-[0_20px_44px_-16px_rgba(0,14,46,0.4)] space-y-5"
+          >
+            <div class="flex items-center gap-2 text-[11px] font-bold tracking-[0.1em] uppercase text-sky-300">
+              <span class="h-2 w-2 rounded-full bg-[#34D399]" aria-hidden="true"></span>
+              <span>Direct Recruiting Channels</span>
+            </div>
+
+            <div class="space-y-4 text-sm">
+              <div>
+                <div class="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-400">Email Resume &amp; Req ID</div>
+                <a href={`mailto:${CAREERS_CONTACT.recruitingEmail}`} class="mt-1 inline-block font-semibold text-white hover:text-sky-300 transition-colors no-underline">
+                  {CAREERS_CONTACT.recruitingEmail}
+                </a>
+                <span class="mx-2 text-slate-500">·</span>
+                <a href={`mailto:${CAREERS_CONTACT.generalEmail}`} class="inline-block text-slate-300 hover:text-white transition-colors no-underline">
+                  {CAREERS_CONTACT.generalEmail}
+                </a>
+              </div>
+
+              <div class="pt-3 border-t border-white/10">
+                <div class="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-400">Mail Applications To (HQ)</div>
+                <p class="mt-1 text-slate-200 leading-relaxed">
+                  <strong class="text-white">{CAREERS_CONTACT.companyLegalName}</strong><br />
+                  Attn: Human Resources / Recruiting<br />
+                  {CAREERS_CONTACT.postalAddressLine1}<br />
+                  {CAREERS_CONTACT.postalAddressLine2}
+                </p>
+              </div>
+
+              <div class="pt-3 border-t border-white/10">
+                <div class="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-400">Office Phone</div>
+                <a href={CAREERS_CONTACT.phoneHref} class="mt-1 inline-block font-semibold text-white hover:text-sky-300 transition-colors no-underline">
+                  {CAREERS_CONTACT.phoneDisplay}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Online Application Form -->
+        <div class="lg:col-span-7">
+          <form
+            id="v04-careers-form"
+            action={url('/mail.php')}
+            method="POST"
+            novalidate
+            class="rounded-[18px] border border-[var(--v04-border)] bg-white p-6 md:p-8 shadow-sm space-y-5"
+          >
+            <input type="hidden" name="form_id" value="careers-application" />
+            <input type="hidden" name="intent_context" value="Careers / Job Application" />
+            <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for="careers-name" class="block text-sm font-semibold text-[var(--v04-navy)] mb-1.5">
+                  Full Name <span class="text-[var(--v04-signal)]">*</span>
+                </label>
+                <input
+                  id="careers-name"
+                  name="name"
+                  type="text"
+                  required
+                  autocomplete="name"
+                  class="w-full min-h-[44px] rounded-[8px] border border-[var(--v04-border-strong)] bg-white px-3.5 py-2.5 text-sm text-[var(--v04-ink)]"
+                />
+              </div>
+
+              <div>
+                <label for="careers-email" class="block text-sm font-semibold text-[var(--v04-navy)] mb-1.5">
+                  Email Address <span class="text-[var(--v04-signal)]">*</span>
+                </label>
+                <input
+                  id="careers-email"
+                  name="email"
+                  type="email"
+                  required
+                  autocomplete="email"
+                  class="w-full min-h-[44px] rounded-[8px] border border-[var(--v04-border-strong)] bg-white px-3.5 py-2.5 text-sm text-[var(--v04-ink)]"
+                />
+              </div>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for="careers-phone" class="block text-sm font-semibold text-[var(--v04-navy)] mb-1.5">
+                  Phone Number
+                </label>
+                <input
+                  id="careers-phone"
+                  name="phone"
+                  type="tel"
+                  autocomplete="tel"
+                  class="w-full min-h-[44px] rounded-[8px] border border-[var(--v04-border-strong)] bg-white px-3.5 py-2.5 text-sm text-[var(--v04-ink)]"
+                />
+              </div>
+
+              <div>
+                <label for="careers-role" class="block text-sm font-semibold text-[var(--v04-navy)] mb-1.5">
+                  Position / Requisition ID <span class="text-[var(--v04-signal)]">*</span>
+                </label>
+                <select
+                  id="careers-role"
+                  name="role"
+                  required
+                  class="w-full h-[44px] truncate rounded-[8px] border border-[var(--v04-border-strong)] bg-white pl-3.5 text-sm text-[var(--v04-ink)]"
+                >
+                  <option value="">Select a position</option>
+                  {v04JobOpenings.map((job) => (
+                    <option value={`${job.reqId} — ${job.title}`}>
+                      {job.reqId} — {job.title}
+                    </option>
+                  ))}
+                  <option value="General Engineering Application">General Engineering Application</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="careers-profile" class="block text-sm font-semibold text-[var(--v04-navy)] mb-1.5">
+                LinkedIn / Portfolio / Resume Link
+              </label>
+              <input
+                id="careers-profile"
+                name="company"
+                type="url"
+                placeholder="https://linkedin.com/in/yourprofile (or email resume PDF directly to careers@kalventech.com)"
+                class="w-full min-h-[44px] rounded-[8px] border border-[var(--v04-border-strong)] bg-white px-3.5 py-2.5 text-sm text-[var(--v04-ink)]"
+              />
+            </div>
+
+            <div>
+              <label for="careers-notes" class="block text-sm font-semibold text-[var(--v04-navy)] mb-1.5">
+                Brief Summary of Experience <span class="text-[var(--v04-signal)]">*</span>
+              </label>
+              <textarea
+                id="careers-notes"
+                name="message"
+                rows="4"
+                required
+                placeholder="Share your core engineering stack, years of experience, preferred location, and availability."
+                class="w-full rounded-[8px] border border-[var(--v04-border-strong)] bg-white px-3.5 py-2.5 text-sm text-[var(--v04-ink)]"
+              ></textarea>
+            </div>
+
+            <div class="pt-1 flex flex-wrap items-center justify-between gap-4">
+              <button type="submit" class="v04-btn-primary">
+                <span class="v04-roll-window">
+                  <span class="v04-roll-track">
+                    <span class="v04-roll-row">
+                      <span>Submit Application</span>
+                      <svg class="v04-cta-arrow-svg" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.25 8H12.75M12.75 8L8.75 4M12.75 8L8.75 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                    <span class="v04-roll-row" aria-hidden="true">
+                      <span>Submit Application</span>
+                      <svg class="v04-cta-arrow-svg" viewBox="0 0 16 16" fill="none"><path d="M3.25 8H12.75M12.75 8L8.75 4M12.75 8L8.75 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                  </span>
+                </span>
+              </button>
+              <span class="text-xs text-[var(--v04-muted)]">
+                Reviewed directly by our Schaumburg recruiting team.
+              </span>
+            </div>
+
+            <p id="v04-careers-status" class="text-sm font-medium hidden" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </V04Container>
+  </V04Section>
+
+  <!-- 04. EEO, Visa Sponsorship & Electronic LCA Compliance -->
+  <V04Section id="compliance" surface="white" spacing="default" class="v04-hairline">
+    <V04Container>
+      <div class="max-w-3xl mb-8">
+        <div class="inline-flex items-center gap-2 rounded-full border border-[var(--v04-border)] bg-[var(--v04-canvas)] px-3 py-1 text-[11px] font-bold tracking-[0.08em] uppercase text-[var(--v04-navy)]">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#34D399]" aria-hidden="true"></span>
+          <span>Recruitment Transparency &amp; Compliance</span>
+        </div>
+        <h2 class="mt-3 text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[var(--v04-navy)]">
+          Equal Opportunity, Work Authorization &amp; Public Notices
+        </h2>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-2">
+        <div class="rounded-[16px] border border-[var(--v04-border)] bg-[var(--v04-canvas)] p-6 space-y-3">
+          <h3 class="text-base font-bold text-[var(--v04-navy)]">
+            Work Authorization &amp; Visa Sponsorship
+          </h3>
+          <p class="text-sm text-[var(--v04-muted)] leading-relaxed">
+            Kalven Technologies, Inc. actively recruits and welcomes applications from all qualified U.S. workers, including U.S. citizens, lawful permanent residents, asylees, and refugees. All open positions listed on this page are publicly advertised and evaluated strictly on job-related qualifications and business needs.
+          </p>
+          <p class="text-sm text-[var(--v04-muted)] leading-relaxed">
+            For eligible specialized engineering and technical roles where qualified U.S. workers are unavailable or where permitted by law, Kalven Technologies, Inc. may consider employment-based visa sponsorship (such as H-1B or PERM labor certification) in full compliance with U.S. Department of Labor (DOL) and USCIS regulations.
+          </p>
+        </div>
+
+        <div class="rounded-[16px] border border-[var(--v04-border)] bg-[var(--v04-canvas)] p-6 space-y-3">
+          <h3 class="text-base font-bold text-[var(--v04-navy)]">
+            Equal Employment Opportunity (EEO) &amp; Accommodations
+          </h3>
+          <p class="text-sm text-[var(--v04-muted)] leading-relaxed">
+            Kalven Technologies, Inc. is an Equal Opportunity Employer. Employment decisions are made without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, age, disability, genetic information, veteran status, citizenship status (as protected by law), or any other characteristic protected under federal, Illinois, or applicable state and local law.
+          </p>
+          <p class="text-sm text-[var(--v04-muted)] leading-relaxed">
+            If you require a reasonable accommodation during any stage of the application or interview process, please contact Human Resources at{' '}
+            <a href={`mailto:${CAREERS_CONTACT.generalEmail}`} class="font-semibold text-[var(--v04-navy)] underline underline-offset-4">
+              {CAREERS_CONTACT.generalEmail}
+            </a>{' '}
+            or call <a href={CAREERS_CONTACT.phoneHref} class="font-semibold text-[var(--v04-navy)] no-underline hover:underline">{CAREERS_CONTACT.phoneDisplay}</a>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Collapsible Electronic H-1B LCA Public Access Notices -->
+      <details class="mt-6 rounded-[16px] border border-[var(--v04-border)] bg-[var(--v04-canvas)] p-6 group">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-[var(--v04-navy)] marker:content-none">
+          <span>Electronic H-1B Labor Condition Application (LCA) Notices (20 CFR § 655.734)</span>
+          <svg width="16" height="16" class="h-4 w-4 shrink-0 transition-transform duration-200 group-open:rotate-180" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3.75 6.25L8 10.5L12.25 6.25" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </summary>
+
+        <div class="mt-4 pt-4 border-t border-[var(--v04-border)] text-sm text-[var(--v04-muted)]">
+          {v04LcaNotices.length > 0 ? (
+            <ul class="space-y-3 list-none p-0 m-0">
+              {v04LcaNotices.map((n) => (
+                <li class="rounded-[10px] border border-[var(--v04-border)] bg-white p-4">
+                  <div class="font-semibold text-[var(--v04-navy)]">{n.jobTitle} ({n.caseNumber})</div>
+                  <div class="mt-1 text-xs">
+                    Location: {n.worksiteLocation} · Wage: {n.wageOffered} · Period: {n.employmentPeriod} · Posted: {n.postedFrom} to {n.postedUntil}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="leading-relaxed">
+              No active electronic H-1B LCA notices are currently posted. When required, electronic notices of filing are published in this section for at least 10 consecutive business days in accordance with 20 CFR § 655.734. Public Access Files are maintained at Kalven Technologies, Inc., 1701 E. Woodfield Rd, Suite 300, Schaumburg, IL 60173.
+            </p>
+          )}
+        </div>
+      </details>
+    </V04Container>
+  </V04Section>
+</V04Layout>
+
+<script>
+  (() => {
+    // Department filter buttons
+    const filterBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-careers-filter]'));
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-careers-card]'));
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.dataset.careersFilter || 'All Roles';
+        filterBtns.forEach((b) => {
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
+        cards.forEach((card) => {
+          const match = selected === 'All Roles' || card.dataset.department === selected;
+          card.classList.toggle('hidden', !match);
+        });
+      });
+    });
+
+    // "Apply for Role" pre-fills the position dropdown smoothly
+    const roleSelect = document.getElementById('careers-role') as HTMLSelectElement | null;
+    document.querySelectorAll<HTMLAnchorElement>('[data-apply-role]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const val = link.dataset.applyRole;
+        if (roleSelect && val) {
+          roleSelect.value = val;
+        }
+      });
+    });
+
+    // Client-side validation & clean AJAX submit to mail.php
+    const form = document.getElementById('v04-careers-form') as HTMLFormElement | null;
+    const status = document.getElementById('v04-careers-status');
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      if (status) {
+        status.textContent = 'Submitting your application…';
+        status.className = 'text-sm font-medium text-[var(--v04-navy)]';
+      }
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+        if (res.ok) {
+          form.reset();
+          if (status) {
+            status.textContent = 'Thank you — your application has been received by our recruiting team.';
+            status.className = 'text-sm font-semibold text-emerald-700';
+          }
+        } else {
+          throw new Error('Submission error');
+        }
+      } catch {
+        if (status) {
+          status.textContent = 'Please email your resume directly to careers@kalventech.com (or info@kalventech.com).';
+          status.className = 'text-sm font-medium text-amber-700';
+        }
+      }
+    });
+  })();
+</script>

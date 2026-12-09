@@ -2,6 +2,10 @@
 @import "./v04-tokens.css";
 
 /* Scoped Version 04 Base Styles — no global reset overrides */
+html {
+  scroll-padding-top: var(--v04-header-h, 115px);
+}
+
 .v04-root {
   font-family: var(--v04-font-sans);
   color: var(--v04-ink);
@@ -1197,6 +1201,71 @@
   .v04-mob-drawer.is-open .v04-mob-panel {
     opacity: 1;
   }
+}
+
+/* ============================================================================
+   Interactive Filter Pills & Scenario Tabs (Guaranteed Active/Hover Contrast)
+   ============================================================================ */
+.v04-careers-filter {
+  background-color: #FFFFFF;
+  border-color: var(--v04-border);
+  color: var(--v04-muted);
+}
+
+.v04-careers-filter:hover {
+  border-color: #001645;
+  color: #001645;
+}
+
+.v04-careers-filter[aria-pressed="true"],
+.v04-careers-filter[aria-pressed="true"]:hover,
+.v04-careers-filter[aria-pressed="true"]:focus-visible {
+  background-color: #001645;
+  border-color: #001645;
+  color: #FFFFFF;
+}
+
+.v04-careers-filter[aria-pressed="true"]:hover {
+  background-color: #1E40AF;
+  border-color: #1E40AF;
+  color: #FFFFFF;
+}
+
+.v04-root[data-v04-theme="dark"] .v04-careers-filter {
+  background-color: #0D1B3E;
+  border-color: rgba(148, 163, 184, 0.3);
+  color: #CBD5E1;
+}
+
+.v04-root[data-v04-theme="dark"] .v04-careers-filter:hover {
+  border-color: #60A5FA;
+  color: #FFFFFF;
+}
+
+.v04-root[data-v04-theme="dark"] .v04-careers-filter[aria-pressed="true"],
+.v04-root[data-v04-theme="dark"] .v04-careers-filter[aria-pressed="true"]:hover {
+  background-color: #2563EB;
+  border-color: #60A5FA;
+  color: #FFFFFF;
+}
+
+.v04-workflow-tab {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #E2E8F0;
+}
+
+.v04-workflow-tab:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+}
+
+.v04-workflow-tab[aria-selected="true"],
+.v04-workflow-tab[aria-selected="true"]:hover,
+.v04-workflow-tab[aria-selected="true"]:focus-visible {
+  background-color: #FFFFFF;
+  border-color: #FFFFFF;
+  color: #001645;
 }
 
 @media (prefers-reduced-motion: reduce) {

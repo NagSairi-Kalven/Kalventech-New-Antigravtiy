@@ -42,7 +42,7 @@ export const V04_INCLUDE_GATED = false;
 export const v04UtilityLinks: V04NavLink[] = [
   { label: 'About', href: url('/about/') },
   { label: 'Insights', href: url('/insights/') },
-  { label: 'Careers', href: url('/careers/'), gated: true },
+  { label: 'Careers', href: url('/careers/') },
   { label: 'Contact', href: url('/contact/') },
 ];
 
@@ -522,10 +522,10 @@ export const v04FooterColumns = [
   {
     heading: 'Company',
     links: [
-      { label: 'About KalvenTech', href: url('/about/') },
+      { label: 'About Kalven', href: url('/about/') },
       { label: 'Insights', href: url('/insights/') },
       { label: 'Case Studies', href: url('/case-studies/'), gated: true },
-      { label: 'Careers', href: url('/careers/'), gated: true },
+      { label: 'Careers', href: url('/careers/') },
       { label: 'Contact', href: url('/contact/') },
     ],
   },

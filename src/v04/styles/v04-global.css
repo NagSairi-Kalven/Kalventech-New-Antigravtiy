@@ -1268,6 +1268,129 @@ html {
   color: #001645;
 }
 
+/* ============================================================================
+   Site-Wide Back-to-Top — Option 2: Expanding Spotlight Pill
+   ============================================================================ */
+.v04-btt-pill {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 45;
+  height: 46px;
+  min-width: 46px;
+  padding: 0 14px;
+  border-radius: 9999px;
+  border: 1px solid rgba(148, 163, 184, 0.36);
+  background: rgba(9, 20, 47, 0.92);
+  color: #FFFFFF;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow:
+    0 14px 30px -10px rgba(0, 14, 46, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  opacity: 0;
+  transform: translate3d(0, 14px, 0) scale(0.92);
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition:
+    opacity 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    gap 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    padding 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.v04-btt-pill.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  pointer-events: auto;
+}
+
+.v04-btt-pill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(
+    95px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(96, 165, 250, 0.38),
+    transparent 72%
+  );
+  transition: opacity 200ms ease;
+  pointer-events: none;
+}
+
+.v04-btt-label {
+  position: relative;
+  z-index: 1;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition:
+    max-width 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 220ms ease;
+}
+
+.v04-btt-arrow {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .v04-btt-pill.is-visible:hover,
+  .v04-btt-pill.is-visible:focus-visible {
+    gap: 8px;
+    padding: 0 18px 0 16px;
+    border-color: #60A5FA;
+    transform: translate3d(0, -2px, 0) scale(1);
+    box-shadow: 0 18px 34px -10px rgba(36, 104, 214, 0.54);
+  }
+
+  .v04-btt-pill.is-visible:hover::before,
+  .v04-btt-pill.is-visible:focus-visible::before {
+    opacity: 1;
+  }
+
+  .v04-btt-pill.is-visible:hover .v04-btt-label,
+  .v04-btt-pill.is-visible:focus-visible .v04-btt-label {
+    max-width: 96px;
+    opacity: 1;
+  }
+
+  .v04-btt-pill.is-visible:hover .v04-btt-arrow,
+  .v04-btt-pill.is-visible:focus-visible .v04-btt-arrow {
+    transform: translateY(-2px);
+  }
+}
+
+.v04-root[data-v04-theme="dark"] .v04-btt-pill {
+  background: rgba(13, 27, 62, 0.92);
+  border-color: rgba(148, 163, 184, 0.42);
+  box-shadow:
+    0 16px 32px -10px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+@media (max-width: 640px) {
+  .v04-btt-pill {
+    right: 16px;
+    bottom: 16px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .v04-root *,
   .v04-root *::before,

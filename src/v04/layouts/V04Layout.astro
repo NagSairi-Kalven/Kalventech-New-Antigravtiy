@@ -3,6 +3,7 @@ import '../styles/v04-global.css';
 import V04Header from '../components/navigation/V04Header.astro';
 import V04Footer from '../components/navigation/V04Footer.astro';
 import V04CookieBanner from '../components/navigation/V04CookieBanner.astro';
+import V04BackToTop from '../components/navigation/V04BackToTop.astro';
 import V04StructuredData from '../components/seo/V04StructuredData.astro';
 import { canonicalFromPath, assetUrl, url } from '../lib/url';
 import { v04LegalLinks } from '../data/navigation';
@@ -104,6 +105,7 @@ const canonicalUrl = canonicalFromPath(Astro.url.pathname, Astro.site?.toString(
     <V04Footer showCta={showFooterCta} />
   )}
   <V04CookieBanner />
+  <V04BackToTop />
   <script>
     import { initSmoothScroll } from '../scripts/smooth-scroll';
 

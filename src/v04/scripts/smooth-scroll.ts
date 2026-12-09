@@ -268,6 +268,43 @@ export function initSmoothScroll(): void {
     });
   }
 
+  // Back-to-Top Expanding Pill — reveals after scrolling past the first section
+  const bttBtn = document.getElementById('v04-back-to-top') as HTMLButtonElement | null;
+  if (bttBtn) {
+    const setBttVisible = (visible: boolean) => {
+      bttBtn.classList.toggle('is-visible', visible);
+      bttBtn.setAttribute('aria-hidden', String(!visible));
+      bttBtn.tabIndex = visible ? 0 : -1;
+    };
+
+    bttBtn.addEventListener('click', () => {
+      glideToAnchor(0);
+    });
+
+    const firstSection = document.querySelector<HTMLElement>(
+      '#v04-main-content > section, #v04-main-content section'
+    );
+
+    if (firstSection && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          if (!entry) return;
+          const pastFirst = !entry.isIntersecting && entry.boundingClientRect.bottom <= 0;
+          setBttVisible(pastFirst);
+        },
+        { threshold: 0 }
+      );
+      io.observe(firstSection);
+    } else {
+      const onFallbackScroll = () => {
+        setBttVisible(window.scrollY > window.innerHeight * 0.65);
+      };
+      window.addEventListener('scroll', onFallbackScroll, { passive: true });
+      onFallbackScroll();
+    }
+  }
+
   getHeaderHeight();
   window.addEventListener(
     'resize',

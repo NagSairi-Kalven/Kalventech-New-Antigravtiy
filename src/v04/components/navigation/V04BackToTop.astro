@@ -1,0 +1,37 @@
+---
+/**
+ * Site-Wide Back-to-Top Control — Option 2: Expanding Spotlight Pill
+ *
+ * Appears smoothly in the bottom-right corner once the user scrolls past the
+ * first section of any page (driven by IntersectionObserver in smooth-scroll.ts)
+ * and glides cleanly back to y = 0.
+ */
+---
+
+<button
+  type="button"
+  id="v04-back-to-top"
+  class="v04-btt-pill"
+  data-v04-spotlight
+  aria-label="Back to top"
+  aria-hidden="true"
+  tabindex="-1"
+>
+  <span class="v04-btt-label">Back to Top</span>
+  <svg
+    class="v04-btt-arrow"
+    width="16"
+    height="16"
+    viewBox="0 0 16 16"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path
+      d="M8 12.75V3.25M8 3.25L4 7.25M8 3.25L12 7.25"
+      stroke="currentColor"
+      stroke-width="1.9"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </svg>
+</button>

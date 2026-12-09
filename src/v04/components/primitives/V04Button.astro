@@ -17,9 +17,18 @@ const {
   showArrow = true,
 } = Astro.props;
 
-const slotHtml = await Astro.slots.render('default');
+const rawSlotHtml = await Astro.slots.render('default');
 const isPrimaryRoll = variant === 'primary' || variant === 'inverse';
 const isSecondarySpot = variant === 'secondary';
+
+// Strip any trailing literal arrow or arrow <span> when V04Button renders its own SVG arrow
+const slotHtml =
+  showArrow && (isPrimaryRoll || isSecondarySpot)
+    ? rawSlotHtml
+        .replace(/<span[^>]*>\s*(?:→|&rarr;|&#8594;)\s*<\/span>\s*$/i, '')
+        .replace(/\s*(?:→|&rarr;|&#8594;)\s*$/i, '')
+        .trim()
+    : rawSlotHtml;
 
 const variantClass = {
   primary: 'v04-btn-primary',

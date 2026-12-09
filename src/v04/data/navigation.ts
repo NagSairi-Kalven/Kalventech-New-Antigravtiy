@@ -537,4 +537,5 @@ export const v04LegalLinks: V04NavLink[] = [
   { label: 'Privacy Policy', href: url('/privacy/') },
   { label: 'Cookie Policy', href: url('/cookie-policy/') },
   { label: 'Anti-Spam Policy', href: url('/anti-spam-policy/') },
+  { label: 'llms.txt', href: url('/llms.txt') },
 ];
